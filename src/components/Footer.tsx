@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import VanhsyaLogo from './VanhsyaLogo';
 import { 
@@ -18,14 +19,14 @@ const Footer = () => {
     { icon: Youtube, href: '#', label: 'YouTube', color: '#FF0000' }
   ];
 
-  const quickLinks = [
-    { name: 'About VANHSYA', href: '/about', icon: Crown },
-    { name: 'Our Services', href: '/services', icon: Sparkles },
-    { name: 'Success Stories', href: '/success-stories', icon: Star },
-    { name: 'AI Tools', href: '/ai-tools', icon: Rocket },
-    { name: 'Quantum Wallet', href: '/special/quantum-wallet', icon: Shield },
-    { name: 'Blog & Resources', href: '/blog', icon: Globe },
-    { name: 'Contact Us', href: '/contact', icon: Mail }
+  const services = [
+    { name: 'Business Visa', href: '/services/business-visa' },
+    { name: 'Tourist Visa', href: '/services/tourist-visa' },
+    { name: 'Work Visa', href: '/services/work-visa' },
+    { name: 'Study Visa', href: '/services/study-visa' },
+    { name: 'Family Visa', href: '/services/family-visa' },
+    { name: 'Permanent Residence', href: '/services/permanent-residence' },
+    { name: 'All Services', href: '/services' }
   ];
 
   const countries = [
@@ -158,7 +159,7 @@ const Footer = () => {
         </motion.div>
 
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
           {/* Company Info */}
           <motion.div variants={itemVariants} className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
@@ -203,28 +204,55 @@ const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Quick Links */}
+          {/* Services */}
           <motion.div variants={itemVariants}>
             <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <Globe className="w-5 h-5 text-blue-400" />
-              Quick Links
+              <Sparkles className="w-5 h-5 text-blue-400" />
+              Services
             </h3>
             <div className="space-y-3">
-              {quickLinks.map((link, index) => (
+              {services.map((service, index) => (
                 <motion.a
                   key={index}
-                  href={link.href}
-                  className="flex text-slate-300 hover:text-blue-400 transition-colors group items-center gap-2"
+                  href={service.href}
+                  className="block text-slate-300 hover:text-blue-400 transition-colors group"
                   whileHover={{ x: 5 }}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  {link.name}
+                  {service.name}
                 </motion.a>
               ))}
             </div>
+          </motion.div>
+
+          {/* Quick Links */}
+          <motion.div variants={itemVariants}>
+                            <h3 className="text-lg font-semibold text-white mb-6">Quick Links</h3>
+                <div className="space-y-3">
+                  <Link href="/about" className="block text-gray-300 hover:text-white transition-colors">
+                    About Us
+                  </Link>
+                  <Link href="/contact" className="block text-gray-300 hover:text-white transition-colors">
+                    Contact
+                  </Link>
+                  <Link href="/blog" className="block text-gray-300 hover:text-white transition-colors">
+                    Blog
+                  </Link>
+                  <Link href="/faq" className="block text-gray-300 hover:text-white transition-colors">
+                    FAQ
+                  </Link>
+                  <Link href="/success-stories" className="block text-gray-300 hover:text-white transition-colors">
+                    Success Stories
+                  </Link>
+                  <Link href="/careers" className="block text-gray-300 hover:text-white transition-colors">
+                    Careers
+                  </Link>
+                  <Link href="/sitemap-page" className="block text-gray-300 hover:text-white transition-colors">
+                    Sitemap
+                  </Link>
+                </div>
           </motion.div>
 
           {/* Countries */}

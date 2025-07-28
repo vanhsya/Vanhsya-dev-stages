@@ -118,7 +118,7 @@ const VanhsyaDifference = () => {
   ];
 
   return (
-    <section className="relative py-32 overflow-hidden bg-gradient-to-b from-black via-slate-950 to-black">
+    <section className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-b from-black via-slate-950 to-black">
       {/* Revolutionary Quantum Background Effects */}
       <motion.div 
         className="absolute inset-0"
@@ -196,10 +196,10 @@ const VanhsyaDifference = () => {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.1)_1px,transparent_1px)] bg-[size:50px_50px]" />
       </motion.div>
 
-      <div className="relative px-6 mx-auto max-w-8xl sm:px-8 lg:px-12">
+      <div className="relative px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
         {/* Revolutionary Header with Perfect Typography */}
         <motion.div
-          className="mb-24 text-center"
+          className="mb-20 lg:mb-24 text-center"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -230,9 +230,9 @@ const VanhsyaDifference = () => {
           
           {/* Revolutionary Headline with Perfect Typography */}
           <motion.h2 
-            className="mb-8 font-black text-white leading-none tracking-tight"
+            className="mb-6 lg:mb-8 font-black text-white leading-none tracking-tight"
             style={{
-              fontSize: 'clamp(3rem, 8vw, 8rem)',
+              fontSize: 'clamp(2.5rem, 7vw, 6rem)',
               fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
               textShadow: '0 0 30px rgba(6,182,212,0.5), 0 0 60px rgba(6,182,212,0.3)'
             }}
@@ -243,6 +243,7 @@ const VanhsyaDifference = () => {
             Why VANHSYA is the
             <motion.span 
               className="block text-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text"
+              style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)' }}
               animate={{ 
                 backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
               }}
@@ -251,8 +252,8 @@ const VanhsyaDifference = () => {
               Most Powerful Platform
             </motion.span>
             <motion.span 
-              className="block text-transparent bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 bg-clip-text mt-4"
-              style={{ fontSize: 'clamp(2rem, 5vw, 5rem)' }}
+              className="block text-transparent bg-gradient-to-r from-emerald-400 via-teal-500 to-cyan-500 bg-clip-text mt-2 lg:mt-4"
+              style={{ fontSize: 'clamp(1.8rem, 5vw, 4rem)' }}
               animate={{ 
                 backgroundPosition: ['100% 50%', '0% 50%', '100% 50%'],
               }}
@@ -264,7 +265,7 @@ const VanhsyaDifference = () => {
           
           {/* Enhanced Description */}
           <motion.p 
-            className="max-w-5xl mx-auto text-xl text-white/90 md:text-2xl lg:text-3xl leading-relaxed font-medium"
+            className="max-w-4xl mx-auto text-lg md:text-xl lg:text-2xl leading-relaxed font-medium text-white/90"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -280,7 +281,7 @@ const VanhsyaDifference = () => {
 
           {/* Quantum Stats */}
           <motion.div
-            className="flex flex-wrap justify-center gap-8 mt-12"
+            className="flex flex-wrap justify-center gap-4 lg:gap-8 mt-8 lg:mt-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
@@ -303,7 +304,7 @@ const VanhsyaDifference = () => {
           </motion.div>
         </motion.div>
         {/* Revolutionary Quantum Features Grid with Perfect Layout */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-2">
+        <div className="grid gap-6 lg:gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-3 mt-16 lg:mt-20">
           {differences.map((difference, index) => (
             <motion.div
               key={difference.title}
@@ -591,24 +592,24 @@ const VanhsyaDifference = () => {
             
             {/* Premium Trust Indicators */}
             <motion.div
-              className="flex justify-center items-center gap-8 mt-8"
+              className="flex flex-wrap justify-center items-center gap-4 lg:gap-8 mt-8 lg:mt-12"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
             >
-              <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-full border border-green-400/40 backdrop-blur-xl">
-                <Star className="w-5 h-5 text-yellow-400 fill-current" />
-                <span className="text-white font-bold">4.9/5 Rating</span>
+              <div className="flex items-center gap-2 px-4 lg:px-6 py-2 lg:py-3 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-full border border-green-400/40 backdrop-blur-xl">
+                <Star className="w-4 lg:w-5 h-4 lg:h-5 text-yellow-400 fill-current" />
+                <span className="text-white font-bold text-xs lg:text-sm">4.9/5 Rating</span>
               </div>
               
-              <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-full border border-blue-400/40 backdrop-blur-xl">
-                <Shield className="w-5 h-5 text-blue-400" />
-                <span className="text-white font-bold">99.9% Success</span>
+              <div className="flex items-center gap-2 px-4 lg:px-6 py-2 lg:py-3 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-full border border-blue-400/40 backdrop-blur-xl">
+                <Shield className="w-4 lg:w-5 h-4 lg:h-5 text-blue-400" />
+                <span className="text-white font-bold text-xs lg:text-sm">99.9% Success</span>
               </div>
               
-              <div className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full border border-purple-400/40 backdrop-blur-xl">
-                <Bolt className="w-5 h-5 text-purple-400" />
-                <span className="text-white font-bold">AI Powered</span>
+              <div className="flex items-center gap-2 px-4 lg:px-6 py-2 lg:py-3 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full border border-purple-400/40 backdrop-blur-xl">
+                <Bolt className="w-4 lg:w-5 h-4 lg:h-5 text-purple-400" />
+                <span className="text-white font-bold text-xs lg:text-sm">AI Powered</span>
               </div>
             </motion.div>
           </motion.div>

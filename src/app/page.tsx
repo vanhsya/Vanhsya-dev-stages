@@ -3,10 +3,9 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { Suspense } from 'react';
 
 // Premium Components with Optimized Loading
-const PremiumNavigation = dynamic(() => import('@/components/PremiumNavigation'), { 
+const Navigation = dynamic(() => import('@/components/Navigation'), { 
   ssr: false,
   loading: () => <div className="h-20 bg-neutral-950/95 backdrop-blur-xl animate-pulse" />
 });
@@ -44,6 +43,11 @@ const VanhsyaDifference = dynamic(() => import('@/components/VanhsyaDifference')
 const ContactSection = dynamic(() => import('@/components/ContactSection'), { 
   ssr: false,
   loading: () => <div className="h-96 bg-gradient-to-b from-neutral-950 to-neutral-900 animate-pulse" />
+});
+
+const QuickNavigationSections = dynamic(() => import('@/components/QuickNavigationSections'), { 
+  ssr: false,
+  loading: () => <div className="h-96 bg-gradient-to-b from-gray-50 to-gray-100 animate-pulse" />
 });
 
 const Footer = dynamic(() => import('@/components/Footer'), { 
@@ -111,7 +115,7 @@ export default function Home() {
       <div className="relative bg-neutral-950 text-white overflow-hidden min-h-screen">
         {/* Premium Navigation - Fixed Header */}
         <header className="relative z-50">
-          <PremiumNavigation />
+          <Navigation />
         </header>
 
         {/* Main Content Sections */}
@@ -124,6 +128,11 @@ export default function Home() {
           {/* Services Section */}
           <section className="relative z-10">
             <SmoothServices />
+          </section>
+
+          {/* Quick Navigation Section */}
+          <section className="relative z-10">
+            <QuickNavigationSections />
           </section>
 
           {/* Country Explorer Section */}

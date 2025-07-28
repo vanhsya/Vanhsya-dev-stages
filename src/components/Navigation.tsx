@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
-import { useCurrency } from './CurrencySelector';
 import CurrencySelector from './CurrencySelector';
 
 // Language interface and data
@@ -103,21 +102,89 @@ export default function Navigation() {
     setShowLangSelector(false);
   };
 
-  const links = [
-    { href: "/", label: translate("home") },
-    { href: "/ai-tools-showcase", label: translate("ai-tools") },
-    { href: "/services", label: translate("services") },
-    { href: "/countries", label: translate("countries") },
-    { href: "/referral", label: translate("referrals") },
-    { href: "/earnings-wallet", label: translate("earnings") },
-    { href: "/emi-payment", label: translate("emi-plans") },
-    { href: "/lucky-draw", label: translate("lucky-draw") },
-    { href: "/my-journey", label: translate("my-journey") },
-    { href: "/success-stories", label: translate("success-stories") },
-    { href: "/blog", label: translate("blog") },
-    { href: "/about", label: translate("about") },
-    { href: "/contact", label: translate("contact") }
+  // Enhanced navigation structure with dropdowns
+  const navigationItems = [
+    { 
+      href: "/", 
+      label: translate("home"),
+      type: "link"
+    },
+    {
+      label: translate("ai-tools"),
+      type: "dropdown",
+      children: [
+        { href: "/ai-tools", label: "AI Tools Hub" },
+        { href: "/ai-tools/eligibility-calculator", label: "Eligibility Calculator" },
+        { href: "/ai-tools/document-wizard", label: "Document Wizard" },
+        { href: "/ai-tools/scam-detector", label: "Scam Detector" },
+        { href: "/ai-tools/chatbot", label: "AI Chatbot" },
+        { href: "/ai-tools/immigration-calculator", label: "Immigration Calculator" },
+        { href: "/ai-innovations", label: "AI Innovations" },
+        { href: "/ai-intelligence", label: "AI Intelligence" }
+      ]
+    },
+    {
+      label: translate("services"),
+      type: "dropdown", 
+      children: [
+        { href: "/services", label: "All Services" },
+        { href: "/services/business-visa", label: "Business Visa" },
+        { href: "/services/tourist-visa", label: "Tourist Visa" },
+        { href: "/services/work-visa", label: "Work Visa" },
+        { href: "/services/study-visa", label: "Study Visa" },
+        { href: "/services/family-visa", label: "Family Visa" },
+        { href: "/services/permanent-residence", label: "Permanent Residence" },
+        { href: "/services/skilled-worker", label: "Skilled Worker" },
+        { href: "/consultation", label: "Expert Consultation" }
+      ]
+    },
+    {
+      label: translate("countries"),
+      type: "dropdown",
+      children: [
+        { href: "/countries", label: "All Countries" },
+        { href: "/countries/canada", label: "🇨🇦 Canada" },
+        { href: "/countries/australia", label: "🇦🇺 Australia" },
+        { href: "/countries/uk", label: "🇬🇧 United Kingdom" },
+        { href: "/countries/usa", label: "🇺🇸 United States" },
+        { href: "/countries/germany", label: "🇩🇪 Germany" },
+        { href: "/countries/singapore", label: "🇸🇬 Singapore" },
+        { href: "/countries/new-zealand", label: "🇳🇿 New Zealand" },
+        { href: "/countries/uae", label: "🇦🇪 UAE" }
+      ]
+    },
+    {
+      label: "Special",
+      type: "dropdown",
+      children: [
+        { href: "/special/quantum-wallet", label: "💎 Quantum Wallet" },
+        { href: "/special/vanhsya-difference", label: "⭐ VANHSYA Difference" },
+        { href: "/special/why-choose-vanhsya", label: "🏆 Why Choose Us" },
+        { href: "/referral-program", label: "🎯 Referral Program" },
+        { href: "/lucky-draw", label: "🎲 Lucky Draw" },
+        { href: "/emi-payment", label: "💳 EMI Payment" },
+        { href: "/earnings-wallet", label: "💰 Earnings Wallet" }
+      ]
+    },
+    {
+      label: "Tools",
+      type: "dropdown",
+      children: [
+        { href: "/tools", label: "All Tools" },
+        { href: "/tools/eligibility-calculator", label: "Eligibility Calculator" },
+        { href: "/tools/document-checklist", label: "Document Checklist" },
+        { href: "/tools/scam-detector", label: "Scam Detector" },
+        { href: "/tools/document-generator", label: "Document Generator" },
+        { href: "/tools/visa-tracker", label: "Visa Tracker" },
+        { href: "/portal/dashboard", label: "Client Portal" }
+      ]
+    },
+    { href: "/success-stories", label: translate("success-stories"), type: "link" },
+    { href: "/about", label: translate("about"), type: "link" },
+    { href: "/contact", label: translate("contact"), type: "link" }
   ];
+
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   return (
     <>
@@ -148,38 +215,92 @@ export default function Navigation() {
       {/* Main Navigation */}
       <header className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' 
-          : 'bg-gradient-to-r from-[#6a1b9a] via-[#9c27b0] to-[#ba68c8]'
+          ? 'bg-white/98 backdrop-blur-lg shadow-xl border-b-2 border-purple-100' 
+          : 'bg-gradient-to-r from-[#6a1b9a] via-[#9c27b0] to-[#ba68c8] shadow-lg'
       }`}>
-        <div className="max-w-7xl mx-auto h-16 flex items-center justify-between px-4">
+        <div className="max-w-7xl mx-auto h-20 flex items-center justify-between px-4 lg:px-6">
           {/* Logo */}
           <Link href="/" className="flex items-center transition-all hover:scale-105 duration-300">
-            <div className="relative">
+            <div className="relative flex items-center gap-3">
               <Image
-                src="/images/vanhsya-logo-main.png"
+                src="/images/logo.png"
                 alt="VANHSYA Global Migration"
-                width={180}
+                width={45}
                 height={45}
-                className="h-10 w-auto object-contain filter drop-shadow-lg"
+                className="h-10 w-10 object-contain filter drop-shadow-lg"
                 priority
               />
+              <div className={`font-bold text-xl tracking-tight ${
+                isScrolled ? 'text-purple-700' : 'text-white'
+              }`}>
+                VANHSYA
+              </div>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex gap-4 items-center">
-            {links.slice(0, 8).map(link => (
-              <Link 
-                key={link.href} 
-                href={link.href} 
-                className={`text-sm font-medium transition-all hover:scale-105 px-3 py-2 rounded-lg ${
-                  isScrolled 
-                    ? 'text-gray-700 hover:text-purple-700 hover:bg-purple-50' 
-                    : 'text-white/90 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {link.label}
-              </Link>
+          <nav className="hidden lg:flex gap-1 items-center">
+            {navigationItems.slice(0, 7).map((item, index) => (
+              <div key={index} className="relative">
+                {item.type === "link" ? (
+                  <Link 
+                    href={item.href!} 
+                    className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl border-2 border-transparent ${
+                      isScrolled 
+                        ? 'text-gray-700 hover:text-purple-700 hover:bg-purple-50 hover:border-purple-200' 
+                        : 'text-white/90 hover:text-white hover:bg-white/15 hover:border-white/20'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <>
+                    <button
+                      onMouseEnter={() => setOpenDropdown(item.label)}
+                      onMouseLeave={() => setOpenDropdown(null)}
+                      className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl flex items-center gap-2 border-2 border-transparent ${
+                        isScrolled 
+                          ? 'text-gray-700 hover:text-purple-700 hover:bg-purple-50 hover:border-purple-200' 
+                          : 'text-white/90 hover:text-white hover:bg-white/15 hover:border-white/20'
+                      } ${openDropdown === item.label ? (isScrolled ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-white/15 text-white border-white/20') : ''}`}
+                    >
+                      {item.label}
+                      <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 ${openDropdown === item.label ? 'rotate-180' : ''}`} />
+                    </button>
+                    
+                    <AnimatePresence>
+                      {openDropdown === item.label && (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.95, y: -10 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.95, y: -10 }}
+                          onMouseEnter={() => setOpenDropdown(item.label)}
+                          onMouseLeave={() => setOpenDropdown(null)}
+                          className="absolute top-12 left-0 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 w-72 z-50 backdrop-blur-sm"
+                          style={{
+                            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05)'
+                          }}
+                        >
+                          <div className="px-4 py-2 border-b border-gray-100 mb-2">
+                            <h3 className="font-semibold text-gray-800 text-sm uppercase tracking-wide">
+                              {item.label}
+                            </h3>
+                          </div>
+                          {item.children?.map((child, childIndex) => (
+                            <Link
+                              key={childIndex}
+                              href={child.href}
+                              className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 hover:text-purple-700 transition-all duration-200 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6"
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -189,15 +310,15 @@ export default function Navigation() {
             <div className="relative">
               <button
                 onClick={() => setShowLangSelector(!showLangSelector)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all border-2 border-transparent ${
                   isScrolled 
-                    ? 'bg-gray-100 hover:bg-gray-200 text-gray-700' 
-                    : 'bg-white/10 hover:bg-white/20 text-white'
+                    ? 'bg-gray-100 hover:bg-gray-200 text-gray-700 hover:border-gray-300' 
+                    : 'bg-white/15 hover:bg-white/25 text-white hover:border-white/30'
                 }`}
               >
-                <span className="text-base">{selectedLanguage.flag}</span>
-                <span className="text-xs font-medium hidden sm:block">{selectedLanguage.code.toUpperCase()}</span>
-                <ChevronDownIcon className={`w-3 h-3 transition-transform ${showLangSelector ? 'rotate-180' : ''}`} />
+                <span className="text-lg">{selectedLanguage.flag}</span>
+                <span className="text-sm font-semibold hidden sm:block">{selectedLanguage.code.toUpperCase()}</span>
+                <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 ${showLangSelector ? 'rotate-180' : ''}`} />
               </button>
 
               <AnimatePresence>
@@ -206,24 +327,27 @@ export default function Navigation() {
                     initial={{ opacity: 0, scale: 0.95, y: -10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                    className="absolute top-12 right-0 bg-white rounded-lg shadow-xl border border-gray-200 py-2 w-48 z-50"
+                    className="absolute top-14 right-0 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 w-56 z-50"
+                    style={{
+                      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'
+                    }}
                   >
-                    <div className="px-4 py-2 border-b border-gray-100">
+                    <div className="px-4 py-2 border-b border-gray-100 mb-2">
                       <div className="flex items-center gap-2 text-gray-700">
-                        <GlobeAltIcon className="w-4 h-4" />
-                        <span className="font-medium text-sm">Language</span>
+                        <GlobeAltIcon className="w-5 h-5 text-purple-600" />
+                        <span className="font-semibold text-sm uppercase tracking-wide">Language</span>
                       </div>
                     </div>
                     {languages.map((language) => (
                       <button
                         key={language.code}
                         onClick={() => handleLanguageChange(language)}
-                        className={`w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 ${
-                          selectedLanguage.code === language.code ? 'bg-purple-50 text-purple-700' : 'text-gray-700'
+                        className={`w-full px-4 py-3 text-left hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 transition-all duration-200 flex items-center gap-3 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6 ${
+                          selectedLanguage.code === language.code ? 'bg-purple-50 text-purple-700 border-purple-500 pl-6' : 'text-gray-700'
                         }`}
                       >
-                        <span className="text-lg">{language.flag}</span>
-                        <span className="font-medium">{language.name}</span>
+                        <span className="text-xl">{language.flag}</span>
+                        <span>{language.name}</span>
                       </button>
                     ))}
                   </motion.div>
@@ -237,10 +361,10 @@ export default function Navigation() {
             {/* CTA Button */}
             <Link 
               href="/consultation" 
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 ${
+              className={`px-6 py-3 rounded-full text-sm font-bold transition-all hover:scale-105 shadow-lg hover:shadow-xl ${
                 isScrolled 
-                  ? 'bg-gradient-to-r from-purple-600 to-purple-500 text-white hover:from-purple-700 hover:to-purple-600' 
-                  : 'bg-white text-purple-700 hover:bg-gray-100'
+                  ? 'bg-gradient-to-r from-purple-600 to-purple-500 text-white hover:from-purple-700 hover:to-purple-600 border-2 border-purple-200' 
+                  : 'bg-white text-purple-700 hover:bg-gray-100 border-2 border-white/20'
               }`}
             >
               {translate('getStarted')}
@@ -270,15 +394,42 @@ export default function Navigation() {
               className="lg:hidden bg-white shadow-lg border-t border-gray-200"
             >
               <div className="px-4 py-4 space-y-2">
-                {links.map(link => (
-                  <Link 
-                    key={link.href}
-                    href={link.href} 
-                    className="block px-3 py-2 text-gray-800 font-medium hover:bg-purple-50 hover:text-purple-700 rounded-md transition-colors"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
+                {navigationItems.map((item, index) => (
+                  <div key={index}>
+                    {item.type === "link" ? (
+                      <Link 
+                        href={item.href!}
+                        className="block px-3 py-2 text-gray-800 font-medium hover:bg-purple-50 hover:text-purple-700 rounded-md transition-colors"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <div>
+                        <button
+                          onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
+                          className="w-full flex items-center justify-between px-3 py-2 text-gray-800 font-medium hover:bg-purple-50 hover:text-purple-700 rounded-md transition-colors"
+                        >
+                          {item.label}
+                          <ChevronDownIcon className={`w-4 h-4 transition-transform ${openDropdown === item.label ? 'rotate-180' : ''}`} />
+                        </button>
+                        {openDropdown === item.label && (
+                          <div className="ml-4 mt-2 space-y-1">
+                            {item.children?.map((child, childIndex) => (
+                              <Link
+                                key={childIndex}
+                                href={child.href}
+                                className="block px-3 py-2 text-sm text-gray-600 hover:bg-purple-50 hover:text-purple-700 rounded-md transition-colors"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 ))}
                 
                 {/* Mobile Language & Currency */}

@@ -2,9 +2,9 @@
 
 import { motion } from 'framer-motion';
 import { 
-  User, FileText, Clock, CheckCircle, AlertCircle, Calendar, 
+  User, FileText, Clock, CheckCircle, AlertCircle, 
   Upload, Download, MessageCircle, Settings, LogOut, Bell,
-  BarChart3, TrendingUp, Globe, Shield
+  BarChart3, TrendingUp, Globe
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';

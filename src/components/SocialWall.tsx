@@ -41,54 +41,55 @@ function LightboxModal({ post, onClose }: LightboxModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <div className="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+    <aside className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <article className="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
         {/* Header */}
-        <div className={`bg-gradient-to-r ${platformColors[post.platform]} p-6 text-white`}>
-          <div className="flex items-center justify-between">
-            <div>
+        <header className={`bg-gradient-to-r ${platformColors[post.platform]} p-6 text-white`}>
+          <section className="flex items-center justify-between">
+            <section>
               <h3 className="text-xl font-bold">{post.title}</h3>
               <p className="text-white/80 capitalize">{post.platform} • {post.author}</p>
-            </div>
+            </section>
             <button
               onClick={onClose}
+              aria-label="Close modal"
               className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
-          </div>
-        </div>
+          </section>
+        </header>
 
         {/* Content */}
-        <div className="p-6">
-          <div className="relative aspect-square mb-6 rounded-xl overflow-hidden">
+        <main className="p-6">
+          <figure className="relative aspect-square mb-6 rounded-xl overflow-hidden">
             <Image
               src={post.image}
               alt={post.title}
               fill
               className="object-cover"
             />
-          </div>
+          </figure>
 
           <p className="text-gray-700 leading-relaxed mb-6">
             {post.description}
           </p>
 
           {/* Engagement Stats */}
-          <div className="flex items-center gap-6 mb-6 text-gray-500">
-            <div className="flex items-center gap-2">
+          <section className="flex items-center gap-6 mb-6 text-gray-500">
+            <aside className="flex items-center gap-2">
               <Heart className="w-4 h-4" />
               <span className="text-sm">{post.likes.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center gap-2">
+            </aside>
+            <aside className="flex items-center gap-2">
               <MessageCircle className="w-4 h-4" />
               <span className="text-sm">{post.comments.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center gap-2">
+            </aside>
+            <aside className="flex items-center gap-2">
               <Share className="w-4 h-4" />
               <span className="text-sm">Share</span>
-            </div>
-          </div>
+            </aside>
+          </section>
 
           {/* CTA */}
           <a
@@ -100,9 +101,9 @@ function LightboxModal({ post, onClose }: LightboxModalProps) {
             View on {post.platform.charAt(0).toUpperCase() + post.platform.slice(1)}
             <ExternalLink className="w-4 h-4" />
           </a>
-        </div>
-      </div>
-    </div>
+        </main>
+      </article>
+    </aside>
   );
 }
 
@@ -248,68 +249,68 @@ export default function SocialWall({ className = '' }: SocialWallProps) {
     <>
       <section className={`bg-white rounded-2xl border border-gray-200 p-8 ${className}`}>
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+        <header className="text-center mb-8">
+          <section className="flex items-center justify-center gap-2 mb-3">
+            <aside className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></aside>
             <h2 className="text-2xl font-bold text-gray-900">Live Social Feed</h2>
-          </div>
+          </section>
           <p className="text-gray-600 max-w-2xl mx-auto">
             Latest updates, success stories, and immigration insights from VANHSYA's official social media channels. Updated in real-time.
           </p>
-        </div>
+        </header>
 
         {/* Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <main className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <div
+            <article
               key={post.id}
               className="group cursor-pointer rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
               onClick={() => setSelectedPost(post)}
             >
               {/* Image */}
-              <div className="relative aspect-square overflow-hidden">
+              <figure className="relative aspect-square overflow-hidden">
                 <Image
                   src={post.image}
                   alt={post.title}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <aside className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 
                 {/* Platform Badge */}
-                <div className="absolute top-3 left-3">
+                <aside className="absolute top-3 left-3">
                   <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-white/90 text-gray-800">
                     {platformIcons[post.platform]} {post.platform.charAt(0).toUpperCase() + post.platform.slice(1)}
                     {post.isLive && <span className="ml-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>}
                   </span>
-                </div>
+                </aside>
 
                 {/* Overlay Content */}
-                <div className="absolute bottom-3 left-3 right-3 text-white">
+                <section className="absolute bottom-3 left-3 right-3 text-white">
                   <h3 className="font-semibold text-sm mb-1 line-clamp-2">{post.title}</h3>
                   <p className="text-xs text-white/80">{post.author}</p>
-                </div>
-              </div>
+                </section>
+              </figure>
 
               {/* Footer */}
-              <div className="p-4">
+              <footer className="p-4">
                 <p className="text-sm text-gray-600 line-clamp-2 mb-3">
                   {post.description}
                 </p>
 
                 {/* Hashtags */}
                 {post.hashtags && (
-                  <div className="flex flex-wrap gap-1 mb-3">
+                  <nav className="flex flex-wrap gap-1 mb-3">
                     {post.hashtags.slice(0, 3).map((tag, index) => (
                       <span key={index} className="text-xs text-purple-600 bg-purple-50 px-2 py-1 rounded">
                         {tag}
                       </span>
                     ))}
-                  </div>
+                  </nav>
                 )}
                 
-                <div className="flex items-center justify-between text-xs text-gray-500">
-                  <div className="flex items-center gap-3">
+                <section className="flex items-center justify-between text-xs text-gray-500">
+                  <nav className="flex items-center gap-3">
                     <span className="flex items-center gap-1">
                       <Heart className="w-3 h-3" />
                       {post.likes.toLocaleString()}
@@ -318,27 +319,27 @@ export default function SocialWall({ className = '' }: SocialWallProps) {
                       <MessageCircle className="w-3 h-3" />
                       {post.comments}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-2">
+                  </nav>
+                  <aside className="flex items-center gap-2">
                     {post.isLive && (
                       <span className="flex items-center gap-1 text-red-500 font-medium">
                         🔴 Live
                       </span>
                     )}
-                    <span>{formatTimeAgo(post.date)}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+                    <time>{formatTimeAgo(post.date)}</time>
+                  </aside>
+                </section>
+              </footer>
+            </article>
           ))}
-        </div>
+        </main>
 
         {/* Load More */}
-        <div className="text-center mt-8">
+        <footer className="text-center mt-8">
           <button className="bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-6 rounded-xl transition-colors">
             Load More Posts
           </button>
-        </div>
+        </footer>
       </section>
 
       {/* Lightbox Modal */}

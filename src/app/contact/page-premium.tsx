@@ -177,25 +177,36 @@ export default function ContactPage() {
 
       {/* Floating Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from({ length: 12 }, (_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-3 h-3 bg-gradient-to-r from-purple-400/20 to-indigo-400/20 rounded-full"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 4 + i * 0.5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-        ))}
+        {Array.from({ length: 12 }, (_, i) => {
+          // Use deterministic positions based on index to avoid hydration mismatch
+          const positions = [
+            { top: 15, left: 10 }, { top: 25, left: 85 }, { top: 35, left: 20 },
+            { top: 45, left: 75 }, { top: 55, left: 30 }, { top: 65, left: 90 },
+            { top: 75, left: 15 }, { top: 85, left: 60 }, { top: 20, left: 50 },
+            { top: 40, left: 40 }, { top: 70, left: 70 }, { top: 90, left: 25 }
+          ];
+          const position = positions[i] || { top: 50, left: 50 };
+          
+          return (
+            <motion.div
+              key={i}
+              className="absolute w-3 h-3 bg-gradient-to-r from-purple-400/20 to-indigo-400/20 rounded-full"
+              style={{
+                top: `${position.top}%`,
+                left: `${position.left}%`,
+              }}
+              animate={{
+                scale: [1, 1.5, 1],
+                opacity: [0.3, 0.8, 0.3],
+              }}
+              transition={{
+                duration: 4 + i * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+          );
+        })}
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 relative z-10">
@@ -341,6 +352,7 @@ export default function ContactPage() {
                       name="country"
                       value={formData.country}
                       onChange={handleInputChange}
+                      title="Select your current country"
                       className="w-full px-4 py-3 bg-neutral-800/50 border border-neutral-700/50 rounded-xl text-white focus:outline-none focus:border-purple-500/50 transition-all duration-300"
                     >
                       <option value="">Select Country</option>
@@ -360,6 +372,7 @@ export default function ContactPage() {
                     name="service"
                     value={formData.service}
                     onChange={handleInputChange}
+                    title="Select service of interest"
                     className="w-full px-4 py-3 bg-neutral-800/50 border border-neutral-700/50 rounded-xl text-white focus:outline-none focus:border-purple-500/50 transition-all duration-300"
                   >
                     <option value="">Select Service</option>

@@ -106,14 +106,14 @@ export default function WhyChooseUsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       
       {/* Navigation Breadcrumbs */}
       <nav className="border-b border-slate-200 bg-white/80 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex items-center space-x-2 py-4">
+        <section className="max-w-6xl mx-auto px-4">
+          <nav className="flex items-center space-x-2 py-4">
             {breadcrumbs.map((crumb, index) => (
-              <div key={crumb.href} className="flex items-center">
+              <section key={crumb.href} className="flex items-center">
                 {index > 0 && <span className="text-slate-400 mx-2">/</span>}
                 {crumb.href && index < breadcrumbs.length - 1 ? (
                   <Link 
@@ -128,28 +128,28 @@ export default function WhyChooseUsPage() {
                     <span>{crumb.label}</span>
                   </span>
                 )}
-              </div>
+              </section>
             ))}
-          </div>
-        </div>
+          </nav>
+        </section>
       </nav>
 
       {/* Hero Section */}
       <header className="pt-32 pb-16 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <motion.div
+        <section className="max-w-6xl mx-auto text-center">
+          <motion.article
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mb-8"
           >
-            <div className="inline-flex items-center gap-3 mb-6">
-              <div className="p-3 bg-blue-100 rounded-2xl">
+            <aside className="inline-flex items-center gap-3 mb-6">
+              <aside className="p-3 bg-blue-100 rounded-2xl">
                 <Star className="w-8 h-8 text-blue-600" />
-              </div>
+              </aside>
               <span className="text-sm font-medium text-blue-600 bg-blue-50 px-4 py-2 rounded-full">
                 Trusted by 10,000+ Clients
               </span>
-            </div>
+            </aside>
             
             <h1 className="text-5xl md:text-6xl font-bold text-slate-800 mb-6">
               Why Choose <span className="text-blue-600">VANHSYA</span>
@@ -159,42 +159,39 @@ export default function WhyChooseUsPage() {
               Experience the difference with our industry-leading immigration services. 
               We've helped thousands achieve their global mobility dreams with unmatched expertise and care.
             </p>
-          </motion.div>
-        </div>
+          </motion.article>
+        </section>
       </header>
-
-      {/* Main Content */}
-      <main>
 
       {/* Achievements Stats */}
       <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
+        <article className="max-w-6xl mx-auto">
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8"
           >
             {achievements.map((achievement, index) => (
-              <div key={achievement.label} className="text-center">
-                <motion.div
+              <article key={achievement.label} className="text-center">
+                <motion.header
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                   className="text-3xl md:text-4xl font-bold text-blue-600 mb-2"
                 >
                   {achievement.number}
-                </motion.div>
-                <div className="text-slate-600 font-medium">{achievement.label}</div>
-              </div>
+                </motion.header>
+                <p className="text-slate-600 font-medium">{achievement.label}</p>
+              </article>
             ))}
-          </motion.div>
-        </div>
+          </motion.section>
+        </article>
       </section>
 
       {/* Why Choose Us Grid */}
       <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
+        <article className="max-w-6xl mx-auto">
+          <motion.header
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
@@ -205,38 +202,38 @@ export default function WhyChooseUsPage() {
             <p className="text-slate-600 max-w-2xl mx-auto">
               We're not just another immigration consultancy. Here's what makes VANHSYA the preferred choice for global migration.
             </p>
-          </motion.div>
+          </motion.header>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {reasons.map((reason, index) => (
-              <motion.div
+              <motion.article
                 key={reason.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className={`p-8 rounded-3xl border-2 ${reason.color} bg-white shadow-sm hover:shadow-lg transition-all duration-300`}
               >
-                <div className="flex items-center justify-between mb-6">
-                  <div className={`p-3 rounded-2xl ${reason.color.split(' ')[0]} ${reason.color.split(' ')[1]}`}>
+                <header className="flex items-center justify-between mb-6">
+                  <aside className={`p-3 rounded-2xl ${reason.color.split(' ')[0]} ${reason.color.split(' ')[1]}`}>
                     <reason.icon className={`w-6 h-6 ${reason.color.split(' ')[2]}`} />
-                  </div>
+                  </aside>
                   <span className={`text-sm px-3 py-1 rounded-full font-medium ${reason.color}`}>
                     {reason.stats}
                   </span>
-                </div>
+                </header>
                 
                 <h3 className="text-xl font-bold text-slate-800 mb-3">{reason.title}</h3>
                 <p className="text-slate-600 leading-relaxed">{reason.description}</p>
-              </motion.div>
+              </motion.article>
             ))}
-          </div>
-        </div>
+          </section>
+        </article>
       </section>
 
       {/* Client Testimonials */}
       <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
+        <article className="max-w-6xl mx-auto">
+          <motion.header
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
@@ -247,47 +244,47 @@ export default function WhyChooseUsPage() {
             <p className="text-slate-600 max-w-2xl mx-auto">
               Real stories from real people who achieved their immigration goals with VANHSYA.
             </p>
-          </motion.div>
+          </motion.header>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <section className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <motion.div
+              <motion.article
                 key={testimonial.name}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className="bg-slate-50 rounded-3xl p-8 border border-slate-200"
               >
-                <div className="flex items-center gap-1 mb-4">
+                <aside className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
                   ))}
-                </div>
+                </aside>
                 
                 <blockquote className="text-slate-700 mb-6 leading-relaxed">
                   "{testimonial.quote}"
                 </blockquote>
                 
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <footer className="flex items-center gap-4">
+                  <aside className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
                     <Users className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-800">{testimonial.name}</div>
-                    <div className="text-sm text-slate-500">{testimonial.location}</div>
-                    <div className="text-sm text-blue-600">{testimonial.program}</div>
-                  </div>
-                </div>
-              </motion.div>
+                  </aside>
+                  <section>
+                    <header className="font-semibold text-slate-800">{testimonial.name}</header>
+                    <p className="text-sm text-slate-500">{testimonial.location}</p>
+                    <p className="text-sm text-blue-600">{testimonial.program}</p>
+                  </section>
+                </footer>
+              </motion.article>
             ))}
-          </div>
-        </div>
+          </section>
+        </article>
       </section>
 
       {/* CTA Section */}
       <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
+        <article className="max-w-4xl mx-auto">
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-8 md:p-12 text-center text-white"
@@ -300,7 +297,7 @@ export default function WhyChooseUsPage() {
               Let's make your global mobility dream a reality.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <nav className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/consultation"
                 className="px-8 py-4 bg-white text-blue-600 rounded-2xl font-semibold hover:bg-blue-50 transition-colors inline-flex items-center justify-center gap-2"
@@ -314,13 +311,12 @@ export default function WhyChooseUsPage() {
               >
                 Contact Us
               </Link>
-            </div>
-          </motion.div>
-        </div>
+            </nav>
+          </motion.section>
+        </article>
       </section>
-      </main>
 
       <Footer />
-    </div>
+    </main>
   );
 }

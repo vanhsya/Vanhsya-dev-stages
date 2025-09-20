@@ -111,6 +111,33 @@ export default function SmoothAnimatedTimeline() {
     offset: ["start end", "end start"]
   });
 
+  // Button click handlers
+  const handleLearnMore = (stepId: number) => {
+    switch (stepId) {
+      case 1:
+        window.location.href = '/consultation';
+        break;
+      case 2:
+        window.location.href = '/services/documentation';
+        break;
+      case 3:
+        window.location.href = '/services/application-support';
+        break;
+      case 4:
+        window.location.href = '/services/processing-support';
+        break;
+      case 5:
+        window.location.href = '/services/settlement-support';
+        break;
+      default:
+        window.location.href = '/services';
+    }
+  };
+
+  const handleBookConsultation = () => {
+    window.location.href = '/consultation';
+  };
+
   return (
     <section 
       ref={containerRef}
@@ -210,7 +237,7 @@ export default function SmoothAnimatedTimeline() {
         {/* Timeline */}
         <div className="relative max-w-6xl mx-auto">
           {/* Progress Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-neutral-800 transform md:-translate-x-0.5">
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-neutral-800 transform md:-translate-x-0.5 z-0">
             <motion.div
               className="w-full bg-gradient-to-b from-purple-500 via-violet-500 to-indigo-500 origin-top"
               style={{ 
@@ -220,36 +247,29 @@ export default function SmoothAnimatedTimeline() {
           </div>
 
           {/* Timeline Steps */}
-          <div className="space-y-20">
+          <div className="space-y-16 md:space-y-20 relative z-10">
             {timelineSteps.map((step, index) => (
               <motion.div
                 key={step.id}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.8, delay: step.delay }}
-                className={`relative flex flex-col md:flex-row items-start gap-8 ${
+                className={`relative flex items-center ${
                   index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
+                } flex-col md:gap-8 gap-4`}
               >
-                {/* Timeline Node */}
-                <div className="relative flex-shrink-0">
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    className={`w-16 h-16 rounded-full bg-gradient-to-r ${step.color} flex items-center justify-center shadow-lg z-10 relative`}
-                  >
-                    <step.icon className="w-8 h-8 text-white" />
-                  </motion.div>
-                  
-                  {/* Glow Effect */}
-                  <div className={`absolute inset-0 w-16 h-16 rounded-full ${step.bgGlow} blur-xl opacity-50`} />
+                {/* Timeline Icon */}
+                <div className={`absolute left-8 md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2 w-16 h-16 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center shadow-lg z-20 ${step.bgGlow} border-4 border-neutral-900`}>
+                  <step.icon className="w-8 h-8 text-white" />
                 </div>
 
                 {/* Content Card */}
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className={`flex-1 max-w-lg bg-gradient-to-br from-neutral-900/80 to-neutral-900/40 backdrop-blur-xl border border-neutral-800/50 rounded-2xl p-8 hover:border-neutral-700/50 transition-all duration-300 ${
-                    index % 2 === 0 ? 'md:ml-8' : 'md:mr-8'
-                  }`}
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  className={`flex-1 max-w-lg bg-gradient-to-br from-neutral-900/90 to-neutral-900/50 backdrop-blur-xl border border-neutral-800/60 rounded-2xl p-8 hover:border-neutral-700/60 transition-all duration-300 shadow-xl ${
+                    index % 2 === 0 ? 'md:ml-16' : 'md:mr-16'
+                  } ml-16 md:ml-0`}
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
@@ -283,6 +303,7 @@ export default function SmoothAnimatedTimeline() {
 
                   {/* Action Button */}
                   <motion.button
+                    onClick={() => handleLearnMore(step.id)}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className={`inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${step.color} text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300`}
@@ -320,6 +341,7 @@ export default function SmoothAnimatedTimeline() {
               Your success story starts with a simple conversation.
             </p>
             <motion.button
+              onClick={handleBookConsultation}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2"

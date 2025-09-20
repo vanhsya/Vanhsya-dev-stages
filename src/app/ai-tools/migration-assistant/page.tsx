@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Brain, MessageSquare, FileCheck, Calculator, Sparkles, ArrowRight, CheckCircle, Star, Globe, Users } from 'lucide-react';
+import { Brain, MessageSquare, FileCheck, Calculator, ArrowRight, CheckCircle, Star, Globe, Users } from 'lucide-react';
 import Footer from '@/components/Footer';
 
 interface ChatMessage {

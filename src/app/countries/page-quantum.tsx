@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -352,11 +352,33 @@ const QuantumCountriesPage = () => {
   const [selectedRegion, setSelectedRegion] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [isClient, setIsClient] = useState(false);
+  const [particlePositions, setParticlePositions] = useState<Array<{top: number, left: number, duration: number, delay: number}>>([]);
+  const [cardParticlePositions, setCardParticlePositions] = useState<Array<{top: number, left: number}>>([]);
   
   const heroRef = useRef(null);
   const isHeroInView = useInView(heroRef, { once: true });
   const { scrollYProgress } = useScroll();
   const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+
+  useEffect(() => {
+    setIsClient(true);
+    // Generate particle positions client-side
+    const positions = Array.from({ length: 50 }, () => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      duration: 3 + Math.random() * 2,
+      delay: Math.random() * 2
+    }));
+    setParticlePositions(positions);
+    
+    // Generate card particle positions
+    const cardPositions = Array.from({ length: 8 }, () => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100
+    }));
+    setCardParticlePositions(cardPositions);
+  }, []);
 
   const filteredCountries = countries.filter(country => {
     const regionMatch = selectedRegion === 'all' || country.region === selectedRegion;
@@ -387,13 +409,13 @@ const QuantumCountriesPage = () => {
       >
         {/* Quantum Particles Background */}
         <div className="absolute inset-0 overflow-hidden">
-          {[...Array(50)].map((_, i) => (
+          {isClient && particlePositions.map((particle, i) => (
             <motion.div
               key={i}
               className="absolute w-1 h-1 bg-cyan-400 rounded-full"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: `${particle.left}%`,
+                top: `${particle.top}%`,
               }}
               animate={{
                 y: [0, -30, 0],
@@ -401,9 +423,9 @@ const QuantumCountriesPage = () => {
                 scale: [0, 1, 0],
               }}
               transition={{
-                duration: 3 + Math.random() * 2,
+                duration: particle.duration,
                 repeat: Infinity,
-                delay: Math.random() * 2,
+                delay: particle.delay,
               }}
             />
           ))}
@@ -902,13 +924,13 @@ const QuantumCountriesPage = () => {
 
                   {/* Quantum Floating Particles Effect */}
                   <div className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
-                    {[...Array(8)].map((_, i) => (
+                    {isClient && cardParticlePositions.map((particle, i) => (
                       <motion.div
                         key={i}
                         className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-0 group-hover:opacity-100"
                         style={{
-                          left: `${Math.random() * 100}%`,
-                          top: `${Math.random() * 100}%`,
+                          left: `${particle.left}%`,
+                          top: `${particle.top}%`,
                         }}
                         animate={{
                           y: [0, -20, 0],

@@ -5,7 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
-import CurrencySelector from './CurrencySelector';
+import CurrencySelector from '@/components/CurrencySelector';
+import { ClientOnly } from '@/components/ClientOnly';
 
 // Language interface and data
 interface Language {
@@ -157,6 +158,7 @@ export default function Navigation() {
       label: "Special",
       type: "dropdown",
       children: [
+        { href: "/strategic-roadmap", label: "🚀 Strategic Roadmap" },
         { href: "/special/quantum-wallet", label: "💎 Quantum Wallet" },
         { href: "/special/vanhsya-difference", label: "⭐ VANHSYA Difference" },
         { href: "/special/why-choose-vanhsya", label: "🏆 Why Choose Us" },
@@ -188,84 +190,132 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Global Stats Bar */}
-      <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-green-600 text-white py-2">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-center gap-6 text-sm overflow-x-auto">
-            <div className="flex items-center gap-1 whitespace-nowrap">
-              <span className="font-bold">{stats.successRate}%</span>
-              <span className="opacity-90">Success Rate</span>
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap">
-              <span className="font-bold">{stats.visasApproved.toLocaleString()}</span>
-              <span className="opacity-90">Visas Approved</span>
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap">
-              <span className="font-bold">{stats.clientsServed.toLocaleString()}</span>
-              <span className="opacity-90">Clients Served</span>
-            </div>
-            <div className="flex items-center gap-1 whitespace-nowrap">
-              <span className="font-bold">{stats.countriesServed}</span>
-              <span className="opacity-90">Countries</span>
-            </div>
+      {/* Enhanced Global Stats Bar */}
+      <div className="relative bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-600 text-white py-3 overflow-hidden">
+        {/* Animated background pattern - wrapped in ClientOnly to prevent hydration mismatch */}
+        <ClientOnly>
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,_rgba(255,255,255,0.3)_0%,_transparent_50%)] animate-pulse" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,_rgba(255,255,255,0.2)_0%,_transparent_50%)] animate-pulse" style={{ animationDelay: '1s' }} />
+          </div>
+        </ClientOnly>
+        
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="flex items-center justify-center gap-8 text-sm overflow-x-auto">
+            <motion.div 
+              className="flex items-center gap-2 whitespace-nowrap"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+              <span className="font-bold text-lg">{stats.successRate}%</span>
+              <span className="opacity-90 font-medium">Success Rate</span>
+            </motion.div>
+            <motion.div 
+              className="flex items-center gap-2 whitespace-nowrap"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
+              <span className="font-bold text-lg">{stats.visasApproved.toLocaleString()}</span>
+              <span className="opacity-90 font-medium">Visas Approved</span>
+            </motion.div>
+            <motion.div 
+              className="flex items-center gap-2 whitespace-nowrap"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
+              <span className="font-bold text-lg">{stats.clientsServed.toLocaleString()}</span>
+              <span className="opacity-90 font-medium">Clients Served</span>
+            </motion.div>
+            <motion.div 
+              className="flex items-center gap-2 whitespace-nowrap"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <span className="font-bold text-lg">{stats.countriesServed}</span>
+              <span className="opacity-90 font-medium">Countries</span>
+            </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <header className={`sticky top-0 z-50 transition-all duration-300 ${
+      {/* Enhanced Main Navigation */}
+      <header className={`sticky top-0 z-50 transition-all duration-500 ${
         isScrolled 
-          ? 'bg-white/98 backdrop-blur-lg shadow-xl border-b-2 border-purple-100' 
-          : 'bg-gradient-to-r from-[#6a1b9a] via-[#9c27b0] to-[#ba68c8] shadow-lg'
+          ? 'bg-white/95 backdrop-blur-xl shadow-2xl border-b border-purple-200/50' 
+          : 'bg-gradient-to-r from-[#6a1b9a] via-[#9c27b0] to-[#e1bee7] shadow-2xl'
       }`}>
-        <div className="max-w-7xl mx-auto h-20 flex items-center justify-between px-4 lg:px-6">
-          {/* Logo */}
-          <Link href="/" className="flex items-center transition-all hover:scale-105 duration-300">
+        {/* Animated background glow - wrapped in ClientOnly to prevent hydration mismatch */}
+        <ClientOnly>
+          <div className={`absolute inset-0 transition-opacity duration-500 ${
+            isScrolled ? 'opacity-0' : 'opacity-100'
+          }`}>
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-blue-600/20 to-emerald-600/20 blur-xl" />
+          </div>
+        </ClientOnly>
+        
+        <div className="max-w-7xl mx-auto h-20 flex items-center justify-between px-4 lg:px-6 relative z-10">
+          {/* Enhanced Logo */}
+          <Link href="/" className="flex items-center transition-all hover:scale-105 duration-300 group">
             <div className="relative flex items-center gap-3">
-              <Image
-                src="/images/logo.png"
-                alt="VANHSYA Global Migration"
-                width={45}
-                height={45}
-                className="h-10 w-10 object-contain filter drop-shadow-lg"
-                priority
-              />
-              <div className={`font-bold text-xl tracking-tight ${
-                isScrolled ? 'text-purple-700' : 'text-white'
+              <div className="relative">
+                <Image
+                  src="/images/logo.png"
+                  alt="VANHSYA Global Migration"
+                  width={45}
+                  height={45}
+                  className="h-10 w-10 object-contain filter drop-shadow-lg transition-transform group-hover:rotate-12 duration-300"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-400/30 to-blue-400/30 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              <div className={`font-bold text-xl tracking-tight transition-all duration-300 ${
+                isScrolled 
+                  ? 'text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-blue-600 to-emerald-600' 
+                  : 'text-white drop-shadow-lg'
               }`}>
                 VANHSYA
               </div>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Enhanced Desktop Navigation */}
           <nav className="hidden lg:flex gap-1 items-center">
             {navigationItems.slice(0, 7).map((item, index) => (
               <div key={index} className="relative">
                 {item.type === "link" ? (
                   <Link 
                     href={item.href!} 
-                    className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl border-2 border-transparent ${
+                    className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl border-2 border-transparent relative overflow-hidden group ${
                       isScrolled 
-                        ? 'text-gray-700 hover:text-purple-700 hover:bg-purple-50 hover:border-purple-200' 
+                        ? 'text-gray-700 hover:text-purple-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 hover:border-purple-200' 
                         : 'text-white/90 hover:text-white hover:bg-white/15 hover:border-white/20'
                     }`}
                   >
-                    {item.label}
+                    <span className="relative z-10">{item.label}</span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </Link>
                 ) : (
                   <>
                     <button
                       onMouseEnter={() => setOpenDropdown(item.label)}
                       onMouseLeave={() => setOpenDropdown(null)}
-                      className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl flex items-center gap-2 border-2 border-transparent ${
+                      className={`text-sm font-semibold transition-all hover:scale-105 px-4 py-2.5 rounded-xl flex items-center gap-2 border-2 border-transparent relative overflow-hidden group ${
                         isScrolled 
-                          ? 'text-gray-700 hover:text-purple-700 hover:bg-purple-50 hover:border-purple-200' 
+                          ? 'text-gray-700 hover:text-purple-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 hover:border-purple-200' 
                           : 'text-white/90 hover:text-white hover:bg-white/15 hover:border-white/20'
-                      } ${openDropdown === item.label ? (isScrolled ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-white/15 text-white border-white/20') : ''}`}
+                      } ${openDropdown === item.label ? (isScrolled ? 'bg-gradient-to-r from-purple-50 to-blue-50 text-purple-700 border-purple-200' : 'bg-white/15 text-white border-white/20') : ''}`}
                     >
-                      {item.label}
-                      <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 ${openDropdown === item.label ? 'rotate-180' : ''}`} />
+                      <span className="relative z-10">{item.label}</span>
+                      <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 relative z-10 ${openDropdown === item.label ? 'rotate-180' : ''}`} />
+                      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </button>
                     
                     <AnimatePresence>
@@ -276,13 +326,13 @@ export default function Navigation() {
                           exit={{ opacity: 0, scale: 0.95, y: -10 }}
                           onMouseEnter={() => setOpenDropdown(item.label)}
                           onMouseLeave={() => setOpenDropdown(null)}
-                          className="absolute top-12 left-0 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 w-72 z-50 backdrop-blur-sm"
+                          className="absolute top-12 left-0 bg-white/95 backdrop-blur-xl rounded-xl shadow-2xl border border-purple-200/50 py-3 w-72 z-50"
                           style={{
-                            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05)'
+                            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(147, 51, 234, 0.1)'
                           }}
                         >
-                          <div className="px-4 py-2 border-b border-gray-100 mb-2">
-                            <h3 className="font-semibold text-gray-800 text-sm uppercase tracking-wide">
+                          <div className="px-4 py-2 border-b border-purple-100/50 mb-2">
+                            <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-blue-600 text-sm uppercase tracking-wide">
                               {item.label}
                             </h3>
                           </div>
@@ -290,9 +340,10 @@ export default function Navigation() {
                             <Link
                               key={childIndex}
                               href={child.href}
-                              className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 hover:text-purple-700 transition-all duration-200 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6"
+                              className="block px-4 py-3 text-gray-700 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 hover:text-purple-700 transition-all duration-200 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6 relative group"
                             >
-                              {child.label}
+                              <span className="relative z-10">{child.label}</span>
+                              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                             </Link>
                           ))}
                         </motion.div>
@@ -304,21 +355,22 @@ export default function Navigation() {
             ))}
           </nav>
 
-          {/* Controls */}
+          {/* Enhanced Controls */}
           <div className="flex items-center gap-3">
-            {/* Language Selector */}
+            {/* Enhanced Language Selector */}
             <div className="relative">
               <button
                 onClick={() => setShowLangSelector(!showLangSelector)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all border-2 border-transparent ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all border-2 border-transparent relative overflow-hidden group ${
                   isScrolled 
-                    ? 'bg-gray-100 hover:bg-gray-200 text-gray-700 hover:border-gray-300' 
+                    ? 'bg-gradient-to-r from-gray-100 to-gray-50 hover:from-purple-50 hover:to-blue-50 text-gray-700 hover:border-purple-200' 
                     : 'bg-white/15 hover:bg-white/25 text-white hover:border-white/30'
                 }`}
               >
-                <span className="text-lg">{selectedLanguage.flag}</span>
-                <span className="text-sm font-semibold hidden sm:block">{selectedLanguage.code.toUpperCase()}</span>
-                <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 ${showLangSelector ? 'rotate-180' : ''}`} />
+                <span className="text-lg relative z-10">{selectedLanguage.flag}</span>
+                <span className="text-sm font-semibold hidden sm:block relative z-10">{selectedLanguage.code.toUpperCase()}</span>
+                <ChevronDownIcon className={`w-4 h-4 transition-transform duration-200 relative z-10 ${showLangSelector ? 'rotate-180' : ''}`} />
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
 
               <AnimatePresence>
@@ -327,27 +379,28 @@ export default function Navigation() {
                     initial={{ opacity: 0, scale: 0.95, y: -10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                    className="absolute top-14 right-0 bg-white rounded-xl shadow-2xl border border-gray-100 py-3 w-56 z-50"
+                    className="absolute top-14 right-0 bg-white/95 backdrop-blur-xl rounded-xl shadow-2xl border border-purple-200/50 py-3 w-56 z-50"
                     style={{
-                      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'
+                      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(147, 51, 234, 0.1)'
                     }}
                   >
-                    <div className="px-4 py-2 border-b border-gray-100 mb-2">
+                    <div className="px-4 py-2 border-b border-purple-100/50 mb-2">
                       <div className="flex items-center gap-2 text-gray-700">
                         <GlobeAltIcon className="w-5 h-5 text-purple-600" />
-                        <span className="font-semibold text-sm uppercase tracking-wide">Language</span>
+                        <span className="font-semibold text-sm uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-blue-600">Language</span>
                       </div>
                     </div>
                     {languages.map((language) => (
                       <button
                         key={language.code}
                         onClick={() => handleLanguageChange(language)}
-                        className={`w-full px-4 py-3 text-left hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 transition-all duration-200 flex items-center gap-3 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6 ${
-                          selectedLanguage.code === language.code ? 'bg-purple-50 text-purple-700 border-purple-500 pl-6' : 'text-gray-700'
+                        className={`w-full px-4 py-3 text-left hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 transition-all duration-200 flex items-center gap-3 font-medium border-l-2 border-transparent hover:border-purple-500 hover:pl-6 relative group ${
+                          selectedLanguage.code === language.code ? 'bg-gradient-to-r from-purple-50 to-blue-50 text-purple-700 border-purple-500 pl-6' : 'text-gray-700'
                         }`}
                       >
-                        <span className="text-xl">{language.flag}</span>
-                        <span>{language.name}</span>
+                        <span className="text-xl relative z-10">{language.flag}</span>
+                        <span className="relative z-10">{language.name}</span>
+                        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </button>
                     ))}
                   </motion.div>
@@ -358,16 +411,17 @@ export default function Navigation() {
             {/* Currency Selector */}
             <CurrencySelector variant="icon-only" className="hidden sm:block" />
 
-            {/* CTA Button */}
+            {/* Enhanced CTA Button */}
             <Link 
               href="/consultation" 
-              className={`px-6 py-3 rounded-full text-sm font-bold transition-all hover:scale-105 shadow-lg hover:shadow-xl ${
+              className={`px-6 py-3 rounded-full text-sm font-bold transition-all hover:scale-105 shadow-lg hover:shadow-xl relative overflow-hidden group ${
                 isScrolled 
-                  ? 'bg-gradient-to-r from-purple-600 to-purple-500 text-white hover:from-purple-700 hover:to-purple-600 border-2 border-purple-200' 
+                  ? 'bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-600 text-white hover:from-purple-700 hover:via-blue-700 hover:to-emerald-700 border-2 border-purple-200' 
                   : 'bg-white text-purple-700 hover:bg-gray-100 border-2 border-white/20'
               }`}
             >
-              {translate('getStarted')}
+              <span className="relative z-10">{translate('getStarted')}</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </Link>
 
             {/* Mobile menu button */}

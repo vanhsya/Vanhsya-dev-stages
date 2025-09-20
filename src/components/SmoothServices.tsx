@@ -117,25 +117,26 @@ export default function SmoothServices() {
         className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
       >
         {/* Section Header */}
-        <div className="text-center max-w-4xl mx-auto mb-20">
+        <div className="text-center max-w-5xl mx-auto mb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 font-medium text-sm mb-6"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500/15 via-violet-500/10 to-indigo-500/15 border border-purple-500/30 text-purple-200 font-semibold text-sm mb-8 shadow-lg backdrop-blur-sm"
           >
-            <Zap className="w-4 h-4" />
+            <Zap className="w-5 h-5" />
             AI-Powered Services
+            <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
           </motion.div>
           
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-8 leading-tight tracking-tight"
           >
             Intelligent Immigration
-            <span className="block bg-gradient-to-r from-purple-400 via-violet-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-purple-300 via-violet-300 to-indigo-300 bg-clip-text text-transparent animate-gradient-x">
               Technology Suite
             </span>
           </motion.h2>
@@ -144,15 +145,37 @@ export default function SmoothServices() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl text-neutral-300 leading-relaxed"
+            className="text-xl md:text-2xl text-neutral-300 leading-relaxed max-w-4xl mx-auto font-light"
           >
             Experience the future of immigration with our cutting-edge AI platform. 
-            Every service is designed to maximize your success and minimize processing time.
+            <span className="text-white font-medium"> Every service is designed to maximize your success</span> and minimize processing time.
           </motion.p>
+          
+          {/* Enhanced Stats Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-neutral-800/50"
+          >
+            {[
+              { value: '99.8%', label: 'Success Rate', icon: Award },
+              { value: '50K+', label: 'Happy Clients', icon: Users },
+              { value: '60%', label: 'Faster Process', icon: Clock },
+            ].map((stat, index) => (
+              <div key={index} className="text-center group">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-xl mb-3 group-hover:scale-110 transition-transform duration-300">
+                  <stat.icon className="w-6 h-6 text-purple-300" />
+                </div>
+                <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-sm text-neutral-400 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-24">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
@@ -164,41 +187,42 @@ export default function SmoothServices() {
                 ease: [0.25, 0.46, 0.45, 0.94]
               }}
               whileHover={{ 
-                y: -8, 
-                scale: 1.02,
-                transition: { duration: 0.3 }
+                y: -12, 
+                scale: 1.03,
+                transition: { duration: 0.4, ease: "easeOut" }
               }}
               className="group relative"
             >
               {/* Card Background */}
-              <div className="relative h-full bg-gradient-to-br from-neutral-900/80 to-neutral-900/40 backdrop-blur-xl border border-neutral-800/50 rounded-2xl p-8 overflow-hidden">
+              <div className="relative h-full bg-gradient-to-br from-neutral-900/90 via-neutral-900/60 to-neutral-900/40 backdrop-blur-xl border border-neutral-800/60 rounded-3xl p-10 overflow-hidden hover:border-neutral-700/80 transition-all duration-500">
                 
-                {/* Glow Effect */}
-                <div className={`absolute inset-0 ${service.bgGlow} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`} />
+                {/* Enhanced Glow Effect */}
+                <div className={`absolute inset-0 ${service.bgGlow} opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-3xl`} />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
                 
                 {/* Animated Border */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-transparent bg-gradient-to-r from-purple-500/20 via-transparent to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                <div className={`absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-30 transition-opacity duration-500`} 
                      style={{ mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)', maskComposite: 'xor' }} />
                 
-                {/* Icon */}
-                <div className="relative z-10 mb-6">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r ${service.color} shadow-lg group-hover:shadow-xl transition-shadow duration-300`}>
-                    <service.icon className="w-8 h-8 text-white" />
+                {/* Enhanced Icon */}
+                <div className="relative z-10 mb-8">
+                  <div className={`inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-r ${service.color} shadow-2xl group-hover:shadow-3xl group-hover:scale-110 transition-all duration-500`}>
+                    <service.icon className="w-10 h-10 text-white" />
                   </div>
                 </div>
 
-                {/* Content */}
+                {/* Enhanced Content */}
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-100 transition-colors duration-300">
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-6 group-hover:text-purple-100 transition-colors duration-300 leading-tight">
                     {service.title}
                   </h3>
                   
-                  <p className="text-neutral-400 mb-6 leading-relaxed group-hover:text-neutral-300 transition-colors duration-300">
+                  <p className="text-neutral-400 text-lg mb-8 leading-relaxed group-hover:text-neutral-300 transition-colors duration-300 font-light">
                     {service.description}
                   </p>
 
-                  {/* Features List */}
-                  <ul className="space-y-3">
+                  {/* Enhanced Features List */}
+                  <ul className="space-y-4">
                     {service.features.map((feature, featureIndex) => (
                       <motion.li
                         key={featureIndex}
@@ -208,10 +232,10 @@ export default function SmoothServices() {
                           duration: 0.5, 
                           delay: service.delay + 0.1 + (featureIndex * 0.1) 
                         }}
-                        className="flex items-center gap-3"
+                        className="flex items-center gap-4"
                       >
-                        <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${service.color} shadow-sm`} />
-                        <span className="text-sm text-neutral-400 group-hover:text-neutral-300 transition-colors duration-300">
+                        <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color} shadow-lg group-hover:scale-125 transition-transform duration-300`} />
+                        <span className="text-base text-neutral-400 group-hover:text-neutral-300 transition-colors duration-300 font-medium">
                           {feature}
                         </span>
                       </motion.li>
@@ -219,13 +243,13 @@ export default function SmoothServices() {
                   </ul>
                 </div>
 
-                {/* Hover Arrow */}
+                {/* Enhanced Hover Arrow */}
                 <motion.div
-                  initial={{ opacity: 0, x: -10 }}
-                  whileHover={{ opacity: 1, x: 0 }}
-                  className="absolute bottom-6 right-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"
+                  initial={{ opacity: 0, x: -10, scale: 0.8 }}
+                  whileHover={{ opacity: 1, x: 0, scale: 1 }}
+                  className={`absolute bottom-8 right-8 w-12 h-12 rounded-2xl bg-gradient-to-r ${service.color} flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300`}
                 >
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </motion.div>

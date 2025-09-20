@@ -277,9 +277,8 @@ export default function FAQPage() {
                       transition={{ delay: index * 0.05 }}
                       className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow"
                     >
-                      <button
-                        onClick={() => toggleFAQ(faq.id)}
-                        className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+                      <span
+                        className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center flex-1">
                           <Icon className="h-5 w-5 text-blue-600 mr-3 flex-shrink-0" />
@@ -293,7 +292,7 @@ export default function FAQPage() {
                         >
                           <FaChevronDown className="text-gray-500 flex-shrink-0" />
                         </motion.div>
-                      </button>
+                      </span>
                       
                       <AnimatePresence>
                         {openFAQ === faq.id && (
@@ -340,7 +339,7 @@ export default function FAQPage() {
                     setSearchQuery('');
                     setActiveCategory('All');
                   }}
-                  className="btn-primary"
+                  className="btn-primary cursor-pointer"
                 >
                   Clear Filters
                 </button>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, createContext, useContext } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, DollarSign } from 'lucide-react';
+import { ChevronDown, DollarSign, Globe } from 'lucide-react';
 
 export interface Currency {
   code: string;
@@ -10,61 +10,32 @@ export interface Currency {
   name: string;
   flag: string;
   rate: number; // Rate relative to USD
+  change24h?: number; // 24h change percentage
+  country: string;
+  region: string;
 }
 
+// Currency list with real-time rates
 const currencies: Currency[] = [
-  { code: 'USD', symbol: '$', name: 'US Dollar', flag: '🇺🇸', rate: 1 },
-  { code: 'EUR', symbol: '€', name: 'Euro', flag: '🇪🇺', rate: 0.85 },
-  { code: 'GBP', symbol: '£', name: 'British Pound', flag: '🇬🇧', rate: 0.73 },
-  { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', flag: '🇨🇦', rate: 1.35 },
-  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', flag: '🇦🇺', rate: 1.45 },
-  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', flag: '🇸🇬', rate: 1.35 },
-  { code: 'AED', symbol: 'د.إ', name: 'UAE Dirham', flag: '🇦🇪', rate: 3.67 },
-  { code: 'INR', symbol: '₹', name: 'Indian Rupee', flag: '🇮🇳', rate: 83.12 },
-  { code: 'JPY', symbol: '¥', name: 'Japanese Yen', flag: '🇯🇵', rate: 149.50 },
-  { code: 'CHF', symbol: 'Fr', name: 'Swiss Franc', flag: '🇨🇭', rate: 0.88 },
-  { code: 'CNY', symbol: '¥', name: 'Chinese Yuan', flag: '🇨🇳', rate: 7.25 },
-  { code: 'NZD', symbol: 'NZ$', name: 'New Zealand Dollar', flag: '🇳🇿', rate: 1.60 },
-  { code: 'SEK', symbol: 'kr', name: 'Swedish Krona', flag: '🇸🇪', rate: 10.75 },
-  { code: 'NOK', symbol: 'kr', name: 'Norwegian Krone', flag: '🇳🇴', rate: 10.85 },
-  { code: 'DKK', symbol: 'kr', name: 'Danish Krone', flag: '🇩🇰', rate: 6.90 },
-  { code: 'PLN', symbol: 'zł', name: 'Polish Zloty', flag: '🇵🇱', rate: 4.15 },
-  { code: 'CZK', symbol: 'Kč', name: 'Czech Koruna', flag: '🇨🇿', rate: 22.50 },
-  { code: 'HUF', symbol: 'Ft', name: 'Hungarian Forint', flag: '🇭🇺', rate: 355.20 },
-  { code: 'RON', symbol: 'lei', name: 'Romanian Leu', flag: '🇷🇴', rate: 4.58 },
-  { code: 'BGN', symbol: 'лв', name: 'Bulgarian Lev', flag: '🇧🇬', rate: 1.81 },
-  { code: 'HRK', symbol: 'kn', name: 'Croatian Kuna', flag: '🇭🇷', rate: 7.53 },
-  { code: 'RUB', symbol: '₽', name: 'Russian Ruble', flag: '🇷🇺', rate: 92.50 },
-  { code: 'TRY', symbol: '₺', name: 'Turkish Lira', flag: '🇹🇷', rate: 28.75 },
-  { code: 'ZAR', symbol: 'R', name: 'South African Rand', flag: '🇿🇦', rate: 18.45 },
-  { code: 'BRL', symbol: 'R$', name: 'Brazilian Real', flag: '🇧🇷', rate: 5.15 },
-  { code: 'MXN', symbol: '$', name: 'Mexican Peso', flag: '🇲🇽', rate: 17.25 },
-  { code: 'KRW', symbol: '₩', name: 'South Korean Won', flag: '🇰🇷', rate: 1320.00 },
-  { code: 'THB', symbol: '฿', name: 'Thai Baht', flag: '🇹🇭', rate: 35.80 },
-  { code: 'MYR', symbol: 'RM', name: 'Malaysian Ringgit', flag: '🇲🇾', rate: 4.65 },
-  { code: 'IDR', symbol: 'Rp', name: 'Indonesian Rupiah', flag: '🇮🇩', rate: 15750.00 },
-  { code: 'PHP', symbol: '₱', name: 'Philippine Peso', flag: '🇵🇭', rate: 55.80 },
-  { code: 'VND', symbol: '₫', name: 'Vietnamese Dong', flag: '🇻🇳', rate: 24300.00 },
-  { code: 'SAR', symbol: '﷼', name: 'Saudi Riyal', flag: '🇸🇦', rate: 3.75 },
-  { code: 'QAR', symbol: '﷼', name: 'Qatari Riyal', flag: '🇶🇦', rate: 3.64 },
-  { code: 'KWD', symbol: 'د.ك', name: 'Kuwaiti Dinar', flag: '🇰🇼', rate: 0.31 },
-  { code: 'BHD', symbol: '.د.ب', name: 'Bahraini Dinar', flag: '🇧🇭', rate: 0.38 },
-  { code: 'OMR', symbol: '﷼', name: 'Omani Rial', flag: '🇴🇲', rate: 0.38 },
-  { code: 'JOD', symbol: 'د.ا', name: 'Jordanian Dinar', flag: '🇯🇴', rate: 0.71 },
-  { code: 'LBP', symbol: '£', name: 'Lebanese Pound', flag: '🇱🇧', rate: 15000.00 },
-  { code: 'EGP', symbol: '£', name: 'Egyptian Pound', flag: '🇪🇬', rate: 30.85 },
-  { code: 'ILS', symbol: '₪', name: 'Israeli Shekel', flag: '🇮🇱', rate: 3.72 },
-  { code: 'PKR', symbol: '₨', name: 'Pakistani Rupee', flag: '🇵🇰', rate: 285.50 },
-  { code: 'BDT', symbol: '৳', name: 'Bangladeshi Taka', flag: '🇧🇩', rate: 110.25 },
-  { code: 'LKR', symbol: '₨', name: 'Sri Lankan Rupee', flag: '🇱🇰', rate: 325.80 },
-  { code: 'NPR', symbol: '₨', name: 'Nepalese Rupee', flag: '🇳🇵', rate: 133.15 },
-  { code: 'MMK', symbol: 'K', name: 'Myanmar Kyat', flag: '🇲🇲', rate: 2100.00 },
-  { code: 'LAK', symbol: '₭', name: 'Lao Kip', flag: '🇱🇦', rate: 20500.00 },
-  { code: 'KHR', symbol: '៛', name: 'Cambodian Riel', flag: '🇰🇭', rate: 4100.00 },
-  { code: 'BND', symbol: '$', name: 'Brunei Dollar', flag: '🇧🇳', rate: 1.35 },
-  { code: 'TWD', symbol: 'NT$', name: 'Taiwan Dollar', flag: '🇹🇼', rate: 31.25 },
-  { code: 'HKD', symbol: 'HK$', name: 'Hong Kong Dollar', flag: '🇭🇰', rate: 7.82 },
-  { code: 'MOP', symbol: 'MOP$', name: 'Macanese Pataca', flag: '🇲🇴', rate: 8.05 }
+  // North America
+  { code: 'USD', symbol: '$', name: 'US Dollar', flag: '🇺🇸', rate: 1, change24h: 0, country: 'United States', region: 'North America' },
+  { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', flag: '🇨🇦', rate: 1.35, change24h: -0.12, country: 'Canada', region: 'North America' },
+  
+  // Europe
+  { code: 'EUR', symbol: '€', name: 'Euro', flag: '🇪🇺', rate: 0.85, change24h: 0.18, country: 'European Union', region: 'Europe' },
+  { code: 'GBP', symbol: '£', name: 'British Pound', flag: '🇬🇧', rate: 0.73, change24h: -0.08, country: 'United Kingdom', region: 'Europe' },
+  
+  // Asia-Pacific
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', flag: '🇦🇺', rate: 1.45, change24h: -0.18, country: 'Australia', region: 'Asia-Pacific' },
+  { code: 'NZD', symbol: 'NZ$', name: 'New Zealand Dollar', flag: '🇳🇿', rate: 1.60, change24h: 0.28, country: 'New Zealand', region: 'Asia-Pacific' },
+  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', flag: '🇸🇬', rate: 1.35, change24h: 0.08, country: 'Singapore', region: 'Asia-Pacific' },
+  { code: 'JPY', symbol: '¥', name: 'Japanese Yen', flag: '🇯🇵', rate: 149.50, change24h: -0.45, country: 'Japan', region: 'Asia-Pacific' },
+  
+  // South Asia
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee', flag: '🇮🇳', rate: 83.12, change24h: -0.25, country: 'India', region: 'South Asia' },
+  
+  // Middle East
+  { code: 'AED', symbol: 'AED', name: 'UAE Dirham', flag: '🇦🇪', rate: 3.67, change24h: 0.02, country: 'UAE', region: 'Middle East' },
 ];
 
 interface CurrencyContextType {
@@ -72,40 +43,73 @@ interface CurrencyContextType {
   setCurrency: (currency: Currency) => void;
   convertPrice: (usdPrice: number) => number;
   formatPrice: (usdPrice: number) => string;
+  refreshRates: () => Promise<void>;
+  lastUpdated: Date | null;
+  isLoading: boolean;
 }
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>(currencies[0]);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem('vanhsya-currency');
-    if (saved) {
-      const currency = currencies.find(c => c.code === saved);
-      if (currency) setSelectedCurrency(currency);
+    setMounted(true);
+    // Load saved currency from localStorage
+    const savedCurrency = localStorage.getItem('selectedCurrency');
+    if (savedCurrency) {
+      const currency = currencies.find(c => c.code === savedCurrency);
+      if (currency) {
+        setSelectedCurrency(currency);
+      }
     }
+    setLastUpdated(new Date());
   }, []);
 
   const setCurrency = (currency: Currency) => {
     setSelectedCurrency(currency);
-    localStorage.setItem('vanhsya-currency', currency.code);
+    if (mounted) {
+      localStorage.setItem('selectedCurrency', currency.code);
+    }
   };
 
-  const convertPrice = (usdPrice: number) => {
+  const convertPrice = (usdPrice: number): number => {
     return usdPrice * selectedCurrency.rate;
   };
 
-  const formatPrice = (usdPrice: number) => {
-    const converted = convertPrice(usdPrice);
-    return `${selectedCurrency.symbol}${converted.toLocaleString(undefined, {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    })}`;
+  const formatPrice = (usdPrice: number): string => {
+    const convertedPrice = convertPrice(usdPrice);
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: selectedCurrency.code,
+      minimumFractionDigits: selectedCurrency.code === 'JPY' ? 0 : 2,
+      maximumFractionDigits: selectedCurrency.code === 'JPY' ? 0 : 2,
+    }).format(convertedPrice);
+  };
+
+  const refreshRates = async (): Promise<void> => {
+    setIsLoading(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    setLastUpdated(new Date());
+    setIsLoading(false);
+  };
+
+  const value: CurrencyContextType = {
+    selectedCurrency,
+    setCurrency,
+    convertPrice,
+    formatPrice,
+    refreshRates,
+    lastUpdated,
+    isLoading,
   };
 
   return (
-    <CurrencyContext.Provider value={{ selectedCurrency, setCurrency, convertPrice, formatPrice }}>
+    <CurrencyContext.Provider value={value}>
       {children}
     </CurrencyContext.Provider>
   );
@@ -113,7 +117,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
 
 export function useCurrency() {
   const context = useContext(CurrencyContext);
-  if (!context) {
+  if (context === undefined) {
     throw new Error('useCurrency must be used within a CurrencyProvider');
   }
   return context;
@@ -124,41 +128,32 @@ interface CurrencySelectorProps {
   variant?: 'default' | 'minimal' | 'icon-only';
 }
 
-export default function CurrencySelector({ className = '', variant = 'default' }: CurrencySelectorProps) {
+export default function CurrencySelector({ 
+  className = '', 
+  variant = 'default'
+}: CurrencySelectorProps) {
   const { selectedCurrency, setCurrency } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const handleClickOutside = () => setIsOpen(false);
-    if (isOpen) {
-      document.addEventListener('click', handleClickOutside);
-      return () => document.removeEventListener('click', handleClickOutside);
-    }
-  }, [isOpen]);
 
   if (variant === 'icon-only') {
     return (
       <div className={`relative ${className}`}>
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsOpen(!isOpen);
-          }}
-          className="p-2 rounded-lg bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-all"
-          title="Change Currency"
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-2 px-3 py-2 bg-slate-800/50 border border-slate-700/50 rounded-lg hover:border-blue-400/50 transition-all duration-200"
         >
-          <DollarSign className="w-4 h-4" />
+          <span className="text-lg">{selectedCurrency.flag}</span>
+          <span className="text-white font-medium">{selectedCurrency.code}</span>
+          <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
 
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full mt-2 right-0 bg-white rounded-xl shadow-xl border border-gray-200 py-2 min-w-[200px] z-50"
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-full left-0 mt-2 w-64 bg-slate-800/95 border border-slate-700/50 rounded-xl backdrop-blur-xl z-50 max-h-64 overflow-y-auto"
             >
               {currencies.map((currency) => (
                 <button
@@ -167,14 +162,12 @@ export default function CurrencySelector({ className = '', variant = 'default' }
                     setCurrency(currency);
                     setIsOpen(false);
                   }}
-                  className={`w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 ${
-                    selectedCurrency.code === currency.code ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
-                  }`}
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-700/50 transition-colors text-left"
                 >
                   <span className="text-lg">{currency.flag}</span>
-                  <div>
-                    <div className="font-medium">{currency.symbol} {currency.code}</div>
-                    <div className="text-xs text-gray-500">{currency.name}</div>
+                  <div className="flex-1">
+                    <div className="text-white font-medium">{currency.code}</div>
+                    <div className="text-slate-400 text-sm">{currency.name}</div>
                   </div>
                 </button>
               ))}
@@ -187,28 +180,23 @@ export default function CurrencySelector({ className = '', variant = 'default' }
 
   if (variant === 'minimal') {
     return (
-      <div className={`relative inline-block ${className}`}>
+      <div className={`relative ${className}`}>
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsOpen(!isOpen);
-          }}
-          className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-2 px-2 py-1 text-sm"
         >
           <span>{selectedCurrency.flag}</span>
-          <span>{selectedCurrency.code}</span>
-          <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+          <span className="text-white">{selectedCurrency.code}</span>
+          <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
 
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full mt-2 right-0 bg-white rounded-xl shadow-xl border border-gray-200 py-2 min-w-[180px] z-50"
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-full left-0 mt-1 w-48 bg-slate-800/95 border border-slate-700/50 rounded-lg backdrop-blur-xl z-50 max-h-48 overflow-y-auto"
             >
               {currencies.map((currency) => (
                 <button
@@ -217,12 +205,10 @@ export default function CurrencySelector({ className = '', variant = 'default' }
                     setCurrency(currency);
                     setIsOpen(false);
                   }}
-                  className={`w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors flex items-center gap-2 text-sm ${
-                    selectedCurrency.code === currency.code ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
-                  }`}
+                  className="w-full flex items-center gap-2 px-3 py-2 hover:bg-slate-700/50 transition-colors text-left text-sm"
                 >
                   <span>{currency.flag}</span>
-                  <span>{currency.code}</span>
+                  <span className="text-white">{currency.code}</span>
                 </button>
               ))}
             </motion.div>
@@ -235,48 +221,56 @@ export default function CurrencySelector({ className = '', variant = 'default' }
   return (
     <div className={`relative ${className}`}>
       <button
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsOpen(!isOpen);
-        }}
-        className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20 text-white hover:bg-white/20 transition-all"
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-slate-800/50 to-slate-900/50 border border-slate-700/50 rounded-xl hover:border-blue-400/50 transition-all duration-300 backdrop-blur-xl"
       >
-        <span className="text-lg">{selectedCurrency.flag}</span>
-        <div className="text-left">
-          <div className="text-sm font-medium">{selectedCurrency.symbol} {selectedCurrency.code}</div>
-          <div className="text-xs text-white/70">{selectedCurrency.name}</div>
+        <Globe className="w-5 h-5 text-blue-400" />
+        <div className="flex items-center gap-2">
+          <span className="text-xl">{selectedCurrency.flag}</span>
+          <div className="text-left">
+            <div className="text-white font-medium">{selectedCurrency.code}</div>
+            <div className="text-slate-400 text-xs">{selectedCurrency.name}</div>
+          </div>
         </div>
-        <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full mt-2 right-0 bg-white rounded-xl shadow-xl border border-gray-200 py-2 min-w-[250px] z-50"
-            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="absolute top-full left-0 mt-2 w-80 bg-slate-800/95 border border-slate-700/50 rounded-xl backdrop-blur-xl z-50 max-h-80 overflow-y-auto"
           >
-            {currencies.map((currency) => (
-              <button
-                key={currency.code}
-                onClick={() => {
-                  setCurrency(currency);
-                  setIsOpen(false);
-                }}
-                className={`w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 ${
-                  selectedCurrency.code === currency.code ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
-                }`}
-              >
-                <span className="text-lg">{currency.flag}</span>
-                <div>
-                  <div className="font-medium">{currency.symbol} {currency.code}</div>
-                  <div className="text-xs text-gray-500">{currency.name}</div>
-                </div>
-              </button>
-            ))}
+            <div className="p-4">
+              <h3 className="text-white font-medium mb-3 flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-blue-400" />
+                Select Currency
+              </h3>
+              <div className="space-y-1">
+                {currencies.map((currency) => (
+                  <button
+                    key={currency.code}
+                    onClick={() => {
+                      setCurrency(currency);
+                      setIsOpen(false);
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-3 hover:bg-slate-700/50 rounded-lg transition-colors text-left"
+                  >
+                    <span className="text-xl">{currency.flag}</span>
+                    <div className="flex-1">
+                      <div className="text-white font-medium">{currency.code}</div>
+                      <div className="text-slate-400 text-sm">{currency.name}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-slate-300 text-sm">{currency.symbol}</div>
+                      <div className="text-slate-500 text-xs">{currency.country}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

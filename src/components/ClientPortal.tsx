@@ -143,49 +143,49 @@ export function ClientPortal() {
   };
 
   const renderDashboard = () => (
-    <div className="space-y-6">
+    <section className="space-y-6">
       {/* Case Overview */}
       <GlassCard className="p-6">
-        <div className="flex items-center justify-between mb-4">
+        <header className="flex items-center justify-between mb-4">
           <h3 className="text-xl font-semibold text-white">Case Overview</h3>
-          <span className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">
+          <aside className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">
             {mockData.case.status}
-          </span>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div>
+          </aside>
+        </header>
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <article>
             <p className="text-gray-400 text-sm">Case ID</p>
             <p className="text-white font-mono">{mockData.case.id}</p>
-          </div>
-          <div>
+          </article>
+          <article>
             <p className="text-gray-400 text-sm">Destination</p>
             <p className="text-white">{mockData.case.country}</p>
-          </div>
-          <div className="md:col-span-2">
+          </article>
+          <article className="md:col-span-2">
             <p className="text-gray-400 text-sm">Program</p>
             <p className="text-white">{mockData.case.program}</p>
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between items-center mb-2">
+          </article>
+        </section>
+        <section>
+          <header className="flex justify-between items-center mb-2">
             <span className="text-gray-400 text-sm">Progress</span>
             <span className="text-white text-sm">{mockData.case.progress}%</span>
-          </div>
-          <div className="w-full bg-slate-700 rounded-full h-2">
+          </header>
+          <aside className="w-full bg-slate-700 rounded-full h-2">
             <motion.div 
               className="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${mockData.case.progress}%` }}
               transition={{ duration: 1.5, ease: "easeOut" }}
             />
-          </div>
-        </div>
+          </aside>
+        </section>
       </GlassCard>
 
       {/* Quick Actions */}
       <GlassCard className="p-6">
         <h3 className="text-xl font-semibold text-white mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <nav className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -210,34 +210,34 @@ export function ClientPortal() {
             <FiMessageCircle className="w-5 h-5 text-blue-400" />
             <span className="text-white">Contact Support</span>
           </motion.button>
-        </div>
+        </nav>
       </GlassCard>
 
       {/* Recent Updates */}
       <GlassCard className="p-6">
         <h3 className="text-xl font-semibold text-white mb-4">Recent Updates</h3>
-        <div className="space-y-4">
+        <section className="space-y-4">
           {mockData.updates.slice(0, 3).map((update) => (
-            <div key={update.id} className="flex items-start space-x-4 p-4 bg-white/5 rounded-lg">
-              <div className={`${getStatusColor(update.status)} mt-1`}>
+            <article key={update.id} className="flex items-start space-x-4 p-4 bg-white/5 rounded-lg">
+              <aside className={`${getStatusColor(update.status)} mt-1`}>
                 {getStatusIcon(update.status)}
-              </div>
-              <div className="flex-1">
+              </aside>
+              <section className="flex-1">
                 <h4 className="text-white font-medium">{update.title}</h4>
                 <p className="text-gray-400 text-sm mt-1">{update.description}</p>
-                <p className="text-gray-500 text-xs mt-2">{update.date}</p>
-              </div>
-            </div>
+                <time className="text-gray-500 text-xs mt-2">{update.date}</time>
+              </section>
+            </article>
           ))}
-        </div>
+        </section>
       </GlassCard>
-    </div>
+    </section>
   );
 
   const renderDocuments = () => (
-    <div className="space-y-6">
+    <section className="space-y-6">
       <GlassCard className="p-6">
-        <div className="flex justify-between items-center mb-6">
+        <header className="flex justify-between items-center mb-6">
           <h3 className="text-xl font-semibold text-white">Documents</h3>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -247,24 +247,24 @@ export function ClientPortal() {
             <FiUpload className="w-4 h-4" />
             <span>Upload New</span>
           </motion.button>
-        </div>
-        <div className="space-y-4">
+        </header>
+        <section className="space-y-4">
           {mockData.documents.map((doc) => (
-            <div key={doc.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
-              <div className="flex items-center space-x-4">
+            <article key={doc.id} className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+              <section className="flex items-center space-x-4">
                 <FiFileText className="w-6 h-6 text-indigo-400" />
-                <div>
+                <section>
                   <h4 className="text-white font-medium">{doc.name}</h4>
                   <p className="text-gray-400 text-sm">{doc.type} • {doc.size}</p>
-                  <p className="text-gray-500 text-xs">Uploaded {doc.uploadDate}</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4">
-                <span className={`flex items-center space-x-1 ${getStatusColor(doc.status)}`}>
+                  <time className="text-gray-500 text-xs">Uploaded {doc.uploadDate}</time>
+                </section>
+              </section>
+              <section className="flex items-center space-x-4">
+                <aside className={`flex items-center space-x-1 ${getStatusColor(doc.status)}`}>
                   {getStatusIcon(doc.status)}
                   <span className="text-sm capitalize">{doc.status}</span>
-                </span>
-                <div className="flex space-x-2">
+                </aside>
+                <nav className="flex space-x-2">
                   <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -279,19 +279,19 @@ export function ClientPortal() {
                   >
                     <FiDownload className="w-4 h-4" />
                   </motion.button>
-                </div>
-              </div>
-            </div>
+                </nav>
+              </section>
+            </article>
           ))}
-        </div>
+        </section>
       </GlassCard>
-    </div>
+    </section>
   );
 
   const renderAppointments = () => (
-    <div className="space-y-6">
+    <section className="space-y-6">
       <GlassCard className="p-6">
-        <div className="flex justify-between items-center mb-6">
+        <header className="flex justify-between items-center mb-6">
           <h3 className="text-xl font-semibold text-white">Appointments</h3>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -301,36 +301,36 @@ export function ClientPortal() {
             <FiCalendar className="w-4 h-4" />
             <span>Book New</span>
           </motion.button>
-        </div>
-        <div className="space-y-4">
+        </header>
+        <section className="space-y-4">
           {mockData.appointments.map((appointment) => (
-            <div key={appointment.id} className="p-4 bg-white/5 rounded-lg border border-white/10">
-              <div className="flex items-center justify-between mb-3">
+            <article key={appointment.id} className="p-4 bg-white/5 rounded-lg border border-white/10">
+              <header className="flex items-center justify-between mb-3">
                 <h4 className="text-white font-medium">{appointment.type}</h4>
-                <span className={`flex items-center space-x-1 ${getStatusColor(appointment.status)}`}>
+                <aside className={`flex items-center space-x-1 ${getStatusColor(appointment.status)}`}>
                   {getStatusIcon(appointment.status)}
                   <span className="text-sm capitalize">{appointment.status}</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                <div>
+                </aside>
+              </header>
+              <section className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <article>
                   <p className="text-gray-400">Date</p>
-                  <p className="text-white">{appointment.date}</p>
-                </div>
-                <div>
+                  <time className="text-white">{appointment.date}</time>
+                </article>
+                <article>
                   <p className="text-gray-400">Time</p>
-                  <p className="text-white">{appointment.time}</p>
-                </div>
-                <div>
+                  <time className="text-white">{appointment.time}</time>
+                </article>
+                <article>
                   <p className="text-gray-400">Consultant</p>
                   <p className="text-white">{appointment.consultant}</p>
-                </div>
-              </div>
-            </div>
+                </article>
+              </section>
+            </article>
           ))}
-        </div>
+        </section>
       </GlassCard>
-    </div>
+    </section>
   );
 
   const tabs = [
@@ -362,7 +362,7 @@ export function ClientPortal() {
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
             onClick={() => setIsOpen(false)}
           >
-            <motion.div
+            <motion.main
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -370,11 +370,11 @@ export function ClientPortal() {
               className="w-full max-w-6xl max-h-[90vh] overflow-hidden bg-slate-900/90 backdrop-blur-md border border-white/20 rounded-2xl"
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-white/10">
-                <div>
+              <header className="flex items-center justify-between p-6 border-b border-white/10">
+                <section>
                   <h2 className="text-2xl font-bold text-white">Client Portal</h2>
                   <p className="text-gray-400">Manage your migration journey</p>
-                </div>
+                </section>
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
@@ -383,10 +383,10 @@ export function ClientPortal() {
                 >
                   <FiX className="w-6 h-6" />
                 </motion.button>
-              </div>
+              </header>
 
               {/* Navigation Tabs */}
-              <div className="flex border-b border-white/10">
+              <nav className="flex border-b border-white/10">
                 {tabs.map((tab) => (
                   <motion.button
                     key={tab.id}
@@ -402,15 +402,15 @@ export function ClientPortal() {
                     <span>{tab.label}</span>
                   </motion.button>
                 ))}
-              </div>
+              </nav>
 
               {/* Content */}
-              <div className="p-6 max-h-[60vh] overflow-y-auto">
+              <main className="p-6 max-h-[60vh] overflow-y-auto">
                 {activeTab === 'dashboard' && renderDashboard()}
                 {activeTab === 'documents' && renderDocuments()}
                 {activeTab === 'appointments' && renderAppointments()}
-              </div>
-            </motion.div>
+              </main>
+            </motion.main>
           </motion.div>
         )}
       </AnimatePresence>

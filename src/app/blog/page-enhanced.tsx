@@ -12,15 +12,18 @@ import Image from 'next/image';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { 
-  migrationBlogCategories, 
-  comprehensiveBlogPosts, 
-  featuredPosts
+  blogCategories as migrationBlogCategories, 
+  blogPosts as comprehensiveBlogPosts, 
+  getFeaturedPosts
 } from '@/lib/data/blogContent';
 
 export default function BlogPage() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [sortBy, setSortBy] = useState('recent'); // recent, popular, featured
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [sortBy, setSortBy] = useState<string>('recent'); // recent, popular, featured
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+
+  const featuredPosts = getFeaturedPosts();
 
   const filteredPosts = useMemo(() => {
     let posts = comprehensiveBlogPosts;
@@ -42,11 +45,11 @@ export default function BlogPage() {
     // Sort posts
     switch (sortBy) {
       case 'popular':
-        return posts.sort((a, b) => b.views - a.views);
+        return posts.sort((a, b) => (b.views || 0) - (a.views || 0));
       case 'featured':
         return posts.sort((a, b) => Number(b.featured) - Number(a.featured));
       default:
-        return posts.sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+        return posts.sort((a, b) => new Date(b.publishDate || b.publishedAt).getTime() - new Date(a.publishDate || a.publishedAt).getTime());
     }
   }, [selectedCategory, searchTerm, sortBy]);
 
@@ -132,6 +135,7 @@ export default function BlogPage() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
+                    aria-label="Sort blog posts by"
                     className="appearance-none bg-white/10 border border-white/20 text-white px-6 py-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 min-w-[160px]"
                   >
                     <option value="recent" className="bg-slate-800">Most Recent</option>
@@ -184,7 +188,7 @@ export default function BlogPage() {
                         <div className="flex items-center gap-4 text-white/80 text-sm">
                           <div className="flex items-center gap-1">
                             <Eye size={16} />
-                            {post.views.toLocaleString()}
+                            {(post.views || 0).toLocaleString()}
                           </div>
                           <div className="flex items-center gap-1">
                             <Heart size={16} />
@@ -220,8 +224,8 @@ export default function BlogPage() {
                             <User size={16} className="text-white" />
                           </div>
                           <div>
-                            <p className="text-white text-sm font-medium">{post.author}</p>
-                            <p className="text-gray-400 text-xs">{formatDate(post.publishDate)}</p>
+                            <p className="text-white text-sm font-medium">{post.author.name}</p>
+                            <p className="text-gray-400 text-xs">{formatDate(post.publishDate || post.publishedAt)}</p>
                           </div>
                         </div>
 
@@ -358,7 +362,7 @@ export default function BlogPage() {
                         <div className="flex items-center gap-4">
                           <div className="flex items-center gap-1">
                             <Eye size={14} />
-                            {post.views.toLocaleString()}
+                            {(post.views || 0).toLocaleString()}
                           </div>
                           <div className="flex items-center gap-1">
                             <Clock size={14} />
@@ -367,7 +371,7 @@ export default function BlogPage() {
                         </div>
                         <div className="flex items-center gap-1">
                           <Calendar size={14} />
-                          {formatDate(post.publishDate)}
+                          {formatDate(post.publishDate || post.publishedAt)}
                         </div>
                       </div>
 
@@ -376,7 +380,7 @@ export default function BlogPage() {
                           <div className="w-6 h-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
                             <User size={12} className="text-white" />
                           </div>
-                          <span className="text-gray-300 text-sm">{post.author}</span>
+                          <span className="text-gray-300 text-sm">{post.author.name}</span>
                         </div>
 
                         <Link href={`/blog/${post.id}`}>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -261,6 +261,8 @@ export default function CountriesPage() {
   const [activeType, setActiveType] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
+  const [particlePositions, setParticlePositions] = useState<Array<{top: number, left: number}>>([]);
   
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.1 });
@@ -272,6 +274,17 @@ export default function CountriesPage() {
 
   const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const floatingY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  // Fix hydration mismatch by only rendering animated particles on client
+  useEffect(() => {
+    setIsClient(true);
+    // Generate random positions only on client side
+    const positions = Array.from({ length: 20 }, () => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100
+    }));
+    setParticlePositions(positions);
+  }, []);
 
   const filteredCountries = countries.filter(country => {
     const matchesRegion = activeRegion === 'all' || country.region === activeRegion;
@@ -297,33 +310,35 @@ export default function CountriesPage() {
       </motion.div>
 
       {/* Floating World Map Elements */}
-      <motion.div 
-        style={{ y: floatingY }}
-        className="absolute inset-0 overflow-hidden"
-      >
-        {Array.from({ length: 20 }, (_, i) => (
-          <motion.div
-            key={i}
-            className="absolute opacity-10"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 360],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 8 + i * 0.5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >
-            <Globe className="w-6 h-6 text-purple-400" />
-          </motion.div>
-        ))}
-      </motion.div>
+      {isClient && particlePositions.length > 0 && (
+        <motion.div 
+          style={{ y: floatingY }}
+          className="absolute inset-0 overflow-hidden"
+        >
+          {particlePositions.map((position, i) => (
+            <motion.div
+              key={i}
+              className="absolute opacity-10"
+              style={{
+                top: `${position.top}%`,
+                left: `${position.left}%`,
+              }}
+              animate={{
+                y: [0, -20, 0],
+                rotate: [0, 360],
+                scale: [1, 1.2, 1],
+              }}
+              transition={{
+                duration: 8 + i * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <Globe className="w-6 h-6 text-purple-400" />
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 relative z-10">
         {/* Hero Section */}

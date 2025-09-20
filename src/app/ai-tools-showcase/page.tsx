@@ -8,6 +8,7 @@ import {
   CheckCircle, Star, ArrowRight, Clock,
   Target, TrendingUp, Lightbulb, Award
 } from 'lucide-react';
+import { FixedHomeButton } from '@/components/ui/HomeButton';
 import BackNavigation from '@/components/BackNavigation';
 import Footer from '@/components/Footer';
 import { useCurrency } from '@/components/CurrencySelector';
@@ -416,6 +417,7 @@ export default function AIToolsPage() {
         </div>
       </section>
 
+      <FixedHomeButton />
       <Footer />
     </div>
   );

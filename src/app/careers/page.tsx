@@ -368,25 +368,37 @@ export default function CareersPage() {
         
         {/* Floating Elements */}
         <div className="absolute inset-0 overflow-hidden">
-          {[...Array(15)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-white/20 rounded-full"
-              initial={{
-                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : Math.random() * 1200,
-                y: typeof window !== 'undefined' ? window.innerHeight + 100 : 800,
-              }}
-              animate={{
-                y: -100,
-                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : Math.random() * 1200,
-              }}
-              transition={{
-                duration: Math.random() * 10 + 10,
-                repeat: Infinity,
-                delay: Math.random() * 5,
-              }}
-            />
-          ))}
+          {[...Array(15)].map((_, i) => {
+            // Use deterministic positions to avoid hydration mismatch
+            const positions = [
+              { x: 100, y: 800 }, { x: 300, y: 850 }, { x: 500, y: 900 },
+              { x: 700, y: 750 }, { x: 900, y: 820 }, { x: 1100, y: 880 },
+              { x: 200, y: 780 }, { x: 400, y: 860 }, { x: 600, y: 920 },
+              { x: 800, y: 790 }, { x: 1000, y: 840 }, { x: 150, y: 870 },
+              { x: 350, y: 810 }, { x: 550, y: 890 }, { x: 750, y: 830 }
+            ];
+            const position = positions[i] || { x: 500, y: 800 };
+            
+            return (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-white/20 rounded-full"
+                initial={{
+                  x: position.x,
+                  y: position.y,
+                }}
+                animate={{
+                  y: -100,
+                  x: position.x + (i % 2 === 0 ? 50 : -50),
+                }}
+                transition={{
+                  duration: 10 + (i % 5),
+                  repeat: Infinity,
+                  delay: i * 0.5,
+                }}
+              />
+            );
+          })}
         </div>
       </section>
 
@@ -426,7 +438,7 @@ export default function CareersPage() {
           >
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Values & Culture</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We&apos;re building more than just a company – we&apos;re creating a movement that empowers 
+              We're building more than just a company - we're creating a movement that empowers 
               people to achieve their immigration dreams through innovative technology.
             </p>
           </motion.div>

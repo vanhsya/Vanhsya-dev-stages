@@ -235,8 +235,7 @@ const AIToolsShowcase = () => {
             className="text-xl text-purple-100 max-w-4xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            VANHSYA pioneers the new migration era with revolutionary AI tools that transform possibilities. 
-            Each innovation represents breakthrough technology designed to reshape global migration forever.
+            Ready for Immigration? Experience the Future.
           </motion.p>
         </motion.div>
 
@@ -376,7 +375,6 @@ const AIToolsShowcase = () => {
                     />
                     <span className="relative flex items-center gap-2">
                       Explore Tool
-                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </span>
                   </motion.a>
                 </div>
@@ -453,6 +451,7 @@ const AIToolsShowcase = () => {
                             ? 'bg-blue-600 text-white'
                             : 'text-slate-400 hover:text-white'
                         }`}
+                        title={`Switch to ${device} view`}
                       >
                         {device === 'desktop' && <Monitor className="w-4 h-4" />}
                         {device === 'tablet' && <Tablet className="w-4 h-4" />}
@@ -464,6 +463,7 @@ const AIToolsShowcase = () => {
                   <button
                     onClick={() => setSelectedTool(null)}
                     className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
+                    title="Close preview"
                   >
                     <X className="w-5 h-5 text-slate-400" />
                   </button>

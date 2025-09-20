@@ -9,7 +9,7 @@ interface SEOProps {
   ogType?: string;
   twitterCard?: string;
   noIndex?: boolean;
-  structured?: any;
+  structured?: Record<string, unknown>;
 }
 
 const defaultMeta = {
@@ -39,8 +39,7 @@ export function generateSEOMetadata({
   ogImage,
   ogType = 'website',
   twitterCard,
-  noIndex = false,
-  structured
+  noIndex = false
 }: SEOProps = {}): Metadata {
   const seoTitle = title ? `${title} | VANHSYA Global Migration` : defaultMeta.title;
   const seoDescription = description || defaultMeta.description;
@@ -57,7 +56,7 @@ export function generateSEOMetadata({
     openGraph: {
       title: seoTitle,
       description: seoDescription,
-      type: ogType as any,
+      type: ogType as 'website' | 'article' | 'profile',
       images: [
         {
           url: seoOgImage,
@@ -71,7 +70,7 @@ export function generateSEOMetadata({
     
     // Twitter
     twitter: {
-      card: seoTwitterCard as any,
+      card: seoTwitterCard as 'summary' | 'summary_large_image' | 'app' | 'player',
       title: seoTitle,
       description: seoDescription,
       images: [seoOgImage],

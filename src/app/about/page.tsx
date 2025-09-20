@@ -3,27 +3,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  FaAward, 
   FaGlobe, 
-  FaUsers, 
-  FaHandshake, 
   FaShieldAlt, 
   FaRocket,
-  FaLightbulb,
-  FaHeart,
   FaStar,
-  FaCheckCircle,
-  FaQuoteLeft
+  FaCheckCircle
 } from 'react-icons/fa';
 import { 
   SparklesIcon,
   GlobeAmericasIcon,
   UserGroupIcon,
-  LightBulbIcon,
-  HeartIcon,
-  TrophyIcon
+  HeartIcon
 } from '@heroicons/react/24/outline';
 import Footer from '@/components/Footer';
+import BackNavigation from '@/components/BackNavigation';
 
 const values = [
   {
@@ -86,6 +79,8 @@ const stats = [
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
+      <BackNavigation currentPage="About Us" />
+      
       {/* Hero Section */}
       <section className="relative py-24 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-blue-900/20"></div>

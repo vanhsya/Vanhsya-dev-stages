@@ -15,6 +15,7 @@ import {
   StarIcon,
   ArrowRightIcon
 } from '@heroicons/react/24/outline';
+import { FixedHomeButton } from '@/components/ui/HomeButton';
 
 const aiTools = [
   {
@@ -220,6 +221,7 @@ export default function AIToolsPage() {
           </motion.div>
         </div>
       </section>
+      <FixedHomeButton />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { generateFloatingElements } from '@/utils/deterministicRandom';
+import { ClientOnly } from '@/components/ClientOnly';
 import { 
   SparklesIcon,
   GlobeAmericasIcon,
@@ -50,7 +51,7 @@ const countries: CountryCard[] = [
 
 const stats: StatCard[] = [
   { value: '25K+', label: 'Successful Cases', icon: TrophyIcon, color: 'text-yellow-600 bg-yellow-100' },
-  { value: '50+', label: 'Countries', icon: GlobeAmericasIcon, color: 'text-blue-600 bg-blue-100' },
+  { value: '120+', label: 'Countries', icon: GlobeAmericasIcon, color: 'text-blue-600 bg-blue-100' },
   { value: '15+', label: 'Years Experience', icon: StarIcon, color: 'text-purple-600 bg-purple-100' },
   { value: '24/7', label: 'Support', icon: UserGroupIcon, color: 'text-green-600 bg-green-100' },
 ];
@@ -116,22 +117,111 @@ export default function HeroEnhanced() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0">
-        <motion.div
-          style={{ y: y1 }}
-          className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          style={{ y: y2 }}
-          className="absolute top-40 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"
-        />
-        <motion.div
-          style={{ y: y1 }}
-          className="absolute bottom-20 left-1/2 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl"
-        />
-      </div>
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-purple-950/90 to-indigo-950/80">
+      {/* Enhanced Animated Background Elements - wrapped in ClientOnly to prevent hydration mismatch */}
+      <ClientOnly>
+        <div className="absolute inset-0">
+          {/* Primary gradient orbs with enhanced colors */}
+          <motion.div
+            style={{ y: y1 }}
+            className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-r from-purple-500/25 via-pink-500/20 to-violet-600/25 rounded-full blur-3xl"
+            animate={{
+              scale: [1, 1.3, 1],
+              opacity: [0.4, 0.6, 0.4],
+              rotate: [0, 180, 360]
+            }}
+            transition={{
+              duration: 12,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            style={{ y: y2 }}
+            className="absolute top-40 right-10 w-[500px] h-[500px] bg-gradient-to-l from-cyan-500/25 via-blue-400/20 to-indigo-600/25 rounded-full blur-3xl"
+            animate={{
+              scale: [1.2, 1, 1.2],
+              opacity: [0.5, 0.7, 0.5],
+              rotate: [360, 180, 0]
+            }}
+            transition={{
+              duration: 15,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+          />
+          <motion.div
+            style={{ y: y1 }}
+            className="absolute bottom-20 left-1/2 w-80 h-80 bg-gradient-to-t from-emerald-500/20 via-teal-400/15 to-cyan-500/20 rounded-full blur-3xl"
+            animate={{
+              scale: [1, 1.4, 1],
+              opacity: [0.3, 0.5, 0.3],
+              rotate: [0, -180, -360]
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 4
+            }}
+          />
+          
+          {/* Additional ambient lighting with enhanced gradients */}
+          <motion.div
+            className="absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-br from-violet-400/15 via-purple-600/12 to-pink-500/15 rounded-full blur-2xl"
+            animate={{
+              x: [0, 60, 0],
+              y: [0, -40, 0],
+              opacity: [0.3, 0.5, 0.3],
+              scale: [1, 1.2, 1]
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-gradient-to-tl from-blue-400/15 via-indigo-600/12 to-purple-500/15 rounded-full blur-2xl"
+            animate={{
+              x: [0, -50, 0],
+              y: [0, 50, 0],
+              opacity: [0.4, 0.6, 0.4],
+              scale: [1.1, 1, 1.1]
+            }}
+            transition={{
+              duration: 22,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 3
+            }}
+          />
+          
+          {/* New accent orbs for richer color palette */}
+          <motion.div
+            className="absolute top-1/3 right-1/3 w-48 h-48 bg-gradient-to-r from-rose-400/12 via-pink-500/10 to-purple-400/12 rounded-full blur-2xl"
+            animate={{
+              scale: [0.8, 1.3, 0.8],
+              opacity: [0.2, 0.4, 0.2],
+              x: [0, 30, 0],
+              y: [0, -20, 0]
+            }}
+            transition={{
+              duration: 16,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1
+            }}
+          />
+        </div>
+      </ClientOnly>
+
+      {/* Enhanced mesh gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-purple-900/15 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-purple-400/8 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-cyan-400/6 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-blue-400/5 via-transparent to-transparent" />
 
       {/* Floating Particles */}
       <div className="absolute inset-0">
@@ -208,20 +298,26 @@ export default function HeroEnhanced() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="space-y-4"
+              className="space-y-6"
             >
-              <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                <span className="text-white">Your </span>
-                <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+              <h1 className="text-6xl lg:text-8xl font-black leading-[0.9] tracking-tight">
+                <span className="text-white drop-shadow-2xl">Your </span>
+                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-pulse">
                   Dream Country
                 </span>
-                <span className="text-white"> Awaits</span>
+                <br />
+                <span className="text-white drop-shadow-2xl">Awaits</span>
               </h1>
               
-              <p className="text-xl text-white/80 leading-relaxed max-w-lg">
-                Experience the future of immigration with our AI-powered platform. 
-                From document analysis to success prediction - we make your journey seamless.
-              </p>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="text-xl lg:text-2xl text-white/90 leading-relaxed max-w-2xl font-light"
+              >
+                Experience the <span className="text-purple-300 font-semibold">future of immigration</span> with our AI-powered platform. 
+                From document analysis to success prediction - we make your journey <span className="text-blue-300 font-semibold">seamless</span>.
+              </motion.p>
             </motion.div>
 
             {/* Features List */}
@@ -252,24 +348,49 @@ export default function HeroEnhanced() {
               transition={{ delay: 0.6 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 10px 30px rgba(147, 51, 234, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full flex items-center gap-2 group"
-              >
-                Start Your Journey
-                <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </motion.button>
+              <Link href="/about">
+                <motion.button
+                  whileHover={{ 
+                    scale: 1.05, 
+                    boxShadow: "0 20px 40px rgba(147, 51, 234, 0.4)",
+                    y: -2
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-blue-600 text-white font-bold text-lg rounded-2xl flex items-center justify-center gap-3 group overflow-hidden shadow-2xl"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="relative z-10">Start Journey</span>
+                  <ArrowRightIcon className="relative z-10 w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" />
+                </motion.button>
+              </Link>
               
               <motion.button
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ 
+                  scale: 1.05,
+                  backgroundColor: "rgba(255, 255, 255, 0.15)",
+                  y: -2
+                }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsVideoPlaying(true)}
-                className="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-full flex items-center gap-2 hover:bg-white/20 transition-all"
+                className="px-8 py-4 bg-white/10 backdrop-blur-md border-2 border-white/30 text-white font-bold text-lg rounded-2xl flex items-center justify-center gap-3 hover:border-white/50 transition-all duration-300 shadow-xl"
               >
                 <PlayIcon className="w-5 h-5" />
-                Watch Demo
+                <span>Watch Video</span>
               </motion.button>
+
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ 
+                    scale: 1.05,
+                    backgroundColor: "rgba(34, 197, 94, 0.15)",
+                    y: -2
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-4 bg-green-500/10 backdrop-blur-md border-2 border-green-400/30 text-green-300 font-bold text-lg rounded-2xl flex items-center justify-center gap-3 hover:border-green-400/50 hover:text-green-200 transition-all duration-300 shadow-xl"
+                >
+                  <span>Contact Us</span>
+                </motion.button>
+              </Link>
             </motion.div>
 
             {/* Stats */}
@@ -277,7 +398,7 @@ export default function HeroEnhanced() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-12"
             >
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
@@ -287,13 +408,21 @@ export default function HeroEnhanced() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.8 + index * 0.1 }}
-                    className="text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+                    whileHover={{ 
+                      scale: 1.05, 
+                      y: -5,
+                      boxShadow: "0 10px 30px rgba(0, 0, 0, 0.2)"
+                    }}
+                    className="text-center p-6 bg-gradient-to-br from-white/10 via-white/5 to-transparent backdrop-blur-md rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-300 group"
                   >
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2 ${stat.color}`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div className="text-2xl font-bold text-white">{stat.value}</div>
-                    <div className="text-sm text-white/60">{stat.label}</div>
+                    <motion.div 
+                      className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                      whileHover={{ rotate: 5 }}
+                    >
+                      <Icon className="w-8 h-8" />
+                    </motion.div>
+                    <div className="text-3xl font-black text-white mb-2 group-hover:text-purple-200 transition-colors">{stat.value}</div>
+                    <div className="text-sm text-white/70 font-medium group-hover:text-white/90 transition-colors">{stat.label}</div>
                   </motion.div>
                 );
               })}
@@ -308,42 +437,54 @@ export default function HeroEnhanced() {
             className="space-y-8"
           >
             {/* Country Cards */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-white mb-6">Popular Destinations</h3>
-              <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-6">
+              <h3 className="text-2xl font-bold text-white mb-8 text-center lg:text-left">Popular Destinations</h3>
+              <div className="grid grid-cols-2 gap-6">
                 {countries.map((country, index) => (
                   <motion.div
                     key={country.name}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, y: -5 }}
+                    whileHover={{ 
+                      scale: 1.05, 
+                      y: -8,
+                      boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)"
+                    }}
                     onHoverStart={() => setActiveCountry(country.name)}
                     onHoverEnd={() => setActiveCountry(null)}
-                    className="relative p-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl cursor-pointer group overflow-hidden"
+                    className="relative p-6 bg-gradient-to-br from-white/15 via-white/10 to-white/5 backdrop-blur-md border border-white/30 rounded-2xl cursor-pointer group overflow-hidden hover:border-white/50 transition-all duration-300"
                   >
+                    {/* Gradient overlay on hover */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    
                     {country.popular && (
-                      <div className="absolute top-2 right-2 px-2 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full">
+                      <motion.div 
+                        className="absolute top-3 right-3 px-3 py-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-black text-xs font-bold rounded-full shadow-lg"
+                        whileHover={{ scale: 1.1 }}
+                      >
                         Popular
-                      </div>
+                      </motion.div>
                     )}
                     
-                    <div className="text-3xl mb-2">{country.flag}</div>
-                    <div className="text-white font-semibold">{country.name}</div>
-                    <div className="text-white/60 text-sm">{country.processing}</div>
-                    
-                    <div className="mt-3 flex items-center gap-2">
-                      <div className="flex-1 bg-white/20 rounded-full h-2">
-                        <motion.div
-                          className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full"
-                          initial={{ width: 0 }}
-                          animate={{ 
-                            width: activeCountry === country.name ? `${country.successRate}%` : '0%' 
-                          }}
-                          transition={{ duration: 1, ease: "easeOut" }}
-                        />
+                    <div className="relative z-10">
+                      <div className="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">{country.flag}</div>
+                      <div className="text-white font-bold text-lg mb-1 group-hover:text-purple-200 transition-colors">{country.name}</div>
+                      <div className="text-white/70 text-sm mb-4 group-hover:text-white/90 transition-colors">{country.processing}</div>
+                      
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1 bg-white/20 rounded-full h-3 overflow-hidden">
+                          <motion.div
+                            className="h-full bg-gradient-to-r from-green-400 via-emerald-400 to-green-500 rounded-full shadow-inner"
+                            initial={{ width: 0 }}
+                            animate={{ 
+                              width: activeCountry === country.name ? `${country.successRate}%` : '0%' 
+                            }}
+                            transition={{ duration: 1.2, ease: "easeOut" }}
+                          />
+                        </div>
+                        <span className="text-white font-bold text-sm min-w-[40px]">{country.successRate}%</span>
                       </div>
-                      <span className="text-white/80 text-sm font-medium">{country.successRate}%</span>
                     </div>
                   </motion.div>
                 ))}
@@ -391,6 +532,7 @@ export default function HeroEnhanced() {
                   <button
                     key={index}
                     onClick={() => setCurrentTestimonial(index)}
+                    aria-label={`View testimonial ${index + 1}`}
                     className={`w-2 h-2 rounded-full transition-all ${
                       currentTestimonial === index ? 'bg-white' : 'bg-white/30'
                     }`}

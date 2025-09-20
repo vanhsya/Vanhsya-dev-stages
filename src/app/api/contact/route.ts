@@ -1,26 +1,94 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import { BaseApiHandler, ValidationRule, createApiHandler } from '@/lib/api/base';
+import { logger } from '@/lib/services/logger';
 
-export async function POST(request: NextRequest) {
-  const body = await request.json();
-  
-  // Process contact form submission
-  console.log('Contact form submission:', body);
-  
-  // Here you would typically:
-  // 1. Validate the form data
-  // 2. Send email notification
-  // 3. Store in database
-  // 4. Send confirmation email
-  
-  return NextResponse.json({ 
-    success: true, 
-    message: 'Contact form submitted successfully' 
-  });
+class ContactApiHandler extends BaseApiHandler {
+  async handle(): Promise<NextResponse> {
+    if (this.request.method === 'POST') {
+      return this.handlePost();
+    } else if (this.request.method === 'GET') {
+      return this.handleGet();
+    } else {
+      return NextResponse.json(
+        { success: false, error: 'Method not allowed' },
+        { status: 405 }
+      );
+    }
+  }
+
+  private async handlePost(): Promise<NextResponse> {
+    const body = await this.getRequestBody();
+
+    // Validation rules
+    const rules: ValidationRule[] = [
+      { field: 'name', required: true, type: 'string', minLength: 2, maxLength: 100 },
+      { field: 'email', required: true, type: 'email' },
+      { field: 'phone', required: false, type: 'string', maxLength: 20 },
+      { field: 'subject', required: true, type: 'string', minLength: 5, maxLength: 200 },
+      { field: 'message', required: true, type: 'string', minLength: 10, maxLength: 2000 },
+      { field: 'source', required: false, type: 'string', maxLength: 100 }
+    ];
+
+    this.validateRequest(rules, body);
+
+    // Process contact form submission
+    const contactData = {
+      name: body.name,
+      email: body.email,
+      phone: body.phone || null,
+      subject: body.subject,
+      message: body.message,
+      source: body.source || 'website',
+      status: 'new',
+      priority: 'medium',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      metadata: {
+        userAgent: this.request.headers.get('user-agent'),
+        referer: this.request.headers.get('referer'),
+        ip: this.request.headers.get('x-forwarded-for') || this.request.headers.get('x-real-ip')
+      }
+    };
+
+    logger.info('Contact form submission received', {
+      service: 'contact-api',
+      sessionId: this.requestId,
+      metadata: {
+        email: body.email,
+        subject: body.subject,
+        source: body.source
+      }
+    });
+
+    // TODO: Store in database
+    // const contactRepo = repositoryFactory.getContactRepository();
+    // const savedContact = await contactRepo.create(contactData);
+
+    // TODO: Send email notification
+    // await emailService.sendContactNotification(contactData);
+
+    // TODO: Send confirmation email to user
+    // await emailService.sendContactConfirmation(body.email, body.name);
+
+    return this.createSuccessResponse(
+      { id: 'temp-id', ...contactData },
+      'Contact form submitted successfully. We will get back to you soon!',
+      201
+    );
+  }
+
+  private async handleGet(): Promise<NextResponse> {
+    return this.createSuccessResponse({
+      message: 'Contact API endpoint available',
+      endpoints: {
+        'POST /api/contact': 'Submit contact form',
+        'GET /api/contact': 'Get API information'
+      },
+      requiredFields: ['name', 'email', 'subject', 'message'],
+      optionalFields: ['phone', 'source']
+    });
+  }
 }
 
-export async function GET() {
-  return NextResponse.json({ 
-    success: true, 
-    message: 'Contact API endpoint available' 
-  });
-}
+export const POST = createApiHandler(ContactApiHandler);
+export const GET = createApiHandler(ContactApiHandler);

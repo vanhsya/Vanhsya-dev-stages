@@ -1,6 +1,10 @@
+import { FixedHomeButton } from '@/components/ui/HomeButton';
+
 export default function AIFeaturesPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 to-purple-100 py-12 px-4">
+    <>
+      <FixedHomeButton />
+      <div className="min-h-screen bg-gradient-to-br from-violet-50 to-purple-100 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
@@ -158,5 +162,6 @@ export default function AIFeaturesPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

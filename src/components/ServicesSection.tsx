@@ -59,58 +59,58 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   };
 
   return (
-    <motion.div
+    <motion.article
       whileHover={{ y: -5, scale: 1.01 }}
       transition={{ duration: 0.2 }}
       className={`relative bg-white rounded-2xl p-5 shadow-md border hover:shadow-xl h-full flex flex-col ${color} group transition-all duration-300 ${isPremium ? 'border-2 border-yellow-300' : 'border-gray-100'}`}
     >
       {/* Badges */}
       {isPopular && (
-        <div className="absolute z-10 -top-2 -right-2">
+        <aside className="absolute z-10 -top-2 -right-2">
           <span className="px-3 py-1 text-xs font-bold text-white rounded-full shadow-lg bg-gradient-to-r from-blue-500 to-purple-500">
             {badge || 'Popular'}
           </span>
-        </div>
+        </aside>
       )}
       
       {isPremium && (
-        <div className="absolute z-10 -top-2 -left-2">
+        <aside className="absolute z-10 -top-2 -left-2">
           <span className="flex items-center px-3 py-1 text-xs font-bold text-white rounded-full shadow-lg bg-gradient-to-r from-yellow-500 to-orange-500">
             <FaCrown className="mr-1 text-xs" />
             Premium
           </span>
-        </div>
+        </aside>
       )}
 
       {isComingSoon && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-60 rounded-2xl">
-          <div className="text-center">
+        <aside className="absolute inset-0 z-20 flex items-center justify-center bg-black bg-opacity-60 rounded-2xl">
+          <section className="text-center">
             <FaGift className="mx-auto mb-2 text-4xl text-yellow-400" />
             <span className="text-lg font-bold text-white">Coming Soon</span>
             <p className="text-sm text-gray-300">Exclusive Programs</p>
-          </div>
-        </div>
+          </section>
+        </aside>
       )}
       
       {/* Header - Compact */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center">
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-3 ${color || 'bg-blue-50'} ${isPremium ? 'bg-gradient-to-br from-yellow-100 to-orange-100' : ''}`}>
+      <header className="flex items-center justify-between mb-4">
+        <section className="flex items-center">
+          <span className={`w-12 h-12 rounded-xl flex items-center justify-center mr-3 ${color || 'bg-blue-50'} ${isPremium ? 'bg-gradient-to-br from-yellow-100 to-orange-100' : ''}`}>
             <Icon className={`text-2xl ${isPremium ? 'text-yellow-600' : 'text-blue-600'}`} />
-          </div>
-          <div>
+          </span>
+          <section>
             <h3 className={`text-lg font-bold group-hover:text-blue-600 transition-colors ${isPremium ? 'text-yellow-700' : 'text-slate-800'}`}>
               {title}
             </h3>
-            <div className="flex items-center mt-1">
+            <section className="flex items-center mt-1">
               <FaStar className="mr-1 text-xs text-yellow-400" />
               <span className="text-xs text-gray-600">{successRate} Success</span>
-            </div>
-          </div>
-        </div>
+            </section>
+          </section>
+        </section>
         {!isComingSoon && (
-          <div className="text-right">
-            <div className="flex gap-1 mb-1">
+          <aside className="text-right">
+            <nav className="flex gap-1 mb-1">
               {(Object.keys(currencyLabels) as Array<keyof typeof currencyLabels>).map((currency) => (
                 <button
                   key={currency}
@@ -124,13 +124,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                   {currencyLabels[currency]}
                 </button>
               ))}
-            </div>
-            <div className={`text-sm font-bold ${isPremium ? 'text-yellow-700' : 'text-blue-600'}`}>
+            </nav>
+            <span className={`text-sm font-bold ${isPremium ? 'text-yellow-700' : 'text-blue-600'}`}>
               {currencySymbols[selectedCurrency]}{priceRange[selectedCurrency]}
-            </div>
-          </div>
+            </span>
+          </aside>
         )}
-      </div>
+      </header>
 
       {/* Description - Compact */}
       <p className="flex-grow mb-4 text-sm leading-relaxed text-gray-600">
@@ -138,45 +138,45 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
       </p>
 
       {/* Information Table - Compact */}
-      <div className="p-3 mb-4 rounded-lg bg-gray-50">
-        <div className="grid grid-cols-2 gap-3 text-xs">
-          <div className="flex items-center">
+      <section className="p-3 mb-4 rounded-lg bg-gray-50">
+        <section className="grid grid-cols-2 gap-3 text-xs">
+          <section className="flex items-center">
             <FaClock className="mr-2 text-blue-500" />
-            <div>
-              <div className="font-medium text-gray-700">Processing</div>
-              <div className="text-gray-600">{processingTime}</div>
-            </div>
-          </div>
-          <div className="flex items-center">
+            <section>
+              <span className="font-medium text-gray-700">Processing</span>
+              <span className="text-gray-600">{processingTime}</span>
+            </section>
+          </section>
+          <section className="flex items-center">
             <FaCheckCircle className="mr-2 text-green-500" />
-            <div>
-              <div className="font-medium text-gray-700">Success Rate</div>
-              <div className="font-medium text-green-600">{successRate}</div>
-            </div>
-          </div>
-        </div>
-      </div>
+            <section>
+              <span className="font-medium text-gray-700">Success Rate</span>
+              <span className="font-medium text-green-600">{successRate}</span>
+            </section>
+          </section>
+        </section>
+      </section>
 
       {/* Features - Compact */}
-      <div className="mb-4">
+      <section className="mb-4">
         <h4 className="mb-2 text-xs font-semibold tracking-wide text-gray-700 uppercase">Included Services</h4>
-        <div className="grid grid-cols-1 gap-1">
+        <ul className="grid grid-cols-1 gap-1">
           {features.slice(0, 3).map((feature, idx) => (
-            <div key={idx} className="flex items-center text-xs text-gray-600">
+            <li key={idx} className="flex items-center text-xs text-gray-600">
               <FaCheckCircle className="mr-2 text-xs text-green-500" />
               {feature}
-            </div>
+            </li>
           ))}
           {features.length > 3 && (
-            <div className="text-xs font-medium text-blue-600">
+            <li className="text-xs font-medium text-blue-600">
               +{features.length - 3} more services
-            </div>
+            </li>
           )}
-        </div>
-      </div>
+        </ul>
+      </section>
 
       {/* CTA Button - Compact */}
-      <div className="mt-auto">
+      <footer className="mt-auto">
         {isComingSoon ? (
           <button
             disabled
@@ -201,8 +201,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             </motion.button>
           </Link>
         )}
-      </div>
-    </motion.div>
+      </footer>
+    </motion.article>
   );
 };
 
@@ -410,8 +410,8 @@ const ServicesSection: React.FC = () => {
 
   return (
     <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
-      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <motion.div
+      <main className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <motion.header
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -426,14 +426,14 @@ const ServicesSection: React.FC = () => {
           </p>
           
           {/* Currency Notice */}
-          <div className="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-800 bg-blue-100 rounded-full">
+          <aside className="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-800 bg-blue-100 rounded-full">
             <FaDollarSign className="mr-2" />
             Prices available in USD, AED, EUR & CAD
-          </div>
-        </motion.div>
+          </aside>
+        </motion.header>
 
         {/* Services Grid - Compact Layout */}
-        <div className="grid grid-cols-1 gap-6 mb-12 md:grid-cols-2 lg:grid-cols-4">
+        <section className="grid grid-cols-1 gap-6 mb-12 md:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => (
             <motion.div
               key={index}
@@ -445,10 +445,10 @@ const ServicesSection: React.FC = () => {
               <ServiceCard {...service} />
             </motion.div>
           ))}
-        </div>
+        </section>
 
         {/* Premium Services Teaser */}
-        <motion.div
+        <motion.aside
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -468,33 +468,33 @@ const ServicesSection: React.FC = () => {
           >
             Join VIP Waitlist
           </motion.button>
-        </motion.div>
+        </motion.aside>
 
         {/* Trust Indicators */}
-        <motion.div
+        <motion.footer
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="grid grid-cols-2 gap-6 mt-12 text-center md:grid-cols-4"
         >
-          <div className="p-4 bg-white shadow-sm rounded-xl">
-            <div className="text-3xl font-bold text-blue-600">98%</div>
-            <div className="text-sm text-gray-600">Success Rate</div>
-          </div>
-          <div className="p-4 bg-white shadow-sm rounded-xl">
-            <div className="text-3xl font-bold text-blue-600">15+</div>
-            <div className="text-sm text-gray-600">Years Experience</div>
-          </div>
-          <div className="p-4 bg-white shadow-sm rounded-xl">
-            <div className="text-3xl font-bold text-blue-600">50+</div>
-            <div className="text-sm text-gray-600">Countries</div>
-          </div>
-          <div className="p-4 bg-white shadow-sm rounded-xl">
-            <div className="text-3xl font-bold text-blue-600">24/7</div>
-            <div className="text-sm text-gray-600">Support</div>
-          </div>
-        </motion.div>
-      </div>
+          <article className="p-4 bg-white shadow-sm rounded-xl">
+            <span className="text-3xl font-bold text-blue-600">98%</span>
+            <span className="text-sm text-gray-600">Success Rate</span>
+          </article>
+          <article className="p-4 bg-white shadow-sm rounded-xl">
+            <span className="text-3xl font-bold text-blue-600">15+</span>
+            <span className="text-sm text-gray-600">Years Experience</span>
+          </article>
+          <article className="p-4 bg-white shadow-sm rounded-xl">
+            <span className="text-3xl font-bold text-blue-600">50+</span>
+            <span className="text-sm text-gray-600">Countries</span>
+          </article>
+          <article className="p-4 bg-white shadow-sm rounded-xl">
+            <span className="text-3xl font-bold text-blue-600">24/7</span>
+            <span className="text-sm text-gray-600">Support</span>
+          </article>
+        </motion.footer>
+      </main>
     </section>
   );
 };

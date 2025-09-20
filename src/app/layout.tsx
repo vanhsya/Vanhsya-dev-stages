@@ -1,10 +1,9 @@
-import { Inter, Space_Grotesk } from "next/font/google";
-import "./globals.css";
-import PageTransition from "@/components/PageTransition";
-import { CurrencyProvider } from "@/components/CurrencySelector";
-import ContactSupport from "@/components/ContactSupport";
-import ChatWidget from "@/components/ChatWidget";
-import { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from 'next/font/google';
+import './globals.css';
+import { CurrencyProvider } from '@/components/CurrencySelector';
+import PageTransition from '@/components/PageTransition';
+import ChatWidget from '@/components/ChatWidget';
+import { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.vanhsyaglobal.com'),
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   robots: "index, follow",
   openGraph: {
     title: "VANHSYA Global Migration - Expert Migration & Visa Services Worldwide",
-    description: "VANHSYA Global Migration - Your trusted migration partner. Where your journey begins — safely, securely, and supported. Real migration. Real guidance. Real results.",
+    description: "VANHSYA Global Migration - Your trusted migration partner. Where your journey begins - safely, securely, and supported. Real migration. Real guidance. Real results.",
     url: "https://www.vanhsyaglobal.com/",
     siteName: "VANHSYA Global Migration",
     images: [
@@ -98,8 +97,14 @@ export default function RootLayout({
         
         {/* Touch icons for all devices */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+
+
+
+
+
+
+        <link rel="icon" type="image/png" sizes="32x32" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         
         {/* Preload critical resources */}
@@ -117,7 +122,6 @@ export default function RootLayout({
             </main>
           </PageTransition>
           <ChatWidget />
-          <ContactSupport variant="floating" />
         </CurrencyProvider>
       </body>
     </html>

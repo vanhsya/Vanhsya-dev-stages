@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
-  Gift, Users, TrendingUp, ArrowRight, Star, Target, Copy, Check,
-  DollarSign, Crown, Award, Sparkles, Heart, Zap, Trophy
+  Gift, Users, TrendingUp, Star, Copy, Check,
+  Crown, Award, Sparkles, Zap, Trophy
 } from 'lucide-react';
 
 interface ReferralTier {

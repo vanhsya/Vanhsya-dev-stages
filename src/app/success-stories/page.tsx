@@ -148,7 +148,7 @@ export default function SuccessStoriesPage() {
               Real Dreams. Real Visas. Real Success.
             </h1>
             <p className="max-w-3xl mx-auto mb-8 text-xl text-blue-100">
-              From Application to Arrival—We Turn Journeys into Victories
+              From Application to Arrival - We Turn Journeys into Victories
             </p>
             
             {/* Quick Stats */}

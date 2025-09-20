@@ -10,9 +10,10 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import Footer from '@/components/Footer';
+import BackNavigation from '@/components/BackNavigation';
 import { 
-  comprehensiveBlogPosts, 
-  migrationBlogCategories
+  blogPosts as comprehensiveBlogPosts, 
+  blogCategories as migrationBlogCategories
 } from '@/lib/data/blogContent';
 
 export default function BlogPostPage() {
@@ -33,6 +34,7 @@ export default function BlogPostPage() {
   if (!post) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+        <BackNavigation currentPage="Blog Post" customBackUrl="/blog" customBackLabel="Blog" />
         <div className="pt-32 pb-20 px-6">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl font-bold text-white mb-6">Post Not Found</h1>
@@ -70,27 +72,15 @@ export default function BlogPostPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+      <BackNavigation currentPage={post.title} customBackUrl="/blog" customBackLabel="Blog" />
       
-      {/* Back Navigation */}
-      <section className="pt-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="mb-8"
-          >
-            <Link href="/blog">
-              <button className="flex items-center gap-2 text-purple-300 hover:text-white transition-colors">
-                <ArrowLeft size={20} />
-                Back to Blog
-              </button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Article Header */}
-      <section className="px-6 pb-12">
+      {/* Header Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="pt-32 pb-16 px-6"
+      >
         <div className="max-w-4xl mx-auto">
           {/* Category Badge */}
           <motion.div
@@ -130,11 +120,11 @@ export default function BlogPostPage() {
           >
             <div className="flex items-center gap-2">
               <User size={16} />
-              <span>{post.author}</span>
+              <span>{post.author.name}</span>
             </div>
             <div className="flex items-center gap-2">
               <Calendar size={16} />
-              <span>{formatDate(post.publishDate)}</span>
+              <span>{formatDate(post.publishDate || post.publishedAt)}</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock size={16} />
@@ -142,7 +132,7 @@ export default function BlogPostPage() {
             </div>
             <div className="flex items-center gap-2">
               <Eye size={16} />
-              <span>{post.views.toLocaleString()} views</span>
+              <span>{(post.views || 0).toLocaleString()} views</span>
             </div>
             <div className="flex items-center gap-2">
               <Heart size={16} />
@@ -165,8 +155,12 @@ export default function BlogPostPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
           </motion.div>
+        </div>
+      </motion.div>
 
-          {/* Article Content */}
+      {/* Article Content */}
+      <section className="px-6 pb-12">
+        <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

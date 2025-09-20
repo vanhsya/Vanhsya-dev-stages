@@ -98,9 +98,9 @@ const EnhancedAppleServices: React.FC = () => {
 
   return (
     <section id="enhanced-services-section" className="py-24 bg-gradient-to-b from-white to-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <motion.header
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
@@ -137,23 +137,23 @@ const EnhancedAppleServices: React.FC = () => {
             From work permits to family reunions, we provide comprehensive visa and migration services 
             tailored to your unique journey.
           </motion.p>
-        </motion.div>
+        </motion.header>
 
         {/* Enhanced Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((service) => {
             const IconComponent = service.icon;
             return (
-              <div
+              <article
                 key={service.title}
                 className="group"
               >
                 <Link href={service.href}>
-                  <div className="service-card bg-white shadow-lg hover:shadow-2xl transition-all duration-500 rounded-3xl overflow-hidden h-full">
+                  <section className="service-card bg-white shadow-lg hover:shadow-2xl transition-all duration-500 rounded-3xl overflow-hidden h-full">
                     {/* Service Image Header */}
-                    <div className="relative h-48 overflow-hidden">
+                    <header className="relative h-48 overflow-hidden">
                       {/* Next.js Image with fallback to gradient */}
-                      <div className="relative w-full h-full">
+                      <figure className="relative w-full h-full">
                         <Image 
                           src={service.image} 
                           alt={service.title}
@@ -167,21 +167,21 @@ const EnhancedAppleServices: React.FC = () => {
                           }}
                         />
                         {/* Gradient Overlay with Icon */}
-                        <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} bg-opacity-80 flex items-center justify-center`}>
+                        <aside className={`absolute inset-0 bg-gradient-to-br ${service.gradient} bg-opacity-80 flex items-center justify-center`}>
                           <IconComponent className="w-16 h-16 text-white group-hover:scale-110 transition-transform duration-300 z-10" />
                           {/* Decorative Pattern */}
-                          <div className="absolute inset-0 opacity-10">
+                          <nav className="absolute inset-0 opacity-10">
                             <div className="absolute top-4 left-4 w-8 h-8 border-2 border-white rounded-full"></div>
                             <div className="absolute top-8 right-8 w-4 h-4 bg-white rounded-full"></div>
                             <div className="absolute bottom-6 left-8 w-6 h-6 border border-white rounded-full"></div>
                             <div className="absolute bottom-4 right-4 w-3 h-3 bg-white rounded-full"></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                          </nav>
+                        </aside>
+                      </figure>
+                    </header>
                     
                     {/* Card Content */}
-                    <div className="p-6">
+                    <main className="p-6">
                       <h3 className="text-xl font-semibold mb-3 text-gray-900 group-hover:text-gray-800 transition-colors duration-200">
                         {service.title}
                       </h3>
@@ -203,19 +203,19 @@ const EnhancedAppleServices: React.FC = () => {
                         <span>Learn More</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
                       </motion.button>
-                    </div>
+                    </main>
 
                     {/* Bottom Accent Line */}
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                  </div>
+                    <footer className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                  </section>
                 </Link>
-              </div>
+              </article>
             );
           })}
-        </div>
+        </section>
 
         {/* Bottom CTA */}
-        <motion.div
+        <motion.footer
           className="text-center mt-16"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -235,8 +235,8 @@ const EnhancedAppleServices: React.FC = () => {
           <p className="text-gray-500 mt-4 text-sm">
             Free consultation available • 24/7 support • Expert guidance
           </p>
-        </motion.div>
-      </div>
+        </motion.footer>
+      </main>
     </section>
   );
 };

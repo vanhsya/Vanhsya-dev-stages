@@ -1,44 +1,76 @@
 // Custom dictionary for domain-specific terms
 const customDictionary = new Set([
   // Immigration and visa terms
-  'IELTS', 'CELPIP', 'TEF', 'TCF', 'PTE', 'TOEFL',
-  'CRS', 'NOC', 'LMIA', 'PNP', 'CEC', 'FSW', 'CTC',
-  'IRCC', 'CBSA', 'ESDC', 'HRSDC',
-  'Schengen', 'biometrics', 'eTA', 'TRV',
-  'PGWP', 'SOWP', 'BOWP', 'IMP',
+  'IELTS', 'CELPIP', 'TEF', 'TCF', 'PTE', 'TOEFL', 'CLB', 'NCLC',
+  'CRS', 'NOC', 'LMIA', 'PNP', 'CEC', 'FSW', 'CTC', 'FSWP',
+  'IRCC', 'CBSA', 'ESDC', 'HRSDC', 'RCIC', 'ICCRC',
+  'Schengen', 'biometrics', 'eTA', 'TRV', 'PR', 'EE',
+  'PGWP', 'SOWP', 'BOWP', 'IMP', 'WP', 'SP',
+  'SINP', 'OINP', 'BCPNP', 'AINP', 'MPNP', 'NBPNP',
+  'NSNP', 'PEIPNP', 'NLPNP', 'YNPNP', 'NTNP',
+  'FHOG', 'FHSA', 'RRSP', 'TFSA', 'GIC', 'SIN',
+  'eligibility', 'inadmissibility', 'admissibility',
+  'sponsorship', 'undertaking', 'cohabitation',
+  'conjugal', 'dependent', 'accompanying', 'non-accompanying',
   
   // Countries and regions
   'Canada', 'Australia', 'Zealand', 'UK', 'USA', 'Germany', 'France',
   'Ontario', 'Quebec', 'Alberta', 'Manitoba', 'Saskatchewan',
   'Nova Scotia', 'Brunswick', 'Newfoundland', 'Labrador',
-  'Yukon', 'Nunavut', 'Territories',
+  'Yukon', 'Nunavut', 'Territories', 'NWT', 'PEI',
+  'Toronto', 'Vancouver', 'Montreal', 'Calgary', 'Edmonton',
+  'Ottawa', 'Winnipeg', 'Halifax', 'Victoria', 'Regina',
+  'Saskatoon', 'Charlottetown', 'Fredericton', 'Whitehorse',
+  'Yellowknife', 'Iqaluit',
   
   // Languages
   'English', 'French', 'Spanish', 'German', 'Mandarin', 'Hindi',
   'Arabic', 'Portuguese', 'Russian', 'Japanese', 'Korean',
+  'Punjabi', 'Tagalog', 'Italian', 'Urdu', 'Cantonese',
+  'Vietnamese', 'Persian', 'Tamil', 'Polish', 'Dutch',
   
   // Technology terms
   'AI', 'API', 'SDK', 'JSON', 'XML', 'HTTP', 'HTTPS',
   'OAuth', 'JWT', 'REST', 'GraphQL', 'WebSocket',
   'TypeScript', 'JavaScript', 'React', 'NextJS', 'NodeJS',
   'MongoDB', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes',
+  'AWS', 'Azure', 'GCP', 'Vercel', 'Netlify', 'Heroku',
+  'GitHub', 'GitLab', 'Bitbucket', 'npm', 'yarn', 'pnpm',
+  'Webpack', 'Vite', 'Rollup', 'Babel', 'ESLint', 'Prettier',
+  'Tailwind', 'Bootstrap', 'Sass', 'SCSS', 'CSS', 'HTML',
+  'SEO', 'PWA', 'SPA', 'SSR', 'SSG', 'CSR', 'ISR',
   
   // Cryptocurrency terms
   'YNO', 'blockchain', 'cryptocurrency', 'DeFi', 'NFT',
   'staking', 'mining', 'wallet', 'dApp', 'smart contract',
   'tokenomics', 'liquidity', 'yield farming', 'APY', 'TVL',
+  'Bitcoin', 'Ethereum', 'Solana', 'Polygon', 'Binance',
+  'Coinbase', 'MetaMask', 'WalletConnect', 'Web3', 'DAO',
   
   // Business terms
   'SaaS', 'B2B', 'B2C', 'ROI', 'KPI', 'CRM', 'ERP',
-  'SEO', 'SEM', 'CTR', 'CPC', 'CPM', 'ROAS',
+  'SEO', 'SEM', 'CTR', 'CPC', 'CPM', 'ROAS', 'CAC', 'LTV',
+  'MVP', 'POC', 'GTM', 'TAM', 'SAM', 'SOM', 'ARR', 'MRR',
+  'churn', 'retention', 'acquisition', 'conversion',
+  'onboarding', 'upselling', 'cross-selling', 'freemium',
   
   // Education terms
-  'PhD', 'MSc', 'BSc', 'MBA', 'GPA', 'CGPA',
-  'transcript', 'credential', 'accreditation',
+  'PhD', 'MSc', 'BSc', 'MBA', 'GPA', 'CGPA', 'WES', 'ICAS',
+  'transcript', 'credential', 'accreditation', 'attestation',
+  'diploma', 'certificate', 'degree', 'bachelor', 'master',
+  'doctorate', 'postgraduate', 'undergraduate', 'alumni',
   
-  // Common abbreviations
+  // VANHSYA specific terms
+  'VANHSYA', 'Vanhsya', 'vanhsya', 'VanHologram',
+  'ScamShield', 'EligibilityBot', 'DocumentWizard',
+  'MigrationAssistant', 'ChecklistAssistant',
+  
+  // Common abbreviations and acronyms
   'etc', 'vs', 'ie', 'eg', 'FAQ', 'CEO', 'CTO', 'CFO',
-  'HR', 'IT', 'PR', 'QA', 'UI', 'UX', 'DevOps'
+  'HR', 'IT', 'PR', 'QA', 'UI', 'UX', 'DevOps', 'MLOps',
+  'CI', 'CD', 'QR', 'PDF', 'CSV', 'XML', 'YAML', 'TOML',
+  'URL', 'URI', 'UUID', 'GUID', 'ISO', 'UTC', 'GMT',
+  'GDPR', 'CCPA', 'PIPEDA', 'FOIPPA', 'PHIPA'
 ]);
 
 // Language-specific dictionaries

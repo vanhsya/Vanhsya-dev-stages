@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { useAuth } from '../../../contexts/AuthContext';
 
 const applicationData = {
   profile: {
@@ -45,6 +46,7 @@ const applicationData = {
 
 export default function ClientDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
+  const { user, logout } = useAuth();
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -97,9 +99,14 @@ export default function ClientDashboard() {
                 <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                   <User className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-white font-medium">{applicationData.profile.name}</span>
+                <span className="text-white font-medium">{user?.firstName || applicationData.profile.name}</span>
               </div>
-              <button className="p-2 text-white/70 hover:text-white transition-colors">
+              <button 
+                className="p-2 text-white/70 hover:text-white transition-colors"
+                onClick={logout}
+                title="Logout"
+                aria-label="Logout"
+              >
                 <LogOut className="w-5 h-5" />
               </button>
             </div>

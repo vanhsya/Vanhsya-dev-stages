@@ -21,6 +21,7 @@ import {
 } from 'react-icons/fa';
 import Footer from '@/components/Footer';
 import BackNavigation from '@/components/BackNavigation';
+import { useToast } from '@/contexts/ToastContext';
 
 interface SuccessStory {
   id: string;
@@ -44,6 +45,8 @@ const initialStories: SuccessStory[] = [];
 const categories = ['All', 'Work', 'Study', 'Family', 'Business', 'Tourism'];
 
 export default function SuccessStoriesPage() {
+  const { showToast } = useToast();
+  
   const [stories, setStories] = useState<SuccessStory[]>(initialStories);
   const [activeCategory, setActiveCategory] = useState('All');
   const [showSubmissionForm, setShowSubmissionForm] = useState(false);
@@ -80,6 +83,12 @@ export default function SuccessStoriesPage() {
   const handleSubmitStory = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Validate required fields
+    if (!formData.name || !formData.location || !formData.visaType || !formData.story || !formData.outcome) {
+      showToast('Please fill in all required fields', 'error');
+      return;
+    }
+    
     const newStory: SuccessStory = {
       id: Date.now().toString(),
       name: formData.name,
@@ -98,6 +107,8 @@ export default function SuccessStoriesPage() {
 
     setStories(prev => [newStory, ...prev]);
     setShowSubmissionForm(false);
+    
+    showToast('Thank you for sharing your success story! It will be reviewed before being published.', 'success');
     
     // Reset form
     setFormData({

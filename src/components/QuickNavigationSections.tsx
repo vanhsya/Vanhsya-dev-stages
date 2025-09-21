@@ -72,7 +72,7 @@ const QuickNavigationSections = () => {
         { name: "Document Generator", href: "/tools/document-generator" },
         { name: "Visa Tracker", href: "/tools/visa-tracker" },
         { name: "Cost Calculator", href: "/tools/cost-calculator" },
-        { name: "Client Portal", href: "/portal/dashboard", badge: "Secure" },
+        { name: "Client Portal", href: "/portal", badge: "Secure" },
         { name: "Success Stories", href: "/success-stories", badge: "Inspiring" }
       ]
     },

@@ -290,7 +290,7 @@ export default function SmoothServices() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="btn-primary"
                 >
                   Start Free Assessment
                 </motion.button>

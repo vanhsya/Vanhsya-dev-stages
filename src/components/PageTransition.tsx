@@ -2,8 +2,10 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { useMotionPreferences } from '@/hooks/useMotion';
+import { startGlobalLoading, stopGlobalLoading } from '@/contexts/LoadingContext';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -49,6 +51,24 @@ export default function PageTransition({ children }: PageTransitionProps) {
 
   const variants = shouldAnimate ? pageVariants : reducedMotionVariants;
   const transition = shouldAnimate ? pageTransition : reducedMotionTransition;
+
+  // Handle page transition loading
+  useEffect(() => {
+    startGlobalLoading('page-transition', {
+      text: 'Loading page...',
+      variant: 'pulse',
+      theme: 'purple'
+    });
+
+    const timer = setTimeout(() => {
+      stopGlobalLoading('page-transition');
+    }, 300); // Short delay to show loading during transition
+
+    return () => {
+      clearTimeout(timer);
+      stopGlobalLoading('page-transition');
+    };
+  }, [pathname]);
 
   return (
     <AnimatePresence mode="wait" initial={false}>

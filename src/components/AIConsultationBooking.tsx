@@ -17,6 +17,7 @@ import {
   Bot,
   Target
 } from 'lucide-react';
+import { SpellCheckInput } from '@/components/SpellCheckInput';
 
 interface ConsultationSlot {
   id: string;
@@ -336,10 +337,9 @@ const AIConsultationBooking: React.FC = () => {
                     <label className={`block text-sm font-medium ${VanhsyaTheme.text.primary} mb-2`}>
                       Full Name *
                     </label>
-                    <input
-                      type="text"
+                    <SpellCheckInput
                       value={formData.fullName}
-                      onChange={(e) => handleInputChange('fullName', e.target.value)}
+                      onChange={(value) => handleInputChange('fullName', value)}
                       className={`w-full p-4 ${VanhsyaTheme.backgrounds.glass} border border-white/20 rounded-xl ${VanhsyaTheme.text.primary} placeholder-gray-400 focus:outline-none focus:border-violet-500 transition-colors`}
                       placeholder="Enter your full name"
                     />
@@ -497,9 +497,10 @@ const AIConsultationBooking: React.FC = () => {
                   <label className={`block text-sm font-medium ${VanhsyaTheme.text.primary} mb-2`}>
                     Additional Information
                   </label>
-                  <textarea
+                  <SpellCheckInput
                     value={formData.message}
-                    onChange={(e) => handleInputChange('message', e.target.value)}
+                    onChange={(value) => handleInputChange('message', value)}
+                    multiline={true}
                     rows={4}
                     className={`w-full p-4 ${VanhsyaTheme.backgrounds.glass} border border-white/20 rounded-xl ${VanhsyaTheme.text.primary} placeholder-gray-400 focus:outline-none focus:border-violet-500 transition-colors resize-none`}
                     placeholder="Tell us more about your specific situation, timeline, or any concerns..."

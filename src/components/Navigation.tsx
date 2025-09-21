@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import CurrencySelector from '@/components/CurrencySelector';
 import { ClientOnly } from '@/components/ClientOnly';
+import { ErrorBoundary } from '@/components/ErrorHandling';
 
 // Language interface and data
 interface Language {
@@ -178,7 +179,7 @@ export default function Navigation() {
         { href: "/tools/scam-detector", label: "Scam Detector" },
         { href: "/tools/document-generator", label: "Document Generator" },
         { href: "/tools/visa-tracker", label: "Visa Tracker" },
-        { href: "/portal/dashboard", label: "Client Portal" }
+        { href: "/portal", label: "Client Portal" }
       ]
     },
     { href: "/success-stories", label: translate("success-stories"), type: "link" },
@@ -189,7 +190,7 @@ export default function Navigation() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   return (
-    <>
+    <ErrorBoundary>
       {/* Enhanced Global Stats Bar */}
       <div className="relative bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-600 text-white py-3 overflow-hidden">
         {/* Animated background pattern - wrapped in ClientOnly to prevent hydration mismatch */}
@@ -515,6 +516,6 @@ export default function Navigation() {
           )}
         </AnimatePresence>
       </header>
-    </>
+    </ErrorBoundary>
   );
 }

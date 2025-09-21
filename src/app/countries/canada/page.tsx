@@ -1,2 +1,2 @@
 // Redirect to premium version
-export { default } from './page-premium';
+export { default } from './premium/page';

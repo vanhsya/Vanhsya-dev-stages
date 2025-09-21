@@ -1,22 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { AuthService } from '@/lib/security/auth';
+
+const authService = new AuthService();
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { email, password } = body;
-  
-  // Basic auth endpoint - implement your authentication logic here
-  if (email && password) {
+  try {
+    const body = await request.json();
+    const { email, password } = body;
+    
+    if (!email || !password) {
+      return NextResponse.json({ 
+        success: false, 
+        message: 'Email and password are required' 
+      }, { status: 400 });
+    }
+
+    const result = await authService.login({ email, password });
+    
+    if (result.success) {
+      return NextResponse.json({ 
+        success: true, 
+        message: 'Authentication successful',
+        user: result.user,
+        token: result.token,
+        expiresAt: result.expiresAt
+      });
+    } else {
+      return NextResponse.json({ 
+        success: false, 
+        message: result.error || 'Invalid credentials' 
+      }, { status: 401 });
+    }
+  } catch (error) {
+    console.error('Auth error:', error);
     return NextResponse.json({ 
-      success: true, 
-      message: 'Authentication successful',
-      user: { email, id: 'user_123' }
-    });
+      success: false, 
+      message: 'Authentication failed due to server error' 
+    }, { status: 500 });
   }
-  
-  return NextResponse.json({ 
-    success: false, 
-    message: 'Invalid credentials' 
-  }, { status: 401 });
 }
 
 export async function GET() {

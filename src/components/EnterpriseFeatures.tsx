@@ -278,7 +278,7 @@ const EnterpriseFeatures: React.FC<EnterpriseFeaturesProps> = ({ className = '' 
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <motion.button
-                    className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
+                    className="btn-primary"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >

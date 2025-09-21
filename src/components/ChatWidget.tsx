@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useComponentLoading } from '@/contexts/LoadingContext';
+import LoadingSpinner from '@/components/LoadingSpinner';
 import { 
   FaComments, 
   FaTimes, 
@@ -39,6 +41,7 @@ const quickReplies = [
 ];
 
 const ChatWidget: React.FC = () => {
+  const { isLoading, setLoading } = useComponentLoading('chat-widget');
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [inputValue, setInputValue] = useState('');
@@ -66,7 +69,7 @@ const ChatWidget: React.FC = () => {
 
     setMessages(prev => [...prev, userMessage]);
     setInputValue('');
-    setIsTyping(true);
+    setLoading(true);
 
     // Simulate agent response
     setTimeout(() => {
@@ -80,7 +83,7 @@ const ChatWidget: React.FC = () => {
       };
       
       setMessages(prev => [...prev, agentMessage]);
-      setIsTyping(false);
+      setLoading(false);
     }, 1500);
   };
 
@@ -202,14 +205,10 @@ const ChatWidget: React.FC = () => {
               ))}
 
               {/* Typing Indicator */}
-              {isTyping && (
+              {isLoading && (
                 <div className="flex justify-start">
                   <div className="bg-gray-100 px-4 py-2 rounded-lg">
-                    <div className="flex items-center space-x-1">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
-                    </div>
+                    <LoadingSpinner size="sm" theme="blue" />
                   </div>
                 </div>
               )}

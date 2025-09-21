@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { 
   FaUser, 
@@ -12,6 +13,7 @@ import {
   FaShieldAlt,
   FaArrowRight
 } from 'react-icons/fa';
+import { useAuth } from '../../contexts/AuthContext';
 import Footer from '@/components/Footer';
 
 export default function ClientPortalLogin() {
@@ -21,6 +23,10 @@ export default function ClientPortalLogin() {
     password: '',
     rememberMe: false
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const { login, isAuthenticated } = useAuth();
+  const router = useRouter();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -30,10 +36,17 @@ export default function ClientPortalLogin() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle login logic here
-    console.log('Login attempt:', formData);
+    setError('');
+    
+    const success = await login(formData.email, formData.password);
+    
+    if (success) {
+      router.push('/portal/dashboard');
+    } else {
+      setError('Invalid email or password. Please try again.');
+    }
   };
 
   return (

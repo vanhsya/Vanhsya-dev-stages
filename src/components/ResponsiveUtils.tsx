@@ -211,9 +211,9 @@ export const TouchButton: React.FC<TouchButtonProps> = ({
   const baseClasses = 'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95';
   
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-accent-600 to-accent-500 text-white hover:opacity-90 focus:ring-accent-500',
-    secondary: 'bg-black text-white hover:bg-neutral-800 focus:ring-neutral-500',
-    ghost: 'text-neutral-700 hover:bg-neutral-100 focus:ring-neutral-300',
+    primary: 'bg-gradient-to-r from-gradient-primary-from to-gradient-primary-to text-white hover:opacity-90 hover:scale-105 focus:ring-gradient-primary-from/50',
+    secondary: 'bg-gradient-to-r from-gradient-secondary-from to-gradient-secondary-to text-white hover:opacity-90 hover:scale-105 focus:ring-gradient-secondary-from/50',
+    ghost: 'text-neutral-700 hover:bg-neutral-100 hover:scale-105 focus:ring-neutral-300',
   };
 
   const sizeClasses = {

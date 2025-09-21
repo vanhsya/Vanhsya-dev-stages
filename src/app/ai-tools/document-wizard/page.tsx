@@ -173,25 +173,59 @@ export default function DocumentWizard() {
   if (!selectedCategory) {
     return (
       <div className="min-h-screen">
-        
-        <section className="section-padding pt-32 bg-gradient-to-br from-green-50 to-blue-50">
-          <div className="container-max">
+        <section className="relative pt-24 pb-16 px-4 overflow-hidden">
+          {/* Background Elements */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-purple-50/30 to-amber-50/20"></div>
+          <div className="absolute top-20 left-10 w-32 h-32 bg-purple-200/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-40 h-40 bg-amber-200/20 rounded-full blur-3xl"></div>
+          
+          <div className="relative max-w-7xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="text-center mb-16"
             >
-              <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <FileText className="w-8 h-8 text-green-600" />
+              {/* Icon */}
+              <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-lg shadow-purple-500/25">
+                <FileText className="w-10 h-10 text-white" />
               </div>
-              <h1 className="heading-xl text-gray-800 mb-6">
-                AI Document <span className="text-gradient-cyan">Wizard</span>
+              
+              {/* Title */}
+              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                AI Document{' '}
+                <span className="bg-gradient-to-r from-purple-600 via-purple-500 to-amber-500 bg-clip-text text-transparent">
+                  Wizard
+                </span>
               </h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              
+              {/* Subtitle */}
+              <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed mb-8">
                 Get personalized document checklists for your immigration application. 
                 Our AI ensures you have everything needed for a successful submission.
               </p>
+              
+              {/* Trust Indicators */}
+              <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-purple-500 rounded-full flex items-center justify-center">
+                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                  </div>
+                  <span>99.2% Success Rate</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-amber-500 rounded-full flex items-center justify-center">
+                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                  </div>
+                  <span>70% Faster Processing</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-purple-500 rounded-full flex items-center justify-center">
+                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                  </div>
+                  <span>50,000+ Happy Clients</span>
+                </div>
+              </div>
             </motion.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -2,6 +2,8 @@
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useComponentLoading } from '@/contexts/LoadingContext';
+import LoadingSpinner from '@/components/LoadingSpinner';
 import { 
   FaUpload, 
   FaFileAlt, 
@@ -31,6 +33,7 @@ interface ScamDetectionResult {
 }
 
 export default function ScamShieldVerifier() {
+  const { isLoading, setLoading } = useComponentLoading('scam-shield-verifier');
   const [isOpen, setIsOpen] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -48,7 +51,7 @@ export default function ScamShieldVerifier() {
   const analyzeDocument = async () => {
     if (!uploadedFile) return;
 
-    setIsAnalyzing(true);
+    setLoading(true);
     
     // Simulate AI analysis with global scam pattern detection
     await new Promise(resolve => setTimeout(resolve, 4000));
@@ -130,13 +133,13 @@ export default function ScamShieldVerifier() {
     }
 
     setResult(mockResult);
-    setIsAnalyzing(false);
+    setLoading(false);
   };
 
   const resetVerifier = () => {
     setUploadedFile(null);
     setResult(null);
-    setIsAnalyzing(false);
+    setLoading(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -217,7 +220,7 @@ export default function ScamShieldVerifier() {
               </div>
 
               {/* Upload Area */}
-              {!result && !isAnalyzing && (
+              {!result && !isLoading && (
                 <div className="mb-8">
                   <div 
                     className="border-2 border-dashed border-white/30 rounded-xl p-8 text-center hover:border-white/50 transition-colors cursor-pointer"
@@ -267,10 +270,10 @@ export default function ScamShieldVerifier() {
               )}
 
               {/* Analysis Progress */}
-              {isAnalyzing && (
+              {isLoading && (
                 <div className="text-center py-12">
-                  <FaSpinner className="w-12 h-12 text-red-500 animate-spin mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-white mb-2">
+                  <LoadingSpinner size="lg" theme="purple" />
+                  <h3 className="text-xl font-semibold text-white mb-2 mt-4">
                     Scanning Document...
                   </h3>
                   <p className="text-white/70 mb-4">

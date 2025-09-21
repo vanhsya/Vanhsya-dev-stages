@@ -192,7 +192,7 @@ const Testimonials = () => {
             <p className="text-slate-300 mb-6">
               Ready to start your own success story?
             </p>
-            <button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+            <button className="btn-primary">
               Get Your Free Consultation
             </button>
           </motion.div>

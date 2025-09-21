@@ -19,6 +19,7 @@ import {
   PhotoIcon,
   LinkIcon
 } from '@heroicons/react/24/outline';
+import { SpellCheckInput } from '@/components/SpellCheckInput';
 
 interface Message {
   id: string;
@@ -484,12 +485,9 @@ export default function AIConsultationBot() {
             <div className="p-4 border-t border-gray-100 bg-white">
               <div className="flex items-center gap-2">
                 <div className="flex-1 relative">
-                  <input
-                    ref={inputRef}
-                    type="text"
+                  <SpellCheckInput
                     value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                    onChange={(value) => setInputValue(value)}
                     placeholder="Ask about immigration..."
                     className="w-full px-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
                   />

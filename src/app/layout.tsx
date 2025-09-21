@@ -1,8 +1,14 @@
 import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { CurrencyProvider } from '@/components/CurrencySelector';
-import PageTransition from '@/components/PageTransition';
-import ChatWidget from '@/components/ChatWidget';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { LoadingProvider } from '@/contexts/LoadingContext';
+import { ToastProvider } from '@/contexts/ToastContext';
+import { AuthProvider } from '@/contexts/AuthContext';
+import { CurrencyProvider } from '@/contexts/CurrencyContext';
+import { SpellCheckProvider } from '@/components/SpellCheckProvider';
+import { PageTransition } from '@/components/PageTransition';
+import { ChatWidget } from '@/components/ChatWidget';
+import { LoadingInitializer } from '@/components/LoadingInitializer';
 import { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
@@ -115,14 +121,25 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//www.google-analytics.com" />
       </head>
       <body className="font-sans antialiased bg-white text-slate-900 scroll-smooth overflow-x-hidden">
-        <CurrencyProvider>
-          <PageTransition>
-            <main className="min-h-screen">
-              {children}
-            </main>
-          </PageTransition>
-          <ChatWidget />
-        </CurrencyProvider>
+        <ErrorBoundary>
+          <LoadingProvider>
+            <ToastProvider>
+              <AuthProvider>
+                <CurrencyProvider>
+                  <SpellCheckProvider>
+                    <PageTransition>
+                      <main className="min-h-screen">
+                        {children}
+                      </main>
+                    </PageTransition>
+                    <ChatWidget />
+                    <LoadingInitializer />
+                  </SpellCheckProvider>
+                </CurrencyProvider>
+              </AuthProvider>
+            </ToastProvider>
+          </LoadingProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );

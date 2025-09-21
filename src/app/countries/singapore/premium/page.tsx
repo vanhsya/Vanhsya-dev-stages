@@ -2,7 +2,6 @@
 
 import CountryPagePremiumTemplate from '@/components/CountryPagePremiumTemplate';
 import { countryDataPremium } from '@/data/countryDataPremium';
-import { FixedHomeButton } from '@/components/ui/HomeButton';
 
 export default function SingaporePremiumPage() {
   const singaporeData = countryDataPremium.singapore;
@@ -11,10 +10,5 @@ export default function SingaporePremiumPage() {
     return <div>Country data not found</div>;
   }
 
-  return (
-    <>
-      <CountryPagePremiumTemplate countryData={singaporeData} />
-      <FixedHomeButton />
-    </>
-  );
+  return <CountryPagePremiumTemplate countryData={singaporeData} />;
 }

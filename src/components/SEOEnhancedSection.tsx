@@ -132,10 +132,10 @@ const SEOEnhancedSection: React.FC = () => {
           className="text-center mt-16"
         >
           <motion.button
-            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-2xl text-lg hover:shadow-2xl transition-all duration-300"
+            className="btn-primary text-lg"
             whileHover={{ 
               scale: 1.05,
-              boxShadow: '0 20px 40px rgba(59, 130, 246, 0.4)'
+              boxShadow: '0 20px 40px rgba(102, 126, 234, 0.4)'
             }}
             whileTap={{ scale: 0.95 }}
           >

@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Footer from '@/components/Footer';
 import { FaVideo, FaPhone, FaMapMarkerAlt, FaClock, FaCheckCircle, FaArrowRight, FaStar, FaShieldAlt } from 'react-icons/fa';
+import { useToast } from '@/contexts/ToastContext';
+import { useComponentLoading } from '@/contexts/LoadingContext';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 interface ConsultationForm {
   firstName: string;
@@ -22,6 +25,9 @@ interface ConsultationForm {
 }
 
 const ConsultationBooking: React.FC = () => {
+  const { showToast } = useToast();
+  const { isLoading, setLoading } = useComponentLoading('consultation-form');
+  
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<ConsultationForm>({
     firstName: '',
@@ -39,7 +45,6 @@ const ConsultationBooking: React.FC = () => {
     marketingConsent: false
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const totalSteps = 3;
@@ -116,7 +121,7 @@ const ConsultationBooking: React.FC = () => {
   };
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
+    setLoading(true);
     
     try {
       // Validate required fields
@@ -124,7 +129,8 @@ const ConsultationBooking: React.FC = () => {
       const missingFields = requiredFields.filter(field => !formData[field as keyof ConsultationForm]);
       
       if (missingFields.length > 0) {
-        throw new Error(`Please fill in all required fields: ${missingFields.join(', ')}`);
+        showToast(`Please fill in all required fields: ${missingFields.join(', ')}`, 'error');
+        return;
       }
 
       // Prepare submission data
@@ -160,15 +166,16 @@ const ConsultationBooking: React.FC = () => {
           consultationId: result.consultationId || submissionData.consultationId
         }));
         
+        showToast('Consultation booked successfully! We\'ll contact you soon to confirm your appointment.', 'success');
         setIsSubmitted(true);
       } else {
         throw new Error('Failed to book consultation');
       }
     } catch (error) {
       console.error('Consultation booking error:', error);
-      alert('Failed to book consultation. Please try again or contact us directly.');
+      showToast('Failed to book consultation. Please try again or contact us directly.', 'error');
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
   };
 
@@ -605,14 +612,14 @@ const ConsultationBooking: React.FC = () => {
               
               <button
                 onClick={nextStep}
-                disabled={isSubmitting}
+                disabled={isLoading}
                 className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center space-x-2"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                {isLoading ? (
+                  <div className="flex items-center space-x-2">
+                    <LoadingSpinner size="sm" variant="minimal" />
                     <span>Booking...</span>
-                  </>
+                  </div>
                 ) : (
                   <>
                     <span>{currentStep === totalSteps ? 'Book Consultation' : 'Next'}</span>

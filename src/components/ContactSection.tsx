@@ -9,8 +9,15 @@ import {
   ClockIcon,
   ChatBubbleLeftRightIcon
 } from '@heroicons/react/24/outline';
+import { useToast } from '@/contexts/ToastContext';
+import { useComponentLoading } from '@/contexts/LoadingContext';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import { SpellCheckInput } from '@/components/SpellCheckInput';
 
 export default function ContactSection() {
+  const { showToast } = useToast();
+  const { isLoading, setLoading } = useComponentLoading('contact-form');
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,18 +25,15 @@ export default function ContactSection() {
     message: ''
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus('idle');
+    setLoading(true);
 
     try {
       // Validate form data
       if (!formData.name || !formData.email || !formData.message) {
-        throw new Error('Please fill in all required fields');
+        showToast('Please fill in all required fields', 'error');
+        return;
       }
 
       // Prepare submission data
@@ -64,7 +68,7 @@ export default function ContactSection() {
           contactId: result.contactId || submissionData.contactId
         }));
         
-        setSubmitStatus('success');
+        showToast('Thank you! Your message has been sent successfully. We\'ll get back to you soon.', 'success');
         
         // Reset form after successful submission
         setFormData({
@@ -78,9 +82,9 @@ export default function ContactSection() {
       }
     } catch (error) {
       console.error('Contact form error:', error);
-      setSubmitStatus('error');
+      showToast('Sorry, there was an error sending your message. Please try again.', 'error');
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
   };
 
@@ -125,14 +129,11 @@ export default function ContactSection() {
                     <label className="block text-white/80 text-sm font-medium mb-2">
                       Full Name
                     </label>
-                    <input
-                      type="text"
-                      name="name"
+                    <SpellCheckInput
                       value={formData.name}
-                      onChange={handleChange}
+                      onChange={(value) => handleChange({ target: { name: 'name', value } } as React.ChangeEvent<HTMLInputElement>)}
                       className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       placeholder="Your full name"
-                      required
                     />
                   </div>
                   <div>
@@ -167,44 +168,33 @@ export default function ContactSection() {
                   <label className="block text-white/80 text-sm font-medium mb-2">
                     Message
                   </label>
-                  <textarea
-                    name="message"
+                  <SpellCheckInput
                     value={formData.message}
-                    onChange={handleChange}
+                    onChange={(value) => handleChange({ target: { name: 'message', value } } as React.ChangeEvent<HTMLTextAreaElement>)}
+                    multiline={true}
                     rows={5}
                     className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
                     placeholder="Tell us about your immigration goals..."
-                    required
                   />
                 </div>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isLoading}
                   className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 transform ${
-                    isSubmitting 
+                    isLoading 
                       ? 'bg-gray-600 cursor-not-allowed' 
-                      : 'bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 hover:scale-105'
+                      : 'btn-primary'
                   } text-white`}
                 >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {isLoading ? (
+                    <div className="flex items-center justify-center gap-2">
+                      <LoadingSpinner size="sm" variant="minimal" />
+                      Sending...
+                    </div>
+                  ) : (
+                    'Send Message'
+                  )}
                 </button>
-                
-                {/* Status Messages */}
-                {submitStatus === 'success' && (
-                  <div className="mt-4 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
-                    <p className="text-green-400 text-sm">
-                      ✓ Message sent successfully! We'll get back to you soon.
-                    </p>
-                  </div>
-                )}
-                
-                {submitStatus === 'error' && (
-                  <div className="mt-4 p-4 bg-red-500/20 border border-red-500/30 rounded-lg">
-                    <p className="text-red-400 text-sm">
-                      ✗ Failed to send message. Please try again or contact us directly.
-                    </p>
-                  </div>
-                )}
               </form>
             </motion.div>
 

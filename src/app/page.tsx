@@ -4,6 +4,7 @@
 import React, { Suspense, useRef, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useInView } from 'framer-motion';
+import { ErrorBoundary } from '@/components/ErrorHandling';
 
 // Critical above-the-fold components loaded immediately
 const Navigation = dynamic(() => import('@/components/Navigation'), { 
@@ -193,7 +194,7 @@ const PremiumHeroSkeleton = () => (
 
 export default function Home() {
   return (
-    <>
+    <ErrorBoundary>
       {/* Root Layout Container */}
       <div className="relative bg-neutral-950 text-white overflow-hidden min-h-screen">
         {/* Premium Navigation - Fixed Header */}
@@ -205,7 +206,9 @@ export default function Home() {
         <main className="relative">
           {/* Hero Section - Full Viewport - Critical */}
           <section className="relative min-h-screen">
-            <PremiumHero />
+            <ErrorBoundary>
+              <PremiumHero />
+            </ErrorBoundary>
           </section>
 
           {/* Services Section - Lazy loaded */}
@@ -412,6 +415,6 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/10 via-neutral-950 to-neutral-950" />
         </div>
       </div>
-    </>
+    </ErrorBoundary>
   );
 }

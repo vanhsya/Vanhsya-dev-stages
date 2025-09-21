@@ -1,5 +1,4 @@
 'use client';
-'use client';
 
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -8,39 +7,84 @@ import { FaExclamationTriangle, FaRedo, FaHome, FaEnvelope } from 'react-icons/f
 interface ErrorBoundaryState {
   hasError: boolean;
   error?: Error;
+  errorId?: string;
 }
 
-class ErrorBoundary extends React.Component<
-  { children: React.ReactNode; fallback?: React.ComponentType<{error?: Error}> },
-  ErrorBoundaryState
-> {
-  constructor(props: { children: React.ReactNode; fallback?: React.ComponentType<{error?: Error}> }) {
+interface ErrorBoundaryProps {
+  children: React.ReactNode;
+  fallback?: React.ComponentType<{error?: Error; errorId?: string; resetError?: () => void}>;
+  onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+}
+
+// Error logging utility
+const logErrorToMonitoring = async (error: Error, errorInfo: React.ErrorInfo, errorId: string) => {
+  const errorData = {
+    errorId,
+    message: error.message,
+    stack: error.stack,
+    componentStack: errorInfo.componentStack,
+    timestamp: new Date().toISOString(),
+    url: typeof window !== 'undefined' ? window.location.href : '',
+    userAgent: typeof window !== 'undefined' ? window.navigator.userAgent : '',
+    userId: typeof window !== 'undefined' ? localStorage.getItem('userId') : null,
+  };
+
+  // Log to console for development
+  console.error('Error caught by boundary:', errorData);
+
+  // Send to monitoring endpoint in production
+  if (process.env.NODE_ENV === 'production' && typeof window !== 'undefined') {
+    try {
+      await fetch('/api/errors', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(errorData),
+      });
+    } catch (monitoringError) {
+      console.error('Failed to send error to monitoring:', monitoringError);
+    }
+  }
+};
+
+class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { hasError: true, error };
+    const errorId = `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return { hasError: true, error, errorId };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('Error caught by boundary:', error, errorInfo);
+    const errorId = this.state.errorId || `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     
-    // Log error to monitoring service (replace with your actual service)
-    if (typeof window !== 'undefined') {
-      // Example: Send to error tracking service
-      console.error('Error logged for monitoring:', {
-        error: error.message,
-        stack: error.stack,
-        componentStack: errorInfo.componentStack
-      });
+    // Log error to monitoring
+    logErrorToMonitoring(error, errorInfo, errorId);
+    
+    // Call custom error handler if provided
+    if (this.props.onError) {
+      this.props.onError(error, errorInfo);
     }
   }
+
+  resetError = () => {
+    this.setState({ hasError: false, error: undefined, errorId: undefined });
+  };
 
   render() {
     if (this.state.hasError) {
       const FallbackComponent = this.props.fallback || DefaultErrorFallback;
-      return <FallbackComponent error={this.state.error} />;
+      return (
+        <FallbackComponent 
+          error={this.state.error} 
+          errorId={this.state.errorId}
+          resetError={this.resetError}
+        />
+      );
     }
 
     return this.props.children;
@@ -49,16 +93,24 @@ class ErrorBoundary extends React.Component<
 
 interface ErrorFallbackProps {
   error?: Error;
+  errorId?: string;
   resetError?: () => void;
 }
 
-const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError }) => {
+const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, errorId, resetError }) => {
   const handleRetry = () => {
     if (resetError) {
       resetError();
     } else {
       window.location.reload();
     }
+  };
+
+  const handleReportError = () => {
+    const subject = `Error Report - ${errorId || 'Unknown'}`;
+    const body = `Error ID: ${errorId || 'Unknown'}\nTimestamp: ${new Date().toISOString()}\nURL: ${window.location.href}\n\nError Details:\n${error?.message || 'Unknown error'}\n\nPlease describe what you were doing when this error occurred:`;
+    const mailtoLink = `mailto:support@vanhsya.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoLink);
   };
 
   return (
@@ -79,6 +131,14 @@ const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError 
         <p className="text-gray-600 mb-6">
           We apologize for the inconvenience. Our team has been notified and is working to fix this issue.
         </p>
+
+        {errorId && (
+          <div className="bg-gray-100 rounded-lg p-3 mb-6">
+            <p className="text-sm text-gray-600">
+              Error ID: <span className="font-mono text-gray-800">{errorId}</span>
+            </p>
+          </div>
+        )}
         
         {process.env.NODE_ENV === 'development' && error && (
           <details className="mb-6 text-left bg-gray-100 p-4 rounded-lg">
@@ -92,7 +152,7 @@ const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError 
           </details>
         )}
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
           <motion.button
             onClick={handleRetry}
             whileHover={{ scale: 1.05 }}
@@ -114,17 +174,26 @@ const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError 
           </motion.a>
         </div>
         
-        <div className="mt-8 pt-6 border-t border-gray-200">
-          <p className="text-sm text-gray-500 mb-2">
+        <div className="pt-6 border-t border-gray-200">
+          <p className="text-sm text-gray-500 mb-4">
             Need immediate assistance?
           </p>
-          <a 
-            href="mailto:support@vanhsya.com"
-            className="text-blue-600 hover:text-blue-700 font-medium flex items-center justify-center"
-          >
-            <FaEnvelope className="mr-2" />
-            Contact Support
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              onClick={handleReportError}
+              className="text-blue-600 hover:text-blue-700 font-medium flex items-center justify-center text-sm"
+            >
+              <FaEnvelope className="mr-2" />
+              Report This Error
+            </button>
+            <a 
+              href="mailto:support@vanhsya.com"
+              className="text-blue-600 hover:text-blue-700 font-medium flex items-center justify-center text-sm"
+            >
+              <FaEnvelope className="mr-2" />
+              Contact Support
+            </a>
+          </div>
         </div>
       </motion.div>
     </div>

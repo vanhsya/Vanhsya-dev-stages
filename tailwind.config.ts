@@ -24,6 +24,17 @@ const config: Config = {
           500: '#6366f1',
           600: '#4f46e5',
         },
+        // Unified gradient theme colors
+        gradient: {
+          primary: {
+            from: '#667eea',
+            to: '#764ba2',
+          },
+          secondary: {
+            from: '#f093fb',
+            to: '#f5576c',
+          },
+        },
         neutral: {
           50: '#fafafa',
           100:'#f4f4f5',

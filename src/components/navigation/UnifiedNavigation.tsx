@@ -280,7 +280,7 @@ const navigationStructure: NavigationItem[] = [
       },
       {
         label: 'Client Portal',
-        href: '/portal/dashboard',
+        href: '/portal',
         description: 'Access your dashboard'
       }
     ]

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "uk",
+    "name": "United Kingdom",
+    "flag": "/flags/uk.svg",
+    "region": "europe",
+    "capital": "London",
+    "population": "67.5M",
+    "gdpPerCapita": "$46,344",
+    "lifeQuality": 8.9,
+    "languages": ["English"],
+    "currency": "GBP",
+    "timezone": "UTC+0",
+    "description": "The Quantum Gateway to Europe: UK offers revolutionary access to European markets with cutting-edge innovation ecosystems.",
+    "highlights": [
+      "Gateway to European Markets",
+      "Rich Cultural Heritage",
+      "World-Class Universities",
+      "Strong Financial Sector",
+      "Historical Significance"
+    ],
+    "revolutionaryFeatures": [
+      "Advanced Post-Brexit Immigration System",
+      "Quantum Education Excellence",
+      "Revolutionary Financial Technology",
+      "Premium Cultural Integration"
+    ],
+    "programs": [
+      { "name": "Skilled Worker", "type": "work", "processingTime": "3-8 weeks", "successRate": 96.8, "minPoints": 70 },
+      { "name": "Global Talent", "type": "work", "processingTime": "3-8 weeks", "successRate": 98.2, "minPoints": null },
+      { "name": "Student Visa", "type": "study", "processingTime": "3-6 weeks", "successRate": 97.5, "minPoints": null },
+      { "name": "Family Visa", "type": "family", "processingTime": "8-24 weeks", "successRate": 95.7, "minPoints": null }
+    ],
+    "stats": {
+      "immigrantsPerYear": "300,000+",
+      "averageSalary": "$45,000",
+      "unemploymentRate": "4.1%",
+      "costOfLiving": "High"
+    },
+    "color": "from-blue-600 to-indigo-600",
+    "bgGlow": "bg-blue-500/10",
+    "trending": true,
+    "quantumScore": 9.3,
+    "aiRecommendation": "Perfect for professionals seeking European opportunities and cultural richness"
+  },
+  {
+    "id": "usa",
+    "name": "United States",
+    "flag": "/flags/usa.svg",
+    "region": "north-america",
+    "capital": "Washington, D.C.",
+    "population": "331.9M",
+    "gdpPerCapita": "$70,248",
+    "lifeQuality": 8.7,
+    "languages": ["English"],
+    "currency": "USD",
+    "timezone": "UTC-5 to UTC-10",
+    "description": "The Ultimate Quantum Destination: USA offers revolutionary opportunities in the world's largest economy with cutting-edge innovation.",
+    "highlights": [
+      "World's Largest Economy",
+      "Innovation Hub",
+      "Diverse Opportunities",
+      "Entrepreneurial Spirit",
+      "Global Influence"
+    ],
+    "revolutionaryFeatures": [
+      "AI-Driven Visa Processing",
+      "Quantum Innovation Ecosystem",
+      "Revolutionary Startup Culture",
+      "Advanced Technology Integration"
+    ],
+    "programs": [
+      { "name": "H-1B Specialty", "type": "work", "processingTime": "2-6 months", "successRate": 87.5, "minPoints": null },
+      { "name": "EB-1 Priority", "type": "work", "processingTime": "8-15 months", "successRate": 96.3, "minPoints": null },
+      { "name": "F-1 Student", "type": "study", "processingTime": "2-8 weeks", "successRate": 92.1, "minPoints": null },
+      { "name": "Family Based", "type": "family", "processingTime": "6-24 months", "successRate": 94.8, "minPoints": null }
+    ],
+    "stats": {
+      "immigrantsPerYear": "1,000,000+",
+      "averageSalary": "$75,000",
+      "unemploymentRate": "3.7%",
+      "costOfLiving": "Variable"
+    },
+    "color": "from-red-500 to-blue-500",
+    "bgGlow": "bg-purple-500/10",
+    "popular": true,
+    "trending": true,
+    "quantumScore": 9.7,
+    "aiRecommendation": "Ultimate destination for ambitious professionals and entrepreneurs"
+  },
+  {
+    "id": "germany",
+    "name": "Germany",
+    "flag": "/flags/germany.svg",
+    "region": "europe",
+    "capital": "Berlin",
+    "population": "83.2M",
+    "gdpPerCapita": "$53,259",
+    "lifeQuality": 9.1,
+    "languages": ["German"],
+    "currency": "EUR",
+    "timezone": "UTC+1",
+    "description": "The Quantum Engineering Powerhouse: Germany leads in manufacturing excellence and offers revolutionary pathways for skilled professionals.",
+    "highlights": [
+      "Engineering Excellence",
+      "Strong Manufacturing Sector",
+      "Free Higher Education",
+      "Central European Location",
+      "High Standard of Living"
+    ],
+    "revolutionaryFeatures": [
+      "Advanced Manufacturing Technology",
+      "Quantum Education System",
+      "Revolutionary Work Standards",
+      "Premium Social Benefits"
+    ],
+    "programs": [
+      { "name": "EU Blue Card", "type": "work", "processingTime": "2-4 months", "successRate": 98.1, "minPoints": null },
+      { "name": "Skilled Immigration", "type": "work", "processingTime": "3-6 months", "successRate": 96.7, "minPoints": null },
+      { "name": "Student Visa", "type": "study", "processingTime": "4-12 weeks", "successRate": 97.9, "minPoints": null },
+      { "name": "Family Reunion", "type": "family", "processingTime": "6-12 months", "successRate": 95.4, "minPoints": null }
+    ],
+    "stats": {
+      "immigrantsPerYear": "220,000+",
+      "averageSalary": "$55,000",
+      "unemploymentRate": "3.1%",
+      "costOfLiving": "Moderate"
+    },
+    "color": "from-yellow-500 to-red-500",
+    "bgGlow": "bg-yellow-500/10",
+    "trending": true,
+    "quantumScore": 9.4,
+    "aiRecommendation": "Excellent for engineers and skilled professionals seeking European stability"
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "flag": "/flags/singapore.svg",
+    "region": "asia",
+    "capital": "Singapore",
+    "population": "5.9M",
+    "gdpPerCapita": "$72,794",
+    "lifeQuality": 9.0,
+    "languages": ["English", "Mandarin", "Malay", "Tamil"],
+    "currency": "SGD",
+    "timezone": "UTC+8",
+    "description": "The Quantum City-State: Singapore represents the future of urban living with revolutionary smart city technology and unmatched efficiency.",
+    "highlights": [
+      "Global Financial Hub",
+      "Smart City Technology",
+      "Strategic Location",
+      "Low Tax Environment",
+      "Multicultural Society"
+    ],
+    "revolutionaryFeatures": [
+      "AI-Powered Smart City Systems",
+      "Quantum Financial Technology",
+      "Revolutionary Urban Planning",
+      "Advanced Digital Infrastructure"
+    ],
+    "programs": [
+      { "name": "Employment Pass", "type": "work", "processingTime": "3-8 weeks", "successRate": 94.2, "minPoints": null },
+      { "name": "Tech.Pass", "type": "work", "processingTime": "4-8 weeks", "successRate": 91.5, "minPoints": null },
+      { "name": "Student Pass", "type": "study", "processingTime": "2-6 weeks", "successRate": 96.8, "minPoints": null },
+      { "name": "Dependant Pass", "type": "family", "processingTime": "4-8 weeks", "successRate": 97.3, "minPoints": null }
+    ],
+    "stats": {
+      "immigrantsPerYear": "30,000+",
+      "averageSalary": "$80,000",
+      "unemploymentRate": "2.1%",
+      "costOfLiving": "High"
+    },
+    "color": "from-red-500 to-pink-500",
+    "bgGlow": "bg-red-500/10",
+    "popular": true,
+    "quantumScore": 9.5,
+    "aiRecommendation": "Perfect for finance and tech professionals seeking Asian market access"
+  }
+]

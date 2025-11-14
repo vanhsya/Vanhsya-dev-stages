@@ -1,0 +1,44 @@
+name: Daily Code Backup
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # daily at 03:00 local time
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create backup archive
+        run: |
+          mkdir -p backups
+          ts=$(date +"%Y%m%d-%H%M%S")
+          archive="backups/vanhsya-website-$ts.tar.gz"
+          git rev-parse HEAD > backups/HEAD.txt
+          tar --exclude='.git' --exclude='node_modules' -czf "$archive" .
+          echo "Created: $archive"
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanhsya-website-backup
+          path: backups/*.tar.gz
+
+      - name: Push backup to backups branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          branch=backups
+          git checkout -B $branch
+          git add backups
+          git commit -m "chore(backups): archive at $(date -u +"%Y-%m-%dT%H:%M:%SZ")" || echo "No changes to commit"
+          git push origin $branch --force
+

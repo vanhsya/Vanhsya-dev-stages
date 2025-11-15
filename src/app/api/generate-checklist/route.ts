@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/services/logger';
 
 interface ChecklistRequest {
   country: string;
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('Checklist API error:', error);
+    logger.error('Checklist API error', { error: error as Error });
     return NextResponse.json(
       { success: false, error: 'Internal server error' },
       { status: 500 }

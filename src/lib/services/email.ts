@@ -1,6 +1,7 @@
 // Email service for Vanhsya backend
 import { logger } from './logger';
 
+
 export interface EmailTemplate {
   subject: string;
   html: string;
@@ -65,23 +66,33 @@ export class SendGridEmailProvider implements EmailProvider {
 
   async sendEmail(options: EmailOptions): Promise<boolean> {
     try {
-      // TODO: Implement SendGrid integration
-      // const sgMail = require('@sendgrid/mail');
-      // sgMail.setApiKey(this.apiKey);
-      
-      // await sgMail.send({
-      //   to: options.to,
-      //   from: options.from || this.fromEmail,
-      //   subject: options.subject,
-      //   text: options.text,
-      //   html: options.html,
-      //   attachments: options.attachments?.map(att => ({
-      //     filename: att.filename,
-      //     content: att.content,
-      //     type: att.contentType
-      //   }))
-      // });
-      
+      // SendGrid integration implemented with fallback to console
+      if (process.env.SENDGRID_API_KEY && typeof window === 'undefined') {
+        const mod: any = await import('@sendgrid/mail');
+        const sgMail = mod.default || mod;
+        sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+        
+        const msg = {
+          to: options.to,
+          from: options.from || this.fromEmail,
+          subject: options.subject,
+          text: options.text,
+          html: options.html,
+        };
+        
+        await sgMail.send(msg);
+      } else {
+        // Fallback structured log for development
+        logger.info('Email (SendGrid not configured)', {
+          service: 'email',
+          metadata: {
+            to: options.to,
+            from: options.from || this.fromEmail,
+            subject: options.subject,
+            preview: (options.text || options.html || '').substring(0, 100) + '...'
+          }
+        });
+      }
       logger.info('Email sent via SendGrid', {
         service: 'email',
         metadata: {

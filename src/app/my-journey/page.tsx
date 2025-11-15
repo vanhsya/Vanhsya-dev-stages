@@ -396,7 +396,8 @@ export default function VanhsyaJourney() {
             description="Join me in using the world's #1 AI-powered migration platform. Get expert guidance, earn rewards, and make your dreams come true!"
             hashtags={['VANHSYASuccess', 'Migration', 'Dreams', 'AI', 'Success']}
             onShare={(platform, reward) => {
-              console.log(`Shared on ${platform}, earned ${reward} credits`);
+              const { logger } = require('@/lib/services/logger');
+              logger.info('Journey shared', { metadata: { platform, reward } });
             }}
           />
         </div>

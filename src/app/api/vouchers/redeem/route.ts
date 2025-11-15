@@ -2,18 +2,20 @@ import { NextResponse } from 'next/server';
 import { voucherService } from '@/lib/vouchers/service';
 import { aiMonitor } from '@/lib/services/ai-monitor';
 import { enhancedEmailService } from '@/lib/services/enhanced-email';
+import { requireAuth } from '@/lib/middleware/auth';
 
-export async function POST(request: Request) {
+// Protect voucher redemption with authentication
+export const POST = requireAuth(async (request) => {
   try {
     const body = await request.json().catch(() => ({}));
     const { id, identity, email, phone } = body || {};
     if (!id) return NextResponse.json({ success: false, error: 'Missing voucher id' }, { status: 400 });
-    const result = voucherService.redeemVoucher(id, identity);
+    const result = await voucherService.redeemVoucher(id, identity);
 
     if (result.success) {
       aiMonitor.recordEvent('voucher_redeemed', { id, identityMasked: !!identity });
 
-      if (email && typeof email === 'string') {
+      if (email && typeof email === 'string' && result.voucher) {
         await enhancedEmailService.sendEmail({
           to: email,
           subject: 'Your VANHSYA Voucher Confirmation',
@@ -31,4 +33,4 @@ export async function POST(request: Request) {
     aiMonitor.recordError(error instanceof Error ? error : new Error(String(error)), { route: 'voucher_redeem' });
     return NextResponse.json({ success: false, error: 'Redeem failed' }, { status: 500 });
   }
-}
+});

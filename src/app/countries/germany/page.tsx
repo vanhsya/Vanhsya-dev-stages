@@ -103,8 +103,14 @@ const germanyData = {
   ]
 };
 
+import { CurrencyProvider } from '@/components/CurrencySelector';
+
 export default function GermanyPage() {
-  return <CountryPageTemplate countryData={germanyData} />;
+  return (
+    <CurrencyProvider>
+      <CountryPageTemplate countryData={germanyData} />
+    </CurrencyProvider>
+  );
 }
 
 export const metadata = {

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Phone, Mail, Globe, CheckCircle } from 'lucide-react';
 import { MigrationCountryData, nationalities, migrationGoals } from '@/lib/data/migrationCountries';
+import { logger } from '@/lib/services/logger';
 
 interface LeadCaptureModalProps {
   isOpen: boolean;
@@ -42,7 +43,7 @@ export default function LeadCaptureModal({
     await new Promise(resolve => setTimeout(resolve, 2000));
 
     // Here you would send the lead to your CRM/Database
-    console.log('Lead submitted:', formData);
+    logger.info('Lead submitted', { metadata: formData });
 
     setIsSubmitting(false);
     setIsSuccess(true);

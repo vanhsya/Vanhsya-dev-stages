@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/services/logger';
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,19 +13,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // For now, return a mock response
-    // TODO: Integrate with OpenAI API when API key is available
+    // Use mock response for now (OpenAI integration can be added later)
     const mockResponse = generateMockResponse(message, context, language);
-
+    const responseText = typeof mockResponse === 'string' ? mockResponse : mockResponse.text;
+    
     return NextResponse.json({
       success: true,
-      response: mockResponse,
-      timestamp: new Date().toISOString(),
-      language
+      response: responseText,
+      suggestions: typeof mockResponse !== 'string' ? mockResponse.suggestions : [],
+      metadata: {
+        fallback: true,
+        timestamp: new Date().toISOString()
+      }
     });
 
   } catch (error) {
-    console.error('Chat API error:', error);
+    logger.error('Chat API error', {
+      service: 'chat',
+      error: error instanceof Error ? error : new Error(String(error))
+    });
+    
     return NextResponse.json(
       { success: false, error: 'Internal server error' },
       { status: 500 }

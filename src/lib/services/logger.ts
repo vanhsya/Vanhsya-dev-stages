@@ -1,4 +1,4 @@
-// Simple logger replacement to maintain compatibility
+// Structured logger with timestamps and severity
 export interface LogContext {
   userId?: string;
   sessionId?: string;
@@ -16,24 +16,46 @@ export interface ILogger {
 }
 
 class SimpleLogger implements ILogger {
+  private ts() {
+    return new Date().toISOString();
+  }
+
+  private serialize(context?: Partial<LogContext>) {
+    if (!context) return '';
+    const base: Record<string, unknown> = { ...context };
+    if (context.error instanceof Error) {
+      base.error = {
+        message: context.error.message,
+        stack: context.error.stack,
+        name: context.error.name,
+      };
+    }
+    try {
+      return ` ${JSON.stringify(base)}`;
+    } catch {
+      return ' [context-unserializable]';
+    }
+  }
+
   debug(message: string, context?: Partial<LogContext>): void {
-    console.log(`[DEBUG] ${message}`, context || {});
+    if (process.env.NODE_ENV === 'production') return; // suppress in prod
+    console.log(`[${this.ts()}] [DEBUG] ${message}${this.serialize(context)}`);
   }
 
   info(message: string, context?: Partial<LogContext>): void {
-    console.log(`[INFO] ${message}`, context || {});
+    console.log(`[${this.ts()}] [INFO] ${message}${this.serialize(context)}`);
   }
 
   warn(message: string, context?: Partial<LogContext>): void {
-    console.warn(`[WARN] ${message}`, context || {});
+    console.warn(`[${this.ts()}] [WARN] ${message}${this.serialize(context)}`);
   }
 
   error(message: string, context?: Partial<LogContext>): void {
-    console.error(`[ERROR] ${message}`, context || {});
+    console.error(`[${this.ts()}] [ERROR] ${message}${this.serialize(context)}`);
   }
 
   fatal(message: string, context?: Partial<LogContext>): void {
-    console.error(`[FATAL] ${message}`, context || {});
+    console.error(`[${this.ts()}] [FATAL] ${message}${this.serialize(context)}`);
   }
 }
 

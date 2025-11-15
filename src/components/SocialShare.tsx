@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useCurrency } from '@/components/CurrencySelector';
 import { LucideIcon } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 interface ShareReward {
   platform: string;
@@ -92,7 +93,7 @@ export default function SocialShare({
       setEarnedCredits(prev => prev + 10);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error('Failed to copy:', err);
+      logger.warn('Failed to copy share URL', { error: err as Error });
     }
   };
 

@@ -37,6 +37,7 @@ export default function DocumentAnalyzer({
   acceptedTypes = ['.pdf', '.jpg', '.jpeg', '.png', '.doc', '.docx'],
   maxFileSize = 10 * 1024 * 1024 // 10MB
 }: DocumentAnalyzerProps) {
+  const { logger } = require('@/lib/services/logger');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [analysis, setAnalysis] = useState<DocumentAnalysis | null>(null);
@@ -119,7 +120,7 @@ export default function DocumentAnalyzer({
       setAnalysis(result);
       onAnalysisComplete?.(result);
     } catch (error) {
-      console.error('Analysis failed:', error);
+      logger.error('Document analysis failed', { error: error as Error });
     } finally {
       setIsAnalyzing(false);
     }

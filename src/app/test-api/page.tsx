@@ -57,7 +57,7 @@ export default function TestApiPage() {
       return {
         endpoint: test.endpoint,
         method: test.method,
-        status: response.ok ? 'success' : 'error' as const,
+        status: (response.ok ? 'success' : 'error') as TestResult['status'],
         response: data,
         duration
       };
@@ -66,7 +66,7 @@ export default function TestApiPage() {
       return {
         endpoint: test.endpoint,
         method: test.method,
-        status: 'error' as const,
+        status: 'error' as TestResult['status'],
         error: error instanceof Error ? error.message : 'Unknown error',
         duration
       };

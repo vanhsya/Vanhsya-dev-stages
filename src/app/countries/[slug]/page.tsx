@@ -6,6 +6,7 @@ import BackNavigation from '@/components/BackNavigation';
 import Footer from '@/components/Footer';
 import CountryPageTemplate from '@/components/CountryPageTemplate';
 import { countryData } from '@/data/countryData';
+import { CurrencyProvider } from '@/components/CurrencySelector';
 
 export default function CountryPage() {
   const params = useParams();
@@ -34,7 +35,9 @@ export default function CountryPage() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <CountryPageTemplate countryData={country} />
+        <CurrencyProvider>
+          <CountryPageTemplate countryData={country} />
+        </CurrencyProvider>
       </motion.div>
       <Footer />
     </div>

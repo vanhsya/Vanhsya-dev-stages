@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { logger } from '@/lib/services/logger';
 
 interface BundleOptimizerProps {
   children: React.ReactNode;
@@ -32,9 +33,9 @@ export default function BundleOptimizer({ children }: BundleOptimizerProps) {
       if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
         try {
           const registration = await navigator.serviceWorker.register('/sw.js');
-          console.log('SW registered: ', registration);
+          logger.info('Service worker registered', { metadata: { scope: registration.scope } });
         } catch (registrationError) {
-          console.log('SW registration failed: ', registrationError);
+          logger.warn('Service worker registration failed', { error: registrationError as Error });
         }
       }
     };

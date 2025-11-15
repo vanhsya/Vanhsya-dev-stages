@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AuthService } from '@/lib/security/auth';
+import { logger } from '@/lib/services/logger';
 
 const authService = new AuthService();
 
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('Token validation error:', error);
+    logger.error('Token validation error', { error: error as Error });
     return NextResponse.json(
       { success: false, error: 'Token validation failed' },
       { status: 500 }

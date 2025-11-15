@@ -158,7 +158,8 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission
-    console.log('Form submitted:', formData);
+    const { logger } = require('@/lib/services/logger');
+    logger.info('Premium contact form submitted', { metadata: formData });
   };
 
   return (

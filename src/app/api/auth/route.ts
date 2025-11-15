@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AuthService } from '@/lib/security/auth';
+import { logger } from '@/lib/services/logger';
 
 const authService = new AuthService();
 
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
       }, { status: 401 });
     }
   } catch (error) {
-    console.error('Auth error:', error);
+    logger.error('Auth error', { error: error as Error });
     return NextResponse.json({ 
       success: false, 
       message: 'Authentication failed due to server error' 

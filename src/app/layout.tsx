@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals-clean.css'
+import CurrencyProviderClient from '@/components/providers/CurrencyProviderClient'
 
 export const metadata: Metadata = {
   title: 'VANHSYA - Global Migration & Immigration Services',
@@ -20,7 +21,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased relative">
+        <CurrencyProviderClient>{children}</CurrencyProviderClient>
+      </body>
     </html>
   )
 }

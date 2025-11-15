@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/services/logger';
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
   
   // Process document operations
-  console.log('Document operation:', body);
+  logger.info('Document operation', { metadata: body });
   
   return NextResponse.json({ 
     success: true, 

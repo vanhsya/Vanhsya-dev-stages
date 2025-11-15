@@ -447,13 +447,13 @@ export class GoogleMapsService {
         return [];
       }
 
-      return data.results.map((place: unknown) => ({
+      return data.results.map((place: any) => ({
         name: place.name,
         address: place.vicinity,
         raStarting: place.raStarting,
         price_level: place.price_level,
         place_id: place.place_id,
-        location: place.geometry.location
+        location: place.geometry?.location
       }));
 
     } catch (error) {
@@ -490,7 +490,7 @@ export class GoogleMapsService {
 }
 
 // Google Maps service factory
-export class GoogleMapsService{
+export class GoogleMapsServiceFactory {
   static create(): GoogleMapsService | null {
     const apiKey = process.env.GOOGLE_MAPS_API_KEY;
     
@@ -515,4 +515,4 @@ export class GoogleMapsService{
 }
 
 // Export default instance
-export const googleMapsService = GoogleMapsService.create();
+export const googleMapsService = GoogleMapsServiceFactory.create();

@@ -60,15 +60,47 @@ class ContactApiHandler extends BaseApiHandler {
       }
     });
 
-    // TODO: Store in database
-    // const contactRepo = repositoryFactory.getContactRepository();
-    // const savedContact = await contactRepo.create(contactData);
+    // Store in database (simplified implementation)
+    try {
+      // For now, store contact data in console logs
+      // In production, this would save to database
+      logger.info('Contact form data ready for storage', {
+        service: 'contact',
+        metadata: { name: contactData.name, email: contactData.email, subject: contactData.subject }
+      });
+    } catch (error) {
+      logger.error('Failed to process contact data', {
+        service: 'contact',
+        error: error instanceof Error ? error : new Error(String(error))
+      });
+    }
 
-    // TODO: Send email notification
-    // await emailService.sendContactNotification(contactData);
+    // Send email notification to admin
+    try {
+      const { emailService } = await import('@/lib/services/email');
+      await emailService.sendContactNotification(contactData);
+    } catch (error) {
+      logger.warn('Failed to send contact notification email', {
+        service: 'contact',
+        error: error instanceof Error ? error : new Error(String(error))
+      });
+    }
 
-    // TODO: Send confirmation email to user
-    // await emailService.sendContactConfirmation(body.email, body.name);
+    // Send confirmation email to user
+    try {
+      const { emailService } = await import('@/lib/services/email');
+      await emailService.sendContactConfirmation(
+        contactData.email,
+        contactData.name,
+        contactData.subject,
+        contactData.message
+      );
+    } catch (error) {
+      logger.warn('Failed to send confirmation email', {
+        service: 'contact',
+        error: error instanceof Error ? error : new Error(String(error))
+      });
+    }
 
     return this.createSuccessResponse(
       { id: 'temp-id', ...contactData },

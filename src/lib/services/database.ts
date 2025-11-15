@@ -1,7 +1,7 @@
 // Database service for Vanhsya backend
 import { logger } from './logger';
 import { DatabaseConfig } from '../database/config';
-import { Repository, Repository } from '../database/repositories';
+import { Repository } from '../database/repositories';
 import {
   checkDatabaseHealth,
   getPostgreSQLPool,
@@ -19,7 +19,7 @@ export interface DatabaseServiceConfig {
 export class DatabaseService {
   private config: DatabaseServiceConfig;
   private primaryDb: unknown = null;
-  private repository: Repository| null = null;
+  private repository: Repository<any>| null = null;
   private isInitialized: boolean = false;
 
   constructor(config: DatabaseServiceConfig) {
@@ -45,12 +45,14 @@ export class DatabaseService {
       
       // Initialize repository factory if PostgreSQL is connected
       if (this.primaryDb && this.config.primary === 'postgresql') {
-        this.repository= new Repository(this.primaryDb);
+        this.repository= new Repository('users', this.primaryDb);
         
         // Run migrations if enabled
         if (this.config.enableMigrations) {
           await this.runMigrations();
         }
+      } else if (this.primaryDb && this.config.primary === 'mongodb') {
+        this.repository= new Repository('users', this.primaryDb);
       }
 
       // Perform health check
@@ -149,9 +151,12 @@ export class DatabaseService {
     }
   }
 
-  getRepository(): Repository| null {
+  getRepository<T>(entity: new () => T): Repository<any> {
     if (!this.isInitialized) {
       throw new Error('Database service not initialized. Call initialize() first.');
+    }
+    if (!this.repository) {
+      throw new Error('Repository not initialized. Database connection may have failed.');
     }
     return this.repository;
   }
@@ -217,25 +222,18 @@ export class DatabaseService {
   }
 
   // Helper methods for common database operations
-  async query<T = any>(query: string, params?: unknown[]): Promise<T[]> {
+  async query<T = any>(sql: string, params?: any[]): Promise<any> {
     if (!this.primaryDb) {
       throw new Error('Database not connected');
     }
-
-    try {
-      const result = await this.primaryDb.query(query, params);
-      return result.rows || [];
-    } catch (error) {
-      logger.error('Database query failed', {
-        service: 'database',
-        error: error instanceof Error ? error : new Error(String(error)),
-        metadata: {
-          query,
-          params
-        }
-      });
-      throw error;
+    
+    if (this.config.primary === 'postgresql') {
+      const result = await (this.primaryDb as any).query(sql, params);
+      return result.rows || result;
     }
+    
+    // For MongoDB or other databases, return as-is
+    return (this.primaryDb as any).query(sql, params);
   }
 
   async insert<T = any>(table: string, data: Record<string, any>): Promise<T> {
@@ -301,7 +299,7 @@ export class DatabaseService {
 }
 
 // Database service factory
-export class DatabaseService{
+export class DatabaseServiceFactory {
   private static instance: DatabaseService | null = null;
 
   static async create(config?: DatabaseServiceConfig): Promise<DatabaseService> {
@@ -319,7 +317,7 @@ export class DatabaseService{
 
   static async getInstance(): Promise<DatabaseService> {
     if (!this.instance) {
-      this.instance = await this.create();
+      this.instance = await DatabaseServiceFactory.create();
     }
     return this.instance;
   }
@@ -337,7 +335,7 @@ export let databaseService: DatabaseService | null = null;
 
 export async function getDatabaseService(): Promise<DatabaseService> {
   if (!databaseService) {
-    databaseService = await DatabaseService.getInstance();
+    databaseService = await DatabaseServiceFactory.getInstance();
   }
   return databaseService;
 }

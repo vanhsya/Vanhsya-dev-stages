@@ -1,8 +1,13 @@
 import CountryPageTemplate from '@/components/CountryPageTemplate';
 import { countryData } from '@/data/countryData';
+import { CurrencyProvider } from '@/components/CurrencySelector';
 
 export default function SingaporePage() {
-  return <CountryPageTemplate countryData={countryData.singapore} />;
+  return (
+    <CurrencyProvider>
+      <CountryPageTemplate countryData={countryData.singapore} />
+    </CurrencyProvider>
+  );
 }
 
 export const metadata = {

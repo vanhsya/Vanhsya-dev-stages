@@ -25,5 +25,12 @@ export const sessionManager = {
     const session = sessions.get(sessionId);
     return session ? session.messages.slice(-10) : [];
   },
+  getMemoryStats() {
+    return {
+      totalSessions: sessions.size,
+      totalMessages: Array.from(sessions.values()).reduce((sum, session) => sum + session.messages.length, 0),
+      averageMessagesPerSession: sessions.size > 0 ? Array.from(sessions.values()).reduce((sum, session) => sum + session.messages.length, 0) / sessions.size : 0
+    };
+  },
 };
 

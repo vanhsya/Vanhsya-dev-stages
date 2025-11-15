@@ -11,8 +11,8 @@ describe('Website Loading Retry Mechanism', () => {
             const attempt = i + 1;
             console.log(`[${new Date().toISOString()}] Attempt ${attempt}: NavigaStarting to ${url}`);
             try {
-                await browser.url(url);
-                const title = await browser.getTitle();
+                await (globalThis as any).browser.url(url);
+                const title = await (globalThis as any).browser.getTitle();
                 if (title.includes('VANHSYA GLOBAL MIGRATION')) { //if title contains expected text
                     console.log(`[${new Date().toISOString()}] Attempt ${attempt}: Website loaded successfully.`);
                     return; // Exit if successful
@@ -24,7 +24,7 @@ describe('Website Loading Retry Mechanism', () => {
 
             if (attempt < maxRetries) {
                 console.log(`[${new Date().toISOString()}] Attempt ${attempt}: Retrying in ${retryDelay / 1000} seconds...`);
-                await browser.pause(retryDelay);
+                await (globalThis as any).browser.pause(retryDelay);
             }
         }
 

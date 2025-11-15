@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
+import { logger } from '@/lib/services/logger';
 
 type Testimonial = {
   id: string;
@@ -24,7 +25,7 @@ export function TestimonialsRail({ filterService }: { filterService?: string }) 
         const filtered = filterService ? list.filter((t) => (t.service || '').toLowerCase().includes(filterService.toLowerCase())) : list;
         setItems(filtered.slice(0, 6));
       } catch (e) {
-        console.error('Testimonials fetch failed', e);
+        logger.warn('Testimonials fetch failed', { error: e as Error });
       } finally {
         setLoading(false);
       }
@@ -54,4 +55,3 @@ export function TestimonialsRail({ filterService }: { filterService?: string }) 
     </div>
   );
 }
-

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { successStories } from '@/lib/data/successStories';
+import { logger } from '@/lib/services/logger';
 
 export async function GET() {
   try {
@@ -16,7 +17,7 @@ export async function GET() {
 
     return NextResponse.json(testimonials, { status: 200 });
   } catch (error) {
-    console.error('Error fetching testimonials:', error);
+    logger.error('Error fetching testimonials', { error: error as Error });
     return NextResponse.json(
       { success: false, error: 'Failed to fetch testimonials' }, 
       { status: 500 }

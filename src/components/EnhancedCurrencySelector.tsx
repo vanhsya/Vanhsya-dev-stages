@@ -3,6 +3,7 @@
 import { useState, useEffect, createContext, useContext } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, DollarSign, TrendingUp, TrendingDown, RefreshCw, Globe, Zap } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 export interface Currency {
   code: string;
@@ -142,7 +143,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
       
       setLastUpdated(new Date());
     } catch (error) {
-      console.error('Failed to refresh rates:', error);
+      logger.warn('Failed to refresh currency rates', { error: error as Error });
     } finally {
       setIsLoading(false);
     }

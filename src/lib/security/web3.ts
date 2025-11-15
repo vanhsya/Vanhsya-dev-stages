@@ -54,6 +54,7 @@ export class Web3Security {
       this.connections.set(sessionToken, connection);
       return true;
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.error('Wallet connection failed:', error);
       return false;
     }
@@ -126,6 +127,7 @@ export class Web3Security {
   // Security audit logging
   logSecurityEvent(event: string, details: Record<string, unknown>): void {
     const timestamp = new Date().toISOString();
+    // eslint-disable-next-line no-console
     console.log(`[SECURITY] ${timestamp}: ${event}`, details);
     // In production, send to secure logging service
   }

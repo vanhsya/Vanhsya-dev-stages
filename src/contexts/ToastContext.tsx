@@ -15,7 +15,11 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 export const useToast = () => {
   const context = useContext(ToastContext);
   if (!context) {
-    throw new Error('useToast must be used within a ToastProvider');
+    return {
+      showToast: (message: string) => console.warn('ToastProvider missing:', message),
+      removeToast: () => {},
+      toasts: [] as ToastType[],
+    };
   }
   return context;
 };

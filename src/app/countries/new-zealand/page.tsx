@@ -1,8 +1,13 @@
 import CountryPageTemplate from '@/components/CountryPageTemplate';
 import { countryData } from '@/data/countryData';
+import { CurrencyProvider } from '@/components/CurrencySelector';
 
 export default function NewZealandPage() {
-  return <CountryPageTemplate countryData={countryData.newzealand} />;
+  return (
+    <CurrencyProvider>
+      <CountryPageTemplate countryData={countryData.newzealand} />
+    </CurrencyProvider>
+  );
 }
 
 export const metadata = {

@@ -2,6 +2,7 @@
 // Note: Install required packages: npm install pg mongodb @types/pg
 
 // Database configuration interface
+import { logger } from '@/lib/services/logger';
 export interface DatabaseConfig {
   type: 'postgresql' | 'mongodb' | 'sqlite';
   url: string;
@@ -27,10 +28,12 @@ export function getPostgreSQLPool(): any {
       });
 
       pgPool.on('error', (err: any) => {
-        console.error('PostgreSQL pool error:', err);
+        logger.error('PostgreSQL pool error', { error: err as Error });
       });
     } catch (error) {
-      console.warn('PostgreSQL package not installed. Install with: npm install pg @types/pg');
+      logger.warn('PostgreSQL package not installed', {
+        metadata: { instruction: 'npm install pg @types/pg' },
+      });
       return null;
     }
   }
@@ -62,7 +65,10 @@ export async function getMongoDatabase(): Promise<any> {
       await mongoClient.connect();
       mongoDb = mongoClient.db(process.env.MONGODB_DB_NAME || 'vanhsya');
     } catch (error) {
-      console.warn('MongoDB package not installed or connection failed. Install with: npm install mongodb');
+      logger.warn('MongoDB package not installed or connection failed', {
+        metadata: { instruction: 'npm install mongodb' },
+        error: error as Error,
+      });
       throw error;
     }
   }
@@ -139,7 +145,7 @@ export class MigrationManager {
   async runMigrations(): Promise<void> {
     const pool = getPostgreSQLPool();
     if (!pool) {
-      console.warn('PostgreSQL not available for migrations');
+      logger.warn('PostgreSQL not available for migrations');
       return;
     }
     
@@ -159,13 +165,13 @@ export class MigrationManager {
     // Run pending migrations
     for (const migration of this.migrations) {
       if (!executedMigrations.has(migration.id)) {
-        console.log(`Running migration: ${migration.name}`);
+        logger.info('Running migration', { metadata: { id: migration.id, name: migration.name } });
         await migration.up();
         await pool.query(
           'INSERT INTO migrations (id, name) VALUES ($1, $2)',
           [migration.id, migration.name]
         );
-        console.log(`Migration completed: ${migration.name}`);
+        logger.info('Migration completed', { metadata: { id: migration.id, name: migration.name } });
       }
     }
   }

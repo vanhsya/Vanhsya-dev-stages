@@ -12,6 +12,7 @@ import {
 import { useToast } from '@/contexts/ToastContext';
 import { useComponentLoading } from '@/contexts/LoadingContext';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import { logger } from '@/lib/services/logger';
 import { SpellCheckInput } from '@/components/SpellCheckInput';
 
 export default function ContactSection() {
@@ -44,7 +45,7 @@ export default function ContactSection() {
         contactId: `CONTACT-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
       };
 
-      console.log('Contact form submission:', submissionData);
+      logger.info('Contact form submission', { metadata: submissionData });
 
       // In a real application, this would be an API call
       const response = await fetch('/api/contact/submit', {
@@ -60,7 +61,7 @@ export default function ContactSection() {
 
       if (response.ok) {
         const result = await response.json();
-        console.log('Contact form submitted successfully:', result);
+        logger.info('Contact form submitted successfully', { metadata: result });
         
         // Store submission details
         localStorage.setItem('lastContactSubmission', JSON.stringify({
@@ -81,7 +82,7 @@ export default function ContactSection() {
         throw new Error('Failed to submit contact form');
       }
     } catch (error) {
-      console.error('Contact form error:', error);
+      logger.error('Contact form error', { error: error as Error });
       showToast('Sorry, there was an error sending your message. Please try again.', 'error');
     } finally {
       setLoading(false);

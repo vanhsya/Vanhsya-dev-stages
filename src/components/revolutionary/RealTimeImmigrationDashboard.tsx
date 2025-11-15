@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaGlobe, FaPlane, FaUsers, FaClock, FaFire, FaTrendingUp, FaMapMarkerAlt, FaDollarSign } from 'react-icons/fa';
+import { FaGlobe, FaPlane, FaUsers, FaClock, FaFire, FaMapMarkerAlt, FaDollarSign } from 'react-icons/fa';
 
 // Real-time Immigration Data Dashboard
 export const RealTimeImmigrationDashboard: React.FC = () => {
@@ -70,7 +70,7 @@ export const RealTimeImmigrationDashboard: React.FC = () => {
           >
             <div className="flex items-center justify-between mb-4">
               <FaUsers className="text-3xl text-purple-400" />
-              <FaTrendingUp className="text-green-400" />
+              <FaFire className="text-green-400" />
             </div>
             <div className="text-3xl font-bold mb-2">{liveData.applicationsInProgress.toLocaleString()}</div>
             <div className="text-gray-300">Applications in Progress</div>
@@ -132,7 +132,7 @@ export const RealTimeImmigrationDashboard: React.FC = () => {
 
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-              <FaTrendingUp className="text-green-400" />
+              <FaFire className="text-green-400" />
               Recent Approvals
             </h3>
             <div className="space-y-4">

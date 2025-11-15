@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaVr, FaPlay, FaPause, FaExpand, FaMapMarkerAlt, FaHome, FaGraduationCap, FaBriefcase } from 'react-icons/fa';
+import { FaPlay, FaPause, FaExpand, FaMapMarkerAlt, FaHome, FaGraduationCap, FaBriefcase } from 'react-icons/fa';
 
 // Virtual Reality Country Tours
 export const VirtualRealityTours: React.FC = () => {
@@ -73,7 +73,7 @@ export const VirtualRealityTours: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="text-4xl font-bold text-white mb-4 flex items-center justify-center gap-3">
-            <FaVr className="text-cyan-400" />
+            <FaPlay className="text-cyan-400" />
             Virtual Reality Country Tours
           </h2>
           <p className="text-xl text-gray-300">Experience your future home before you move - World's first VR immigration platform</p>
@@ -178,7 +178,7 @@ export const VirtualRealityTours: React.FC = () => {
                           whileTap={{ scale: 0.9 }}
                           className="bg-cyan-500/80 backdrop-blur-lg px-6 py-3 rounded-full text-white font-semibold hover:bg-cyan-600/80"
                         >
-                          <FaVr className="inline mr-2" />
+                          <FaPlay className="inline mr-2" />
                           Enter VR Mode
                         </motion.button>
                       </div>
@@ -194,7 +194,7 @@ export const VirtualRealityTours: React.FC = () => {
                 ) : (
                   <div className="flex items-center justify-center h-full text-white">
                     <div className="text-center">
-                      <FaVr className="text-6xl text-cyan-400 mx-auto mb-4" />
+                      <FaPlay className="text-6xl text-cyan-400 mx-auto mb-4" />
                       <h3 className="text-2xl font-bold mb-2">Select a Virtual Tour</h3>
                       <p className="text-gray-300">Choose from our immersive VR experiences</p>
                     </div>
@@ -248,7 +248,7 @@ export const VirtualRealityTours: React.FC = () => {
         >
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center">
             <div className="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <FaVr className="text-2xl text-cyan-400" />
+              <FaPlay className="text-2xl text-cyan-400" />
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Immersive Experience</h3>
             <p className="text-gray-300">Feel like you're actually there with our 360° VR technology</p>

@@ -438,12 +438,23 @@ export function withAuth(handler: any) {
 
     const token = authHeader.substring(7);
     
-    // TODO: Implement actual token validation
-    if (!token || token === 'invalid') {
-      throw new UnauthorizedError('Invalid token');
+    // Implement actual token validation
+    try {
+      const { TokenManager } = await import('@/lib/security/auth');
+      const result = TokenManager.verifyToken(token);
+      
+      if (!result.valid) {
+        throw new UnauthorizedError(result.error || 'Invalid token');
+      }
+      
+      // Token is valid, continue with handler
+      return handler(request);
+    } catch (error) {
+      if (error instanceof UnauthorizedError) {
+        throw error;
+      }
+      throw new UnauthorizedError('Token validation failed');
     }
-
-    return handler(request);
   };
 }
 

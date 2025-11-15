@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/services/logger';
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   
   // Process analytics data
-  console.log('Analytics event:', body);
+  logger.info('Analytics event', { metadata: body });
   
   return NextResponse.json({ 
     success: true,

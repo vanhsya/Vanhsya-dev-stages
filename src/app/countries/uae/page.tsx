@@ -1,8 +1,13 @@
 import CountryPageTemplate from '@/components/CountryPageTemplate';
 import { countryData } from '@/data/countryData';
+import { CurrencyProvider } from '@/components/CurrencySelector';
 
 export default function UAEPage() {
-  return <CountryPageTemplate countryData={countryData.uae} />;
+  return (
+    <CurrencyProvider>
+      <CountryPageTemplate countryData={countryData.uae} />
+    </CurrencyProvider>
+  );
 }
 
 export const metadata = {

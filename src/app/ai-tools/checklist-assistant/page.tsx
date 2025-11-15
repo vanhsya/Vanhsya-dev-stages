@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckSquare, Calendar, Bell, Plus, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import Footer from '@/components/Footer';
@@ -138,12 +138,17 @@ export default function ChecklistAssistant() {
 
   const loadTemplate = (template: ChecklistTemplate) => {
     setSelectedTemplate(template);
+    // Default tasks; may be overridden by persisted state below via useEffect
     const templateTasks: Task[] = template.tasks.map((task, index) => ({
       ...task,
       id: `task-${index}`,
       completed: false
     }));
     setTasks(templateTasks);
+    // Persist selected template id
+    try {
+      localStorage.setItem('checklist:selectedTemplate', template.id);
+    } catch {}
   };
 
   const addCustomTask = () => {
@@ -215,6 +220,50 @@ export default function ChecklistAssistant() {
   const isOverdue = (dueDate: string) => {
     return new Date(dueDate) < new Date() && dueDate;
   };
+
+  // Persist tasks per-template in localStorage
+  useEffect(() => {
+    if (!selectedTemplate) return;
+    const storageKey = `checklist:tasks:${selectedTemplate.id}`;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Task[];
+        // Basic shape validation to avoid corrupt state
+        if (Array.isArray(parsed)) {
+          setTasks(parsed);
+        }
+      }
+    } catch {
+      // ignore
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTemplate?.id]);
+
+  useEffect(() => {
+    if (!selectedTemplate) return;
+    const storageKey = `checklist:tasks:${selectedTemplate.id}`;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    } catch {}
+  }, [tasks, selectedTemplate]);
+
+  // On mount, restore last selected template if available
+  useEffect(() => {
+    try {
+      const lastId = localStorage.getItem('checklist:selectedTemplate');
+      if (lastId) {
+        const template = checklistTemplates.find(t => t.id === lastId);
+        if (template) {
+          loadTemplate(template);
+        }
+      }
+    } catch {
+      // ignore
+    }
+    // run once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!selectedTemplate) {
     return (
@@ -618,6 +667,24 @@ export default function ChecklistAssistant() {
                   </button>
                   <button className="w-full btn-secondary text-sm">
                     Set Reminders
+                  </button>
+                  <button
+                    className="w-full btn-secondary text-sm"
+                    onClick={() => {
+                      if (!selectedTemplate) return;
+                      try {
+                        localStorage.removeItem(`checklist:tasks:${selectedTemplate.id}`);
+                      } catch {}
+                      // Reload defaults for the template
+                      const templateTasks: Task[] = selectedTemplate.tasks.map((task, index) => ({
+                        ...task,
+                        id: `task-${index}`,
+                        completed: false
+                      }));
+                      setTasks(templateTasks);
+                    }}
+                  >
+                    Reset Checklist
                   </button>
                 </div>
               </motion.div>

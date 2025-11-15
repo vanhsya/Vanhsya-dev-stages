@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Instagram, Youtube, Linkedin, Facebook, Twitter } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 interface SocialPlatform {
   name: string;
@@ -50,7 +51,7 @@ export default function SocialStrip({ className = '' }: SocialStripProps) {
         setFollowerCounts(counts);
         setIsLoading(false);
       } catch (error) {
-        console.error('Failed to fetch follower counts:', error);
+        logger.warn('Failed to fetch follower counts', { error: error as Error });
         setIsLoading(false);
       }
     };

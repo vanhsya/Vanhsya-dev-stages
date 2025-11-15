@@ -1,0 +1,29 @@
+
+> vanhsya-website@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.3
+   - Environments: .env.local, .env.production
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/.next/cache/webpack/server-production/9.pack_' -> '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/.next/cache/webpack/server-production/9.pack'
+ ⚠ Compiled with warnings in 12.0s
+
+./src/app/api/chat/route.ts
+Module not found: Can't resolve 'openai' in '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/src/app/api/chat'
+
+Import trace for requested module:
+./src/app/api/chat/route.ts
+
+./src/lib/services/email.ts
+Module not found: Can't resolve '@sendgrid/mail' in '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/src/lib/services'
+
+Import trace for requested module:
+./src/lib/services/email.ts
+./src/app/api/contact/route.ts
+
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/.next/cache/webpack/client-production/18.pack_' -> '/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/.next/cache/webpack/client-production/18.pack'
+ ✓ Compiled successfully in 29.1s
+   Linting and checking validity of types ...

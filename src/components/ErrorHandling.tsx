@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaExclamationTriangle, FaRedo, FaHome, FaEnvelope } from 'react-icons/fa';
+import { logger } from '@/lib/services/logger';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -29,8 +30,8 @@ const logErrorToMonitoring = async (error: Error, errorInfo: React.ErrorInfo, er
     userId: typeof window !== 'undefined' ? localStorage.getItem('userId') : null,
   };
 
-  // Log to console for development
-  console.error('Error caught by boundary:', errorData);
+  // Log using structured logger
+  logger.error('Error caught by boundary', { metadata: errorData });
 
   // Send to monitoring endpoint in production
   if (process.env.NODE_ENV === 'production' && typeof window !== 'undefined') {
@@ -43,7 +44,7 @@ const logErrorToMonitoring = async (error: Error, errorInfo: React.ErrorInfo, er
         body: JSON.stringify(errorData),
       });
     } catch (monitoringError) {
-      console.error('Failed to send error to monitoring:', monitoringError);
+      logger.warn('Failed to send error to monitoring', { error: monitoringError as Error });
     }
   }
 };

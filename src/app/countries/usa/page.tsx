@@ -103,8 +103,14 @@ const usaData = {
   ]
 };
 
+import { CurrencyProvider } from '@/components/CurrencySelector';
+
 export default function USAPage() {
-  return <CountryPageTemplate countryData={usaData} />;
+  return (
+    <CurrencyProvider>
+      <CountryPageTemplate countryData={usaData} />
+    </CurrencyProvider>
+  );
 }
 
 export const metadata = {

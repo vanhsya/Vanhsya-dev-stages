@@ -118,7 +118,16 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
 export function useCurrency() {
   const context = useContext(CurrencyContext);
   if (context === undefined) {
-    throw new Error('useCurrency must be used within a CurrencyProvider');
+    const fallbackCurrency = currencies[0];
+    return {
+      selectedCurrency: fallbackCurrency,
+      setCurrency: () => {},
+      convertPrice: (usd: number) => usd,
+      formatPrice: (usd: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: fallbackCurrency.code }).format(usd),
+      refreshRates: async () => {},
+      lastUpdated: null,
+      isLoading: false,
+    } as CurrencyContextType;
   }
   return context;
 }

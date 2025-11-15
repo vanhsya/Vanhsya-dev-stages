@@ -65,8 +65,34 @@ export class DatabaseHealthChecker implements IHealthChecker {
     const startTime = Date.now();
     
     try {
-      // TODO: Implement actual database health check
-      // const result = await this.connectionPool.query('SELECT 1');
+      // Implement actual database health check
+      const { getPostgreSQLPool, getMongoDatabase } = await import('@/lib/database/config');
+      
+      let postgresql = false;
+      let mongodb = false;
+      const errors: string[] = [];
+
+      // Check PostgreSQL connection
+      try {
+        const pgPool = getPostgreSQLPool();
+        if (pgPool) {
+          await pgPool.query('SELECT 1');
+          postgresql = true;
+        }
+      } catch (error) {
+        errors.push(`PostgreSQL: ${error instanceof Error ? error.message : 'Connection failed'}`);
+      }
+
+      // Check MongoDB connection
+      try {
+        const mongoDb = await getMongoDatabase();
+        if (mongoDb) {
+          await mongoDb.admin().ping();
+          mongodb = true;
+        }
+      } catch (error) {
+        errors.push(`MongoDB: ${error instanceof Error ? error.message : 'Connection failed'}`);
+      }
       
       // Mock health check for now
       await new Promise(resolve => setTimeout(resolve, 10));

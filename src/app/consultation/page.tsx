@@ -7,6 +7,7 @@ import { FaVideo, FaPhone, FaMapMarkerAlt, FaClock, FaCheckCircle, FaArrowRight,
 import { useToast } from '@/contexts/ToastContext';
 import { useComponentLoading } from '@/contexts/LoadingContext';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import { logger } from '@/lib/services/logger';
 
 interface ConsultationForm {
   firstName: string;
@@ -142,7 +143,7 @@ const ConsultationBooking: React.FC = () => {
         status: 'pending'
       };
 
-      console.log('Consultation form submission:', submissionData);
+      logger.info('Consultation form submission', { metadata: submissionData });
 
       // In a real application, this would be an API call
       const response = await fetch('/api/consultation/book', {
@@ -158,7 +159,7 @@ const ConsultationBooking: React.FC = () => {
 
       if (response.ok) {
         const result = await response.json();
-        console.log('Consultation booked successfully:', result);
+        logger.info('Consultation booked successfully', { metadata: result });
         
         // Store booking details
         localStorage.setItem('lastConsultationBooking', JSON.stringify({
@@ -172,7 +173,7 @@ const ConsultationBooking: React.FC = () => {
         throw new Error('Failed to book consultation');
       }
     } catch (error) {
-      console.error('Consultation booking error:', error);
+      logger.error('Consultation booking error', { error: error as Error });
       showToast('Failed to book consultation. Please try again or contact us directly.', 'error');
     } finally {
       setLoading(false);

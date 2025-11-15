@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AdvancedSpellChecker } from '@/utils/spellChecker';
 import { terminologyValidator, TerminologyValidationResult } from '@/utils/terminologyValidator';
+import { logger } from '@/lib/services/logger';
 
 export interface SpellCheckResult {
   isValid: boolean;
@@ -96,7 +97,7 @@ export const useSpellCheck = (
       setResult(spellCheckResult);
       setLastCheckedText(textToCheck);
     } catch (error) {
-      console.error('Spell check error:', error);
+      logger.warn('Spell check error', { error: error as Error });
       setResult({
         isValid: false,
         errors: [],

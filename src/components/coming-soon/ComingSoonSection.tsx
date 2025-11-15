@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Rocket, Globe, Users, Bell, CheckCircle } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 interface Innovation {
   id: string;
@@ -76,7 +77,7 @@ export default function ComingSoonSection() {
       setIsSubscribed(true);
       setEmail('');
     } catch (error) {
-      console.error('Subscription failed:', error);
+      logger.error('Subscription failed', { error: error as Error });
       alert('Subscription failed. Please try again.');
     }
   };

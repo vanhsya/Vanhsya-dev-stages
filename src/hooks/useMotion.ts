@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { logger } from '@/lib/services/logger';
 
 interface MotionPreferences {
   reduceMotion: boolean;
@@ -48,7 +49,7 @@ export const useMotionPreferences = () => {
         const parsed = JSON.parse(savedPreferences);
         setPreferences(prev => ({ ...prev, ...parsed }));
       } catch {
-        console.warn('Failed to parse saved motion preferences');
+        logger.warn('Failed to parse saved motion preferences');
       }
     }
 

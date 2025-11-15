@@ -38,7 +38,7 @@ export default function VanhsyaLogo({
       transition={animated ? { duration: 3, repeat: Infinity, ease: "easeInOut" } : undefined}
     >
       <Image
-        src="/images/vanhsya-logo-main.png"
+        src="/images/vanhsya-logo.png"
         alt="VANHSYA Global Migration"
         width={logoWidth}
         height={logoHeight}

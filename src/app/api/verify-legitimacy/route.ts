@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/services/logger';
 
 interface VerificationRequest {
   type: 'url' | 'email' | 'company' | 'offer';
@@ -44,7 +45,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('Verification API error:', error);
+    logger.error('Verification API error', { error: error as Error });
     return NextResponse.json(
       { success: false, error: 'Internal server error' },
       { status: 500 }

@@ -12,8 +12,10 @@ function validateEnvironment(): EnvValidationResult {
   const requiredVars = [
     // Core app
     'NODE_ENV',
+    // Security - JWT_SECRET is required for production
+    ...(process.env.NODE_ENV === 'production' ? ['JWT_SECRET'] : []),
     // Examples of keys used across the app (non-fatal if missing in dev)
-    // 'OPENAI_API_KEY', 'STRIPE_SECRET_KEY', 'NEXTAUTH_SECRET'
+    // 'OPENAI_API_KEY', 'NEXTAUTH_SECRET'
   ];
 
   const errors: string[] = [];

@@ -30,6 +30,7 @@ import {
   MapPin,
   Briefcase
 } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 interface ImageOptimizerProps {
   className?: string;
@@ -134,7 +135,7 @@ export default function ImageOptimizer({
       
       setCurrentImage(svgUrl);
     } catch (error) {
-      console.error('Failed to generate image:', error);
+      logger.error('Failed to generate image', { error: error as Error });
     } finally {
       setIsLoading(false);
     }

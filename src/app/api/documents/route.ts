@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   
   // Process document operations
-  logger.info('Document operation', { metadata: body });
+  logger.info('Document operation', 'documents', { metadata: body });
   
   return NextResponse.json({ 
     success: true, 

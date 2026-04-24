@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { generateFloatingElements } from '@/utils/deterministicRandom';
+import { ClientOnly } from '@/components/ClientOnly';
 import { 
   Calculator,
   Brain,
@@ -539,34 +540,36 @@ export default function ImmigrationCalculatorPremiumPage() {
           </motion.div>
         </div>
       </motion.nav>
-      {/* Floating Background Elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          style={{ y: backgroundY }}
-          className="absolute inset-0"
-        >
-          {floatingElements.map((element) => (
-            <motion.div
-              key={element.id}
-              className="absolute w-2 h-2 bg-purple-400/10 rounded-full"
-              style={{
-                left: `${element.left}%`,
-                top: `${element.top}%`,
-              }}
-              animate={{
-                y: [0, -30, 0],
-                opacity: [0.3, 0.8, 0.3],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: element.duration,
-                repeat: Infinity,
-                delay: element.delay,
-              }}
-            />
-          ))}
-        </motion.div>
-      </div>
+      {/* Floating Background Elements - Wrapped in ClientOnly to prevent hydration mismatch */}
+      <ClientOnly>
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <motion.div
+            style={{ y: backgroundY }}
+            className="absolute inset-0"
+          >
+            {floatingElements.map((element) => (
+              <motion.div
+                key={element.id}
+                className="absolute w-2 h-2 bg-purple-400/10 rounded-full"
+                style={{
+                  left: `${element.left}%`,
+                  top: `${element.top}%`,
+                }}
+                animate={{
+                  y: [0, -30, 0],
+                  opacity: [0.3, 0.8, 0.3],
+                  scale: [1, 1.2, 1],
+                }}
+                transition={{
+                  duration: element.duration,
+                  repeat: Infinity,
+                  delay: element.delay,
+                }}
+              />
+            ))}
+          </motion.div>
+        </div>
+      </ClientOnly>
 
       {/* Language and Currency Selector */}
       <motion.div 

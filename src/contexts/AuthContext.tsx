@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { logger } from '@/lib/services/logger';
 import { useRouter } from 'next/navigation';
 
 interface User {
@@ -76,7 +77,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         return false;
       }
     } catch (error) {
-      console.error('Auth check failed:', error);
+      logger.error('Auth check failed', 'auth', { error: error as Error });
       localStorage.removeItem('auth_token');
       setUser(null);
       setIsLoading(false);
@@ -106,7 +107,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         return false;
       }
     } catch (error) {
-      console.error('Login failed:', error);
+      logger.error('Login failed', 'auth', { error: error as Error });
       setIsLoading(false);
       return false;
     }

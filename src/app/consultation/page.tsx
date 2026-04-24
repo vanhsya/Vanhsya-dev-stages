@@ -143,7 +143,7 @@ const ConsultationBooking: React.FC = () => {
         status: 'pending'
       };
 
-      logger.info('Consultation form submission', { metadata: submissionData });
+      logger.info('Consultation form submission', 'consultation', { metadata: submissionData });
 
       // In a real application, this would be an API call
       const response = await fetch('/api/consultation/book', {
@@ -159,7 +159,7 @@ const ConsultationBooking: React.FC = () => {
 
       if (response.ok) {
         const result = await response.json();
-        logger.info('Consultation booked successfully', { metadata: result });
+        logger.info('Consultation booked successfully', 'consultation', { metadata: result });
         
         // Store booking details
         localStorage.setItem('lastConsultationBooking', JSON.stringify({
@@ -173,7 +173,7 @@ const ConsultationBooking: React.FC = () => {
         throw new Error('Failed to book consultation');
       }
     } catch (error) {
-      logger.error('Consultation booking error', { error: error as Error });
+      logger.error('Consultation booking error', 'consultation', { error: error as Error });
       showToast('Failed to book consultation. Please try again or contact us directly.', 'error');
     } finally {
       setLoading(false);

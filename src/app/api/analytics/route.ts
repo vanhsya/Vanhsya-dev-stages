@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   
   // Process analytics data
-  logger.info('Analytics event', { metadata: body });
+  logger.info('Analytics event', 'analytics', { metadata: body });
   
   return NextResponse.json({ 
     success: true,

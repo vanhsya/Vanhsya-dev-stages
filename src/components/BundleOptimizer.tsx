@@ -33,9 +33,9 @@ export default function BundleOptimizer({ children }: BundleOptimizerProps) {
       if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
         try {
           const registration = await navigator.serviceWorker.register('/sw.js');
-          logger.info('Service worker registered', { metadata: { scope: registration.scope } });
+          logger.info('Service worker registered', 'service-worker', { metadata: { scope: registration.scope } });
         } catch (registrationError) {
-          logger.warn('Service worker registration failed', { error: registrationError as Error });
+          logger.warn('Service worker registration failed', 'service-worker', { error: registrationError as Error });
         }
       }
     };

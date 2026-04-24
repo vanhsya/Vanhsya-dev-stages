@@ -135,7 +135,7 @@ export default function ImageOptimizer({
       
       setCurrentImage(svgUrl);
     } catch (error) {
-      logger.error('Failed to generate image', { error: error as Error });
+      logger.error('Failed to generate image', 'image-optimizer', { error: error as Error });
     } finally {
       setIsLoading(false);
     }

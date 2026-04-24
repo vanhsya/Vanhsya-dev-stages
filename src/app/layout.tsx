@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import './globals-clean.css'
 import CurrencyProviderClient from '@/components/providers/CurrencyProviderClient'
+import CardStateProvider from '@/components/providers/CardStateProvider'
+import AIOrchestrator from '@/components/providers/AIOrchestrator'
 
 export const metadata: Metadata = {
   title: 'VANHSYA - Global Migration & Immigration Services',
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
   },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vanhsya.com'),
 }
 
 export default function RootLayout({
@@ -22,7 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased relative">
-        <CurrencyProviderClient>{children}</CurrencyProviderClient>
+        <AIOrchestrator>
+          <CardStateProvider>
+            <CurrencyProviderClient>{children}</CurrencyProviderClient>
+          </CardStateProvider>
+        </AIOrchestrator>
       </body>
     </html>
   )

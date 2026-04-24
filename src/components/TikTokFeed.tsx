@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Play, Heart, MessageCircle, Share, TrendingUp, Zap } from 'lucide-react';
+import { logger } from '@/lib/services/logger';
 
 interface TikTokVideo {
   id: string;
@@ -117,7 +118,7 @@ export default function TikTokFeed() {
         const fetchedVideos = await fetchTikTokPosts();
         setVideos(fetchedVideos);
       } catch (error) {
-        console.error('Error loading TikTok videos:', error);
+        logger.error('Error loading TikTok videos', 'tiktok', { error: error as Error });
         // Fallback to static data if API fails
         setVideos([]);
       } finally {

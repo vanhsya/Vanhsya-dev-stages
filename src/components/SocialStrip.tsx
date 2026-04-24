@@ -51,7 +51,7 @@ export default function SocialStrip({ className = '' }: SocialStripProps) {
         setFollowerCounts(counts);
         setIsLoading(false);
       } catch (error) {
-        logger.warn('Failed to fetch follower counts', { error: error as Error });
+        logger.warn('Failed to fetch follower counts', 'social-strip', { error: error as Error });
         setIsLoading(false);
       }
     };

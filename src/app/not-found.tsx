@@ -1,3 +1,4 @@
+"use client";
 import { NotFoundPage } from '@/components/ErrorHandling';
 
 export default function NotFound() {

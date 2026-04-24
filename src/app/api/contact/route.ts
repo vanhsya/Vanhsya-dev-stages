@@ -50,7 +50,7 @@ class ContactApiHandler extends BaseApiHandler {
       }
     };
 
-    logger.info('Contact form submission received', {
+    logger.info('Contact form submission received', 'contact-api', {
       service: 'contact-api',
       sessionId: this.requestId,
       metadata: {
@@ -64,12 +64,12 @@ class ContactApiHandler extends BaseApiHandler {
     try {
       // For now, store contact data in console logs
       // In production, this would save to database
-      logger.info('Contact form data ready for storage', {
+      logger.info('Contact form data ready for storage', 'contact', {
         service: 'contact',
         metadata: { name: contactData.name, email: contactData.email, subject: contactData.subject }
       });
     } catch (error) {
-      logger.error('Failed to process contact data', {
+      logger.error('Failed to process contact data', 'contact', {
         service: 'contact',
         error: error instanceof Error ? error : new Error(String(error))
       });
@@ -80,7 +80,7 @@ class ContactApiHandler extends BaseApiHandler {
       const { emailService } = await import('@/lib/services/email');
       await emailService.sendContactNotification(contactData);
     } catch (error) {
-      logger.warn('Failed to send contact notification email', {
+      logger.warn('Failed to send contact notification email', 'contact', {
         service: 'contact',
         error: error instanceof Error ? error : new Error(String(error))
       });
@@ -96,7 +96,7 @@ class ContactApiHandler extends BaseApiHandler {
         contactData.message
       );
     } catch (error) {
-      logger.warn('Failed to send confirmation email', {
+      logger.warn('Failed to send confirmation email', 'contact', {
         service: 'contact',
         error: error instanceof Error ? error : new Error(String(error))
       });

@@ -93,7 +93,7 @@ export default function SocialShare({
       setEarnedCredits(prev => prev + 10);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      logger.warn('Failed to copy share URL', { error: err as Error });
+      logger.warn('Failed to copy share URL', 'social-share', { error: err as Error });
     }
   };
 

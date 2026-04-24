@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { logger } from '@/lib/services/logger';
 import Toast, { ToastType } from '@/components/Toast';
 import ToastInitializer from '@/components/ToastInitializer';
 
@@ -16,7 +17,7 @@ export const useToast = () => {
   const context = useContext(ToastContext);
   if (!context) {
     return {
-      showToast: (message: string) => console.warn('ToastProvider missing:', message),
+      showToast: (message: string) => logger.warn('ToastProvider missing', 'toast', { metadata: { message } }),
       removeToast: () => {},
       toasts: [] as ToastType[],
     };
@@ -85,6 +86,6 @@ export const showToast = (message: string, type: 'success' | 'error' | 'warning'
   if (globalShowToast) {
     globalShowToast(message, type, duration);
   } else {
-    console.warn('Toast system not initialized. Make sure ToastProvider is wrapped around your app.');
+    logger.warn('Toast system not initialized', 'toast');
   }
 };

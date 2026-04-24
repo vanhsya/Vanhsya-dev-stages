@@ -13,6 +13,8 @@ import {
   Award,
   PiggyBank
 } from 'lucide-react';
+import Web3WalletClient from '@/components/crypto/Web3WalletClient'
+import TokenViewer from '@/components/crypto/TokenViewer'
 
 export default function QuantumWalletPage() {
   const features = [
@@ -148,12 +150,7 @@ export default function QuantumWalletPage() {
             Revolutionary milestone-based payments with absolute security and guaranteed success.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
-              Activate Quantum Wallet
-            </button>
-            <button className="border-2 border-purple-200 text-purple-700 px-8 py-4 rounded-xl font-semibold hover:bg-purple-50 transition-colors">
-              Learn More
-            </button>
+            <Web3WalletClient />
           </div>
         </motion.div>
 
@@ -357,11 +354,20 @@ export default function QuantumWalletPage() {
               <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                 Activate Your Quantum Wallet
               </button>
-              <button className="border-2 border-purple-200 text-purple-700 px-10 py-4 rounded-xl font-semibold hover:bg-purple-50 transition-colors">
+              <a href="/consultation" className="border-2 border-purple-200 text-purple-700 px-10 py-4 rounded-xl font-semibold hover:bg-purple-50 transition-colors">
                 Schedule Consultation
-              </button>
+              </a>
             </div>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.4 }}
+          className="mt-16"
+        >
+          <TokenViewer />
         </motion.div>
       </div>
     </div>

@@ -1,81 +1,76 @@
-"use client";
-import Image from 'next/image';
+'use client';
+
 import React from 'react';
-import { CountdownTimer } from './CountdownTimer';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 type Badge = 'POPULAR' | 'MOST_VALUED' | 'LIMITED' | undefined;
 
-export interface PricingCardProps {
+interface PricingCardProps {
   title: string;
   description?: string;
-  basePrice?: number; // numeric for dynamic calculation
-  imageSrc: string;
+  imageSrc?: string;
+  basePrice?: number;
   ctaText: string;
   onCtaClick?: () => void;
-  hoverHighlight?: boolean;
   badge?: Badge;
   promotion?: {
+    endsAt: string;
     discountPercent?: number;
     bonus?: string;
-    endsAt?: string;
   };
 }
 
-export function PricingCard(props: PricingCardProps) {
-  const { title, description, basePrice, imageSrc, ctaText, onCtaClick, hoverHighlight = true, badge, promotion } = props;
-  const discounted = basePrice && promotion?.discountPercent ? Math.round(basePrice * (1 - promotion.discountPercent / 100)) : basePrice;
-
+export const PricingCard: React.FC<PricingCardProps> = ({
+  title,
+  description,
+  imageSrc = '/images/placeholder.jpg',
+  basePrice,
+  ctaText,
+  onCtaClick,
+  badge,
+  promotion
+}) => {
   return (
-    <div className={`group rounded-xl border shadow-sm bg-white dark:bg-gray-900 overflow-hidden transition ${hoverHighlight ? 'hover:shadow-lg hover:-translate-y-0.5' : ''}`}>
-      <div className="relative h-40 w-full">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4 }}
+      className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden"
+    >
+      <div className="relative h-40">
         <Image src={imageSrc} alt={title} fill className="object-cover" />
         {badge && (
-          <span className={`absolute top-3 left-3 text-xs px-2 py-1 rounded font-semibold ${badge === 'MOST_VALUED' ? 'bg-purple-600 text-white' : badge === 'POPULAR' ? 'bg-blue-600 text-white' : 'bg-yellow-500 text-black'}`}>{badge.replace('_', ' ')}</span>
+          <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+            {badge}
+          </span>
+        )}
+        {promotion?.discountPercent && (
+          <span className="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+            -{promotion.discountPercent}%
+          </span>
         )}
       </div>
       <div className="p-4">
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white">{title}</h3>
-        {description && <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{description}</p>}
-
-        {typeof basePrice === 'number' ? (
-          <div className="mt-3 flex items-baseline gap-2">
-            {promotion?.discountPercent ? (
-              <>
-                <span className="text-2xl font-extrabold text-green-600">${discounted}</span>
-                <span className="line-through text-gray-400">${basePrice}</span>
-                <span className="text-xs text-green-700">Save {promotion.discountPercent}%</span>
-              </>
-            ) : (
-              <span className="text-2xl font-extrabold">${basePrice}</span>
-            )}
+        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+        {description && <p className="mt-1 text-sm text-gray-600">{description}</p>}
+        <div className="mt-3 flex items-center justify-between">
+          <div className="text-gray-900 font-bold">
+            {typeof basePrice === 'number' ? `$${basePrice}` : 'Contact for pricing'}
           </div>
-        ) : (
-          <div className="mt-3 flex items-center gap-2">
-            <span className="text-2xl font-extrabold">Free</span>
-          </div>
-        )}
-
-        {promotion?.bonus && (
-          <div className="mt-2 text-xs inline-flex items-center gap-1 rounded bg-teal-50 text-teal-800 px-2 py-1">
-            <span className="font-semibold">Bonus</span>
-            <span>{promotion.bonus}</span>
-          </div>
-        )}
-
+          <button onClick={onCtaClick} className="text-sm bg-blue-600 text-white px-3 py-1 rounded-md hover:bg-blue-700">
+            {ctaText}
+          </button>
+        </div>
         {promotion?.endsAt && (
-          <div className="mt-2">
-            <CountdownTimer endsAt={promotion.endsAt} />
-          </div>
+          <div className="mt-2 text-xs text-gray-500">Ends: {new Date(promotion.endsAt).toLocaleDateString()}</div>
         )}
-
-        <button
-          className="mt-4 w-full rounded-md bg-blue-600 text-white py-2 font-semibold hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
-          onClick={onCtaClick}
-        >
-          {ctaText}
-        </button>
+        {promotion?.bonus && (
+          <div className="mt-1 text-xs text-green-600">Bonus: {promotion.bonus}</div>
+        )}
       </div>
-    </div>
+    </motion.div>
   );
-}
+};
 

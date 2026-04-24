@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const { message, sessionId, context, language = 'en', userId = 'anonymous' } = body;
 
     if (!message) {
-      logger.warn('Chat API: Message is required', { sessionId });
+      logger.warn('Chat API: Message is required', 'chat', { sessionId });
       return NextResponse.json(
         { success: false, error: 'Message is required' },
         { status: 400 }
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
   } catch (error) {
     const responseTime = Date.now() - startTime;
     
-    logger.error('Chat API error', {
+    logger.error('Chat API error', 'chat', {
       service: 'chat',
       error: error instanceof Error ? error : new Error(String(error)),
       metadata: { responseTime }

@@ -1,0 +1,32 @@
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[[plugins]]
+origin = "config"
+package = "@netlify/plugin-nextjs"
+
+[plugins.inputs]
+
+[build]
+publish = "/Volumes/VANHSYA - Data/VANHSYA-COMPLETE-BACKUP-20250728-074445/01-SOURCE-CODE/vanhsya-website/.next"
+publishOrigin = "config"
+commandOrigin = "config"
+command = "npm run ci:netlify"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]

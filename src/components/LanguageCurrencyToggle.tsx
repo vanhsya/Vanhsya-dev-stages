@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Globe, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { logger } from '@/lib/services/logger';
 
 interface Language {
   code: string;
@@ -76,8 +77,7 @@ export default function LanguageCurrencyToggle({
     localStorage.setItem('preferred-language', language.code);
     onLanguageChange?.(language.code);
 
-    // Here you would typically trigger your i18n system
-    console.log('Language changed to:', language.code);
+    logger.info('Language changed', 'i18n', { metadata: { code: language.code } });
   };
 
   const handleCurrencyChange = (currency: Currency) => {
@@ -86,8 +86,7 @@ export default function LanguageCurrencyToggle({
     localStorage.setItem('preferred-currency', currency.code);
     onCurrencyChange?.(currency.code);
 
-    // Here you would typically update your pricing display
-    console.log('Currency changed to:', currency.code);
+    logger.info('Currency changed', 'pricing', { metadata: { code: currency.code } });
   };
 
   const closeAllDropdowns = () => {

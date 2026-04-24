@@ -20,15 +20,7 @@ class HealthApiHandler extends BaseApiHandler {
       const health = await healthMonitor.getSystemHealth();
       
       // Log health check request
-      logger.info('Health check requested', {
-        service: 'health-api',
-        sessionId: this.requestId,
-        metadata: {
-          status: health.status,
-          uptime: health.uptime,
-          checksCount: health.checks.length
-        }
-      });
+      
 
       // Return appropriate HTTP status based on health
       let statusCode = 200;

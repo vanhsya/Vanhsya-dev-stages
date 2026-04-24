@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
         });
     }
   } catch (error) {
-    logger.error('VANHSYA Draw API GET error', {
+    logger.error('VANHSYA Draw API GET error', 'vanhsya-draw', {
       error: error instanceof Error ? error : new Error(String(error))
     });
 
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
         });
 
         if (paymentResult.success) {
-          logger.info('VANHSYA Draw entry successful', {
+          logger.info('VANHSYA Draw entry successful', 'vanhsya-draw', {
             userId,
             metadata: {
               tier,
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
         );
     }
   } catch (error) {
-    logger.error('VANHSYA Draw API POST error', {
+    logger.error('VANHSYA Draw API POST error', 'vanhsya-draw', {
       error: error instanceof Error ? error : new Error(String(error))
     });
 
@@ -183,7 +183,7 @@ export async function PUT(request: Request) {
     switch (action) {
       case 'trigger-draw':
         // Manual draw trigger (admin only in production)
-        logger.info('Manual draw trigger requested');
+        logger.info('Manual draw trigger requested', 'vanhsya-draw');
         
         return NextResponse.json({
           success: true,
@@ -197,7 +197,7 @@ export async function PUT(request: Request) {
         );
     }
   } catch (error) {
-    logger.error('VANHSYA Draw API PUT error', {
+    logger.error('VANHSYA Draw API PUT error', 'vanhsya-draw', {
       error: error instanceof Error ? error : new Error(String(error))
     });
 

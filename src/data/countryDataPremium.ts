@@ -1,1935 +1,1032 @@
-import { 
-  Users, 
-  TrendingUp, 
-  Globe, 
-  Star, 
-  CheckCircle, 
-  DollarSign,
-  Award,
-  Shield,
-  Clock,
-  Briefcase,
-  GraduationCap,
-  Heart,
-  Building,
-  Zap,
-  MapPin,
-  Plane,
-  Home,
-  Car,
-  Utensils,
-  ShoppingBag,
-  Gamepad2,
-  Wifi,
-  Phone,
-  Lightbulb,
-  TreePine,
-  Mountain,
-  Waves,
-  Sun
-} from 'lucide-react';
+import { CountryData } from './countryData';
 
-export interface CountryData {
-  name: string;
-  flag: string;
-  flagEmoji: string;
-  stats: {
-    population: string;
-    gdpPerCapita: string;
-    lifeQuality: string;
-    languages: string[];
-    currency: string;
-    timezone: string;
-    capital: string;
-    immigrantsPerYear: string;
-    averageSalary: string;
-    unemploymentRate: string;
-    costOfLiving: string;
-    successRate: string;
+export interface PremiumCountryData extends CountryData {
+  premiumFeatures: {
+    aiAssessment: {
+      available: boolean;
+      features: string[];
+    };
+    expertConsultation: {
+      available: boolean;
+      consultationTypes: string[];
+      pricing: {
+        initial: string;
+        followUp: string;
+      };
+    };
+    documentReview: {
+      available: boolean;
+      services: string[];
+      turnaroundTime: string;
+    };
+    priorityProcessing: {
+      available: boolean;
+      benefits: string[];
+    };
+    exclusiveContent: {
+      available: boolean;
+      contentTypes: string[];
+    };
   };
-  immigrationPrograms: Array<{
-    id: string;
+  successStories: Array<{
     name: string;
-    category: string;
-    type: 'work' | 'study' | 'business' | 'investment';
-    description: string;
+    nationality: string;
+    visaType: string;
     processingTime: string;
-    successRate: number;
-    minPoints: number | null;
-    price: string;
-    eligibility: string[];
-    benefits: string[];
-    steps: string[];
-    icon: any;
-    color: string;
-    bgGlow: string;
-    popular?: boolean;
+    testimonial: string;
+    rating: number;
   }>;
-  provinces: Array<{
-    name: string;
-    capital: string;
-    population: string;
-    flag: string;
-    opportunities: string;
-  }>;
-  livingCosts: Array<{
+  expertTips: Array<{
     category: string;
-    cost: string;
-    description: string;
+    tips: string[];
   }>;
-  benefits: Array<{
-    title: string;
-    description: string;
-    icon: any;
-    color: string;
-  }>;
-  heroTitle: string;
-  heroSubtitle: string;
-  ctaTitle: string;
-  ctaDescription: string;
-  phoneNumber: string;
-  backgroundGradient: string;
-  primaryColor: string;
-  secondaryColor: string;
+  resources: {
+    documents: Array<{
+      name: string;
+      type: string;
+      size: string;
+      downloadUrl: string;
+    }>;
+    videos: Array<{
+      title: string;
+      duration: string;
+      thumbnail: string;
+      url: string;
+    }>;
+    checklists: Array<{
+      name: string;
+      items: string[];
+    }>;
+  };
 }
 
-export const countryDataPremium: Record<string, CountryData> = {
-  canada: {
-    name: 'Canada',
-    flag: '🇨🇦',
-    flagEmoji: '🍁',
-    stats: {
-      population: '38.2M',
-      gdpPerCapita: '$52,051',
-      lifeQuality: '#1 Global',
-      languages: ['English', 'French'],
-      currency: 'CAD',
-      timezone: 'UTC-3.5 to UTC-8',
-      capital: 'Ottawa',
-      immigrantsPerYear: '400,000+',
-      averageSalary: '$65,000',
-      unemploymentRate: '5.2%',
-      costOfLiving: '15% above global avg',
-      successRate: '85%'
+export const premiumCountriesData: PremiumCountryData[] = [
+  {
+    name: "Australia",
+    slug: "australia",
+    capital: "Canberra",
+    population: "25.7 million",
+    language: "English",
+    currency: "Australian Dollar (AUD)",
+    timezone: "Multiple timezones (UTC+8 to UTC+11)",
+    flag: "🇦🇺",
+    description: "Australia offers world-class education, excellent healthcare, and diverse career opportunities with a high quality of life.",
+    immigrationInfo: {
+      title: "Australian Immigration Pathways",
+      description: "Australia provides various visa options for skilled workers, students, and families looking to migrate.",
+      visaTypes: [
+        {
+          type: "Skilled Independent Visa (Subclass 189)",
+          description: "For skilled workers who are not sponsored by an employer, state, or family member",
+          requirements: ["Age under 45", "Skills assessment", "English proficiency", "Points test (65+ points)"],
+          processingTime: "8-12 months",
+          cost: "AUD 4,240"
+        },
+        {
+          type: "Student Visa (Subclass 500)",
+          description: "For international students enrolled in Australian educational institutions",
+          requirements: ["Enrollment in CRICOS-registered course", "Financial capacity", "English proficiency", "Health insurance"],
+          processingTime: "4-6 weeks",
+          cost: "AUD 650"
+        },
+        {
+          type: "Partner Visa (Subclass 820/801)",
+          description: "For partners of Australian citizens or permanent residents",
+          requirements: ["Genuine relationship proof", "Health and character checks", "Financial requirements"],
+          processingTime: "24-30 months",
+          cost: "AUD 7,850"
+        }
+      ]
     },
-    immigrationPrograms: [
-      {
-        id: 'express-entry',
-        name: 'Express Entry',
-        category: 'Federal Skilled Worker',
-        type: 'work',
-        description: 'The fastest pathway to Canadian permanent residence for skilled workers with comprehensive ranking system.',
-        processingTime: '6-8 months',
-        successRate: 92,
-        minPoints: 470,
-        price: 'CAD $2,500',
-        eligibility: [
-          'Bachelor\'s degree or equivalent',
-          'Minimum 1 year skilled work experience',
-          'IELTS 6.0+ or equivalent language test',
-          'Age 18-35 for maximum points',
-          'Proof of funds (CAD $13,310 for single)'
+    livingInfo: {
+      costOfLiving: "AUD 2,500-4,000 per month for a single person",
+      healthcare: "Medicare provides universal healthcare for citizens and permanent residents",
+      education: "World-class universities and public education system",
+      housing: "Varies by city: Sydney/Melbourne expensive, regional areas more affordable",
+      transportation: "Excellent public transport in major cities, car needed in regional areas"
+    },
+    cultureInfo: {
+      climate: "Varies from tropical in north to temperate in south",
+      cuisine: "Multicultural cuisine with Asian, European, and indigenous influences",
+      traditions: ["Anzac Day", "Australia Day", "Melbourne Cup", "Christmas BBQs"],
+      festivals: ["Sydney Festival", "Melbourne International Comedy Festival", "Vivid Sydney", "Adelaide Fringe"]
+    },
+    premiumFeatures: {
+      aiAssessment: {
+        available: true,
+        features: [
+          "Comprehensive eligibility assessment",
+          "Points calculation for skilled visas",
+          "Document checklist generation",
+          "Timeline estimation",
+          "Success probability analysis"
+        ]
+      },
+      expertConsultation: {
+        available: true,
+        consultationTypes: [
+          "Initial assessment consultation",
+          "Document review consultation",
+          "Application strategy session",
+          "Interview preparation",
+          "Post-arrival settlement guidance"
         ],
+        pricing: {
+          initial: "AUD 150",
+          followUp: "AUD 75"
+        }
+      },
+      documentReview: {
+        available: true,
+        services: [
+          "Complete application review",
+          "Document verification",
+          "Translation services",
+          "Form filling assistance",
+          "Quality assurance check"
+        ],
+        turnaroundTime: "48-72 hours"
+      },
+      priorityProcessing: {
+        available: true,
         benefits: [
-          'Permanent residence status',
-          'Access to universal healthcare',
-          'Work anywhere in Canada',
-          'Path to citizenship in 3 years',
-          'Sponsor family members'
-        ],
-        steps: [
-          'Complete language test and credential assessment',
-          'Create Express Entry profile',
-          'Receive Invitation to Apply (ITA)',
-          'Submit complete application with documents',
-          'Medical exam and background check',
-          'Receive Confirmation of Permanent Residence'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-cyan-600',
-        bgGlow: 'shadow-blue-500/25',
-        popular: true
+          "Priority queue access",
+          "Dedicated case manager",
+          "Faster response times",
+          "Expedited document processing",
+          "Premium support channel"
+        ]
+      },
+      exclusiveContent: {
+        available: true,
+        contentTypes: [
+          "Detailed visa guides",
+          "Sample application forms",
+          "Interview question banks",
+          "Settlement checklists",
+          "Job search resources"
+        ]
+      }
+    },
+    successStories: [
+      {
+        name: "Sarah Chen",
+        nationality: "Chinese",
+        visaType: "Skilled Independent Visa (189)",
+        processingTime: "10 months",
+        testimonial: "The AI assessment helped me identify the best visa pathway. Expert consultation made the process smooth and stress-free.",
+        rating: 5
       },
       {
-        id: 'pnp',
-        name: 'Provincial Nominee Program',
-        category: 'Provincial Immigration',
-        type: 'work',
-        description: 'Province-specific immigration programs designed to meet local economic needs and labor market demands.',
-        processingTime: '12-18 months',
-        successRate: 88,
-        minPoints: null,
-        price: 'CAD $3,200',
-        eligibility: [
-          'Job offer from provincial employer',
-          'Skills matching provincial needs',
-          'Intention to live in nominating province',
-          'Meet provincial language requirements',
-          'Sufficient settlement funds'
-        ],
-        benefits: [
-          'Lower competition than Express Entry',
-          'Province-specific job opportunities',
-          'Community support programs',
-          'Faster processing in some provinces',
-          'Additional points for Express Entry'
-        ],
-        steps: [
-          'Research provincial requirements',
-          'Apply to provincial program',
-          'Receive provincial nomination',
-          'Apply for permanent residence',
-          'Complete medical and security checks',
-          'Land in Canada as permanent resident'
-        ],
-        icon: MapPin,
-        color: 'from-green-500 to-emerald-600',
-        bgGlow: 'shadow-green-500/25'
+        name: "Raj Patel",
+        nationality: "Indian",
+        visaType: "Student Visa (500)",
+        processingTime: "5 weeks",
+        testimonial: "Document review service was exceptional. They caught errors I would have missed and helped me submit a perfect application.",
+        rating: 5
       },
       {
-        id: 'study-permit',
-        name: 'Study Permit',
-        category: 'Student Visa',
-        type: 'study',
-        description: 'Study at world-renowned Canadian institutions with pathways to permanent residence after graduation.',
-        processingTime: '4-12 weeks',
-        successRate: 78,
-        minPoints: null,
-        price: 'CAD $1,800',
-        eligibility: [
-          'Acceptance letter from Canadian institution',
-          'Proof of financial support',
-          'No criminal record',
-          'Medical exam (if required)',
-          'Ties to home country'
-        ],
-        benefits: [
-          'Work 20 hours/week during studies',
-          'Full-time work during breaks',
-          'Post-graduation work permit eligible',
-          'Pathway to permanent residence',
-          'Bring spouse and children'
-        ],
-        steps: [
-          'Apply and get accepted to Canadian school',
-          'Gather required documents',
-          'Submit study permit application',
-          'Attend visa interview (if required)',
-          'Receive study permit',
-          'Travel to Canada and begin studies'
-        ],
-        icon: GraduationCap,
-        color: 'from-purple-500 to-pink-600',
-        bgGlow: 'shadow-purple-500/25'
+        name: "Emma Thompson",
+        nationality: "British",
+        visaType: "Partner Visa (820)",
+        processingTime: "22 months",
+        testimonial: "The expert guidance through the complex partner visa process was invaluable. Worth every penny for the peace of mind.",
+        rating: 5
       }
     ],
-    provinces: [
+    expertTips: [
       {
-        name: 'Ontario',
-        capital: 'Toronto',
-        population: '14.8M',
-        flag: '🏢',
-        opportunities: 'Tech hub, finance, manufacturing, healthcare'
+        category: "Application Strategy",
+        tips: [
+          "Start your skills assessment early - it can take 3-6 months",
+          "Ensure your English test scores are valid (usually 3 years)",
+          "Keep detailed records of all work experience and references",
+          "Consider state nomination for additional points",
+          "Prepare all documents in advance to avoid delays"
+        ]
       },
       {
-        name: 'British Columbia',
-        capital: 'Victoria',
-        population: '5.1M',
-        flag: '🏔️',
-        opportunities: 'Tech, film, tourism, natural resources'
+        category: "Common Mistakes",
+        tips: [
+          "Don't underestimate the points test - aim for 70+ points",
+          "Never submit incomplete or inaccurate information",
+          "Don't wait until the last minute to gather documents",
+          "Avoid using unregistered migration agents",
+          "Don't ignore health and character requirements"
+        ]
       },
       {
-        name: 'Alberta',
-        capital: 'Edmonton',
-        population: '4.4M',
-        flag: '⛽',
-        opportunities: 'Energy, agriculture, technology'
-      },
-      {
-        name: 'Quebec',
-        capital: 'Quebec City',
-        population: '8.5M',
-        flag: '🇫🇷',
-        opportunities: 'Aerospace, gaming, AI, manufacturing'
+        category: "Settlement Preparation",
+        tips: [
+          "Research your target city thoroughly before arrival",
+          "Set up an Australian bank account from overseas",
+          "Arrange temporary accommodation for your first few weeks",
+          "Apply for a Tax File Number immediately upon arrival",
+          "Register with Medicare as soon as you're eligible"
+        ]
       }
     ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: 'CAD $1,200-2,500',
-        description: 'Monthly rent varies by city and province'
-      },
-      {
-        category: 'Groceries',
-        cost: 'CAD $300-500',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: 'CAD $100-150',
-        description: 'Public transit monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: 'CAD $150-200',
-        description: 'Electricity, heating, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Universal Healthcare',
-        description: 'Free medical care for all residents including doctor visits, hospital stays, and emergency services.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Quality Education',
-        description: 'World-class education system with affordable tuition and excellent universities.',
-        icon: GraduationCap,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Natural Beauty',
-        description: 'Stunning landscapes from mountains to lakes, perfect for outdoor enthusiasts.',
-        icon: Mountain,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Multicultural Society',
-        description: 'Welcoming diverse communities with strong support for newcomers.',
-        icon: Globe,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Strong Economy',
-        description: 'Stable job market with opportunities across various industries.',
-        icon: TrendingUp,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Social Benefits',
-        description: 'Comprehensive social safety net including employment insurance and pensions.',
-        icon: Shield,
-        color: 'text-cyan-400'
-      }
-    ],
-    heroTitle: 'Your Canadian Dream Starts Here',
-    heroSubtitle: 'Experience world-class quality of life, universal healthcare, and endless opportunities in one of the world\'s most welcoming countries.',
-    ctaTitle: 'Ready to Start Your Canadian Journey?',
-    ctaDescription: 'Get expert guidance from licensed immigration consultants and increase your chances of success with personalized support every step of the way.',
-    phoneNumber: '+1-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-red-900/20 via-neutral-900 to-red-800/20',
-    primaryColor: 'red',
-    secondaryColor: 'orange'
+    resources: {
+      documents: [
+        {
+          name: "Australia Visa Application Guide",
+          type: "PDF",
+          size: "2.5 MB",
+          downloadUrl: "/downloads/australia-visa-guide.pdf"
+        },
+        {
+          name: "Skills Assessment Checklist",
+          type: "PDF",
+          size: "1.2 MB",
+          downloadUrl: "/downloads/skills-assessment-checklist.pdf"
+        },
+        {
+          name: "Document Translation Templates",
+          type: "DOCX",
+          size: "850 KB",
+          downloadUrl: "/downloads/translation-templates.docx"
+        }
+      ],
+      videos: [
+        {
+          title: "Australian Immigration Process Explained",
+          duration: "15:30",
+          thumbnail: "/images/video-thumbnails/oz-immigration.jpg",
+          url: "/videos/australia-immigration-process.mp4"
+        },
+        {
+          title: "Points Test Deep Dive",
+          duration: "22:15",
+          thumbnail: "/images/video-thumbnails/points-test.jpg",
+          url: "/videos/points-test-explained.mp4"
+        },
+        {
+          title: "Settlement Success Stories",
+          duration: "18:45",
+          thumbnail: "/images/video-thumbnails/success-stories.jpg",
+          url: "/videos/settlement-stories.mp4"
+        }
+      ],
+      checklists: [
+        {
+          name: "Pre-Departure Checklist",
+          items: [
+            "Valid passport (6+ months remaining)",
+            "Visa grant notice",
+            "Flight bookings",
+            "Accommodation arrangements",
+            "Bank account setup",
+            "Tax File Number application",
+            "Medicare registration",
+            "Driver's license conversion research",
+            "Job search preparation",
+            "Emergency contacts list"
+          ]
+        },
+        {
+          name: "Document Preparation Checklist",
+          items: [
+            "Birth certificate (certified copy)",
+            "Educational transcripts and certificates",
+            "Work experience references",
+            "English test results",
+            "Police clearance certificates",
+            "Medical examination results",
+            "Financial statements",
+            "Marriage certificate (if applicable)",
+            "Children's documents (if applicable)",
+            "Translation of non-English documents"
+          ]
+        }
+      ]
+    }
   },
-
-  australia: {
-    name: 'Australia',
-    flag: '🇦🇺',
-    flagEmoji: '🦘',
-    stats: {
-      population: '25.7M',
-      gdpPerCapita: '$55,060',
-      lifeQuality: '#3 Global',
-      languages: ['English'],
-      currency: 'AUD',
-      timezone: 'UTC+8 to UTC+11',
-      capital: 'Canberra',
-      immigrantsPerYear: '160,000+',
-      averageSalary: '$85,000',
-      unemploymentRate: '3.5%',
-      costOfLiving: '20% above global avg',
-      successRate: '82%'
+  {
+    name: "Canada",
+    slug: "canada",
+    capital: "Ottawa",
+    population: "38.2 million",
+    language: "English, French",
+    currency: "Canadian Dollar (CAD)",
+    timezone: "Multiple timezones (UTC-3.5 to UTC-8)",
+    flag: "🇨🇦",
+    description: "Canada is known for its welcoming immigration policies, excellent quality of life, and diverse multicultural society.",
+    immigrationInfo: {
+      title: "Canadian Immigration Programs",
+      description: "Canada offers multiple pathways for skilled workers, families, and refugees to obtain permanent residence.",
+      visaTypes: [
+        {
+          type: "Express Entry - Federal Skilled Worker",
+          description: "Points-based system for skilled workers with Canadian work experience or education",
+          requirements: ["Language proficiency (English/French)", "Educational credential assessment", "Work experience", "Age and adaptability factors"],
+          processingTime: "6-12 months",
+          cost: "CAD 1,365"
+        },
+        {
+          type: "Provincial Nominee Program (PNP)",
+          description: "Each province nominates immigrants based on local labor market needs",
+          requirements: ["Meet provincial criteria", "Job offer (varies by province)", "Intention to live in province"],
+          processingTime: "12-24 months",
+          cost: "CAD 1,500-2,000"
+        },
+        {
+          type: "Family Sponsorship",
+          description: "Canadian citizens and permanent residents can sponsor family members",
+          requirements: ["Sponsor must meet income requirements", "Genuine relationship proof", "Medical and security checks"],
+          processingTime: "12-24 months",
+          cost: "CAD 1,050"
+        }
+      ]
     },
-    immigrationPrograms: [
-      {
-        id: 'skilled-independent',
-        name: 'Skilled Independent Visa',
-        category: 'Points-based System',
-        type: 'work',
-        description: 'For skilled workers who want to live and work permanently anywhere in Australia without sponsorship.',
-        processingTime: '8-12 months',
-        successRate: 85,
-        minPoints: 65,
-        price: 'AUD $4,240',
-        eligibility: [
-          'Age under 45 years',
-          'Competent English (IELTS 6.0+)',
-          'Skilled occupation on relevant list',
-          'Positive skills assessment',
-          'Meet health and character requirements'
+    livingInfo: {
+      costOfLiving: "CAD 2,000-3,500 per month for a single person",
+      healthcare: "Universal healthcare system (OHIP, MSP, etc. by province)",
+      education: "High-quality public education and world-renowned universities",
+      housing: "Expensive in Toronto/Vancouver, affordable in smaller cities",
+      transportation: "Good public transit in major cities, car needed in rural areas"
+    },
+    cultureInfo: {
+      climate: "Varies from arctic to temperate, cold winters in most regions",
+      cuisine: "Multicultural with strong French, British, and indigenous influences",
+      traditions: ["Canada Day", "Thanksgiving", "Remembrance Day", "Victoria Day"],
+      festivals: ["Toronto International Film Festival", "Montreal Jazz Festival", "Calgary Stampede", "Winterlude"]
+    },
+    premiumFeatures: {
+      aiAssessment: {
+        available: true,
+        features: [
+          "Comprehensive CRS score calculation",
+          "Provincial program matching",
+          "Document checklist generation",
+          "Timeline estimation",
+          "Success probability analysis"
+        ]
+      },
+      expertConsultation: {
+        available: true,
+        consultationTypes: [
+          "Express Entry strategy session",
+          "Provincial program consultation",
+          "Document review consultation",
+          "Interview preparation",
+          "Settlement planning session"
         ],
+        pricing: {
+          initial: "CAD 120",
+          followUp: "CAD 60"
+        }
+      },
+      documentReview: {
+        available: true,
+        services: [
+          "Complete application review",
+          "Document verification",
+          "Translation services",
+          "Form filling assistance",
+          "Quality assurance check"
+        ],
+        turnaroundTime: "48-72 hours"
+      },
+      priorityProcessing: {
+        available: true,
         benefits: [
-          'Live and work anywhere in Australia',
-          'Include family members in application',
-          'Access to Medicare healthcare',
-          'Path to Australian citizenship',
-          'Travel to and from Australia for 5 years'
-        ],
-        steps: [
-          'Skills assessment for your occupation',
-          'English language test',
-          'Submit Expression of Interest',
-          'Receive invitation to apply',
-          'Lodge visa application',
-          'Health checks and character assessment'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-green-600',
-        bgGlow: 'shadow-blue-500/25',
-        popular: true
+          "Priority queue access",
+          "Dedicated case manager",
+          "Faster response times",
+          "Expedited document processing",
+          "Premium support channel"
+        ]
+      },
+      exclusiveContent: {
+        available: true,
+        contentTypes: [
+          "Provincial program guides",
+          "Express Entry tips",
+          "Sample application forms",
+          "Interview question banks",
+          "Settlement checklists"
+        ]
+      }
+    },
+    successStories: [
+      {
+        name: "Ahmed Hassan",
+        nationality: "Egyptian",
+        visaType: "Express Entry - FSW",
+        processingTime: "8 months",
+        testimonial: "The AI assessment accurately predicted my CRS score and helped me improve it. The expert consultation was crucial for my successful application.",
+        rating: 5
       },
       {
-        id: 'employer-sponsored',
-        name: 'Employer Sponsored Visa',
-        category: 'Work Sponsorship',
-        type: 'work',
-        description: 'For skilled workers with an Australian employer willing to sponsor them for permanent residence.',
-        processingTime: '12-18 months',
-        successRate: 90,
-        minPoints: null,
-        price: 'AUD $4,640',
-        eligibility: [
-          'Job offer from approved Australian employer',
-          'Skills and qualifications for the position',
-          'At least 3 years relevant work experience',
-          'Competent English language skills',
-          'Meet health and character requirements'
-        ],
-        benefits: [
-          'Permanent residence from day one',
-          'Work for sponsoring employer initially',
-          'Include family in application',
-          'Access to social services',
-          'Pathway to citizenship'
-        ],
-        steps: [
-          'Find approved sponsor employer',
-          'Employer lodges nomination',
-          'Skills assessment (if required)',
-          'Lodge visa application',
-          'Medical and character checks',
-          'Visa grant and travel to Australia'
-        ],
-        icon: Building,
-        color: 'from-orange-500 to-red-600',
-        bgGlow: 'shadow-orange-500/25'
+        name: "Maria Rodriguez",
+        nationality: "Mexican",
+        visaType: "Provincial Nominee Program",
+        processingTime: "18 months",
+        testimonial: "Document review service saved me from potential rejection. They identified missing documents and helped me prepare a complete application.",
+        rating: 5
       },
       {
-        id: 'student-visa',
-        name: 'Student Visa',
-        category: 'Education Pathway',
-        type: 'study',
-        description: 'Study at world-class Australian institutions with work rights and post-study opportunities.',
-        processingTime: '4-6 weeks',
-        successRate: 75,
-        minPoints: null,
-        price: 'AUD $650',
-        eligibility: [
-          'Enrollment in registered course',
-          'Genuine Temporary Entrant requirement',
-          'Financial capacity to support studies',
-          'English language proficiency',
-          'Health insurance coverage'
-        ],
-        benefits: [
-          'Work up to 48 hours per fortnight',
-          'Bring family members',
-          'Post-study work visa eligible',
-          'Access to world-class education',
-          'Pathway to permanent residence'
-        ],
-        steps: [
-          'Choose course and institution',
-          'Apply and receive offer letter',
-          'Arrange health insurance',
-          'Lodge student visa application',
-          'Attend interview if required',
-          'Receive visa and travel to Australia'
-        ],
-        icon: GraduationCap,
-        color: 'from-purple-500 to-blue-600',
-        bgGlow: 'shadow-purple-500/25'
+        name: "James Wilson",
+        nationality: "British",
+        visaType: "Family Sponsorship",
+        processingTime: "15 months",
+        testimonial: "Expert guidance through the complex sponsorship process was worth every dollar. Professional and thorough service.",
+        rating: 5
       }
     ],
-    provinces: [
+    expertTips: [
       {
-        name: 'New South Wales',
-        capital: 'Sydney',
-        population: '8.2M',
-        flag: '🏙️',
-        opportunities: 'Finance, tech, tourism, education'
+        category: "Express Entry Strategy",
+        tips: [
+          "Aim for CRS score 470+ for competitive chances",
+          "Improve language scores - CLB 9+ makes a big difference",
+          "Get Canadian education or work experience if possible",
+          "Consider provincial nomination for 600 extra points",
+          "Keep your Express Entry profile updated"
+        ]
       },
       {
-        name: 'Victoria',
-        capital: 'Melbourne',
-        population: '6.7M',
-        flag: '☕',
-        opportunities: 'Arts, culture, manufacturing, sports'
+        category: "Application Preparation",
+        tips: [
+          "Start gathering documents 6 months before applying",
+          "Get police certificates from all countries lived in",
+          "Ensure medical exams are done by panel physicians",
+          "Keep copies of everything submitted",
+          "Track your application status regularly"
+        ]
       },
       {
-        name: 'Queensland',
-        capital: 'Brisbane',
-        population: '5.2M',
-        flag: '🌴',
-        opportunities: 'Tourism, mining, agriculture, tech'
-      },
-      {
-        name: 'Western Australia',
-        capital: 'Perth',
-        population: '2.7M',
-        flag: '⛏️',
-        opportunities: 'Mining, energy, agriculture'
+        category: "Settlement Success",
+        tips: [
+          "Research your province/city thoroughly",
+          "Connect with settlement services before arrival",
+          "Apply for health card immediately upon arrival",
+          "Open a Canadian bank account from overseas",
+          "Start job searching before you arrive"
+        ]
       }
     ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: 'AUD $1,500-3,000',
-        description: 'Monthly rent in major cities'
-      },
-      {
-        category: 'Groceries',
-        cost: 'AUD $400-600',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: 'AUD $150-200',
-        description: 'Public transport monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: 'AUD $200-300',
-        description: 'Electricity, gas, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Medicare Healthcare',
-        description: 'Universal healthcare system providing free or subsidized medical services.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Beach Lifestyle',
-        description: 'World-famous beaches and outdoor lifestyle with year-round sunshine.',
-        icon: Waves,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Strong Economy',
-        description: 'Robust economy with high wages and excellent job opportunities.',
-        icon: TrendingUp,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Multicultural Society',
-        description: 'Diverse, welcoming communities from around the world.',
-        icon: Globe,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Work-Life Balance',
-        description: 'Strong emphasis on work-life balance with generous leave policies.',
-        icon: Sun,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Education Excellence',
-        description: 'World-renowned universities and education system.',
-        icon: GraduationCap,
-        color: 'text-cyan-400'
-      }
-    ],
-    heroTitle: 'Live the Australian Dream',
-    heroSubtitle: 'Discover endless opportunities, stunning landscapes, and a laid-back lifestyle in the land down under.',
-    ctaTitle: 'Ready to Make Australia Home?',
-    ctaDescription: 'Start your Australian immigration journey with expert guidance and personalized support from our licensed migration agents.',
-    phoneNumber: '+61-1800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-blue-900/20 via-neutral-900 to-green-800/20',
-    primaryColor: 'blue',
-    secondaryColor: 'green'
+    resources: {
+      documents: [
+        {
+          name: "Canada Immigration Guide",
+          type: "PDF",
+          size: "3.1 MB",
+          downloadUrl: "/downloads/canada-immigration-guide.pdf"
+        },
+        {
+          name: "Express Entry Calculator",
+          type: "Excel",
+          size: "450 KB",
+          downloadUrl: "/downloads/crs-calculator.xlsx"
+        },
+        {
+          name: "Provincial Program Comparison",
+          type: "PDF",
+          size: "1.8 MB",
+          downloadUrl: "/downloads/pnp-comparison.pdf"
+        }
+      ],
+      videos: [
+        {
+          title: "Express Entry Process Explained",
+          duration: "18:45",
+          thumbnail: "/images/video-thumbnails/ee-process.jpg",
+          url: "/videos/express-entry-process.mp4"
+        },
+        {
+          title: "Provincial Nominee Programs Deep Dive",
+          duration: "25:30",
+          thumbnail: "/images/video-thumbnails/pnp-deep-dive.jpg",
+          url: "/videos/pnp-deep-dive.mp4"
+        },
+        {
+          title: "Settlement in Canada Success Stories",
+          duration: "20:15",
+          thumbnail: "/images/video-thumbnails/canada-settlement.jpg",
+          url: "/videos/canada-settlement-stories.mp4"
+        }
+      ],
+      checklists: [
+        {
+          name: "Pre-Arrival Checklist",
+          items: [
+            "Valid passport (6+ months)",
+            "COPR (Confirmation of Permanent Residence)",
+            "Flight bookings",
+            "Quarantine planning (if required)",
+            "Accommodation arrangements",
+            "Bank account setup",
+            "SIN (Social Insurance Number) application",
+            "Health card application",
+            "Driver's license conversion research",
+            "Weather-appropriate clothing"
+          ]
+        },
+        {
+          name: "Document Collection Checklist",
+          items: [
+            "Educational Credential Assessment",
+            "Language test results",
+            "Work experience letters",
+            "Police certificates",
+            "Medical examination results",
+            "Proof of funds",
+            "Identity documents",
+            "Marriage certificate (if applicable)",
+            "Children's birth certificates (if applicable)",
+            "Digital photos meeting specifications"
+          ]
+        }
+      ]
+    }
   },
-
-  usa: {
-    name: 'United States',
-    flag: '🇺🇸',
-    flagEmoji: '🦅',
-    stats: {
-      population: '331M',
-      gdpPerCapita: '$70,249',
-      lifeQuality: '#17 Global',
-      languages: ['English'],
-      currency: 'USD',
-      timezone: 'UTC-5 to UTC-10',
-      capital: 'Washington D.C.',
-      immigrantsPerYear: '1,000,000+',
-      averageSalary: '$75,000',
-      unemploymentRate: '3.7%',
-      costOfLiving: '25% above global avg',
-      successRate: '65%'
+  {
+    name: "Germany",
+    slug: "germany",
+    capital: "Berlin",
+    population: "83.2 million",
+    language: "German",
+    currency: "Euro (EUR)",
+    timezone: "Central European Time (UTC+1)",
+    flag: "🇩🇪",
+    description: "Germany offers excellent education, strong economy, and high quality of life with a rich cultural heritage.",
+    immigrationInfo: {
+      title: "German Immigration Options",
+      description: "Germany provides various visa options for skilled workers, students, and families, including the Blue Card for highly skilled professionals.",
+      visaTypes: [
+        {
+          type: "EU Blue Card",
+          description: "For highly skilled professionals with a university degree and job offer",
+          requirements: ["University degree", "Job offer with minimum salary (€58,400)", "Health insurance"],
+          processingTime: "4-8 weeks",
+          cost: "EUR 140"
+        },
+        {
+          type: "Job Seeker Visa",
+          description: "For qualified professionals seeking employment in Germany",
+          requirements: ["Recognized university degree", "Sufficient funds", "Health insurance"],
+          processingTime: "6-12 weeks",
+          cost: "EUR 75"
+        },
+        {
+          type: "Student Visa",
+          description: "For international students admitted to German universities",
+          requirements: ["University admission", "Blocked account (€11,208)", "Health insurance", "Language proficiency"],
+          processingTime: "6-12 weeks",
+          cost: "EUR 75"
+        }
+      ]
     },
-    immigrationPrograms: [
-      {
-        id: 'eb1-extraordinary',
-        name: 'EB-1 Extraordinary Ability',
-        category: 'Employment-Based',
-        type: 'work',
-        description: 'For individuals with extraordinary ability in sciences, arts, education, business, or athletics.',
-        processingTime: '8-12 months',
-        successRate: 88,
-        minPoints: null,
-        price: '$2,500',
-        eligibility: [
-          'Extraordinary ability in your field',
-          'National or international recognition',
-          'Evidence of sustained acclaim',
-          'Coming to continue work in area of expertise',
-          'No job offer required'
+    livingInfo: {
+      costOfLiving: "EUR 800-1,500 per month for a single person",
+      healthcare: "Statutory health insurance system with excellent coverage",
+      education: "Free public education and world-class universities",
+      housing: "Reasonable compared to other major European cities",
+      transportation: "Excellent public transport system nationwide"
+    },
+    cultureInfo: {
+      climate: "Temperate climate with four distinct seasons",
+      cuisine: "Traditional German cuisine with regional specialties",
+      traditions: ["Oktoberfest", "Christmas markets", "Karneval", "Easter celebrations"],
+      festivals: ["Berlin International Film Festival", "Bayreuth Festival", "Rhine in Flames", "Wurstmarkt"]
+    },
+    premiumFeatures: {
+      aiAssessment: {
+        available: true,
+        features: [
+          "Blue Card eligibility assessment",
+          "Salary requirement verification",
+          "Document checklist generation",
+          "Timeline estimation",
+          "Success probability analysis"
+        ]
+      },
+      expertConsultation: {
+        available: true,
+        consultationTypes: [
+          "Blue Card strategy consultation",
+          "Job search guidance",
+          "Document review consultation",
+          "Interview preparation",
+          "Settlement planning session"
         ],
+        pricing: {
+          initial: "EUR 100",
+          followUp: "EUR 50"
+        }
+      },
+      documentReview: {
+        available: true,
+        services: [
+          "Complete application review",
+          "Document verification",
+          "Translation services",
+          "Form filling assistance",
+          "Quality assurance check"
+        ],
+        turnaroundTime: "48-72 hours"
+      },
+      priorityProcessing: {
+        available: true,
         benefits: [
-          'No job offer required',
-          'Self-petition allowed',
-          'Permanent residence for family',
-          'Work anywhere in the US',
-          'Path to US citizenship'
-        ],
-        steps: [
-          'Gather evidence of extraordinary ability',
-          'File I-140 petition',
-          'Wait for petition approval',
-          'File I-485 or consular processing',
-          'Attend interview if required',
-          'Receive green card'
-        ],
-        icon: Star,
-        color: 'from-yellow-500 to-orange-600',
-        bgGlow: 'shadow-yellow-500/25',
-        popular: true
+          "Priority queue access",
+          "Dedicated case manager",
+          "Faster response times",
+          "Expedited document processing",
+          "Premium support channel"
+        ]
+      },
+      exclusiveContent: {
+        available: true,
+        contentTypes: [
+          "Blue Card application guide",
+          "Job search strategies",
+          "Sample application forms",
+          "Interview preparation guides",
+          "Settlement resources"
+        ]
+      }
+    },
+    successStories: [
+      {
+        name: "Ana Silva",
+        nationality: "Brazilian",
+        visaType: "EU Blue Card",
+        processingTime: "6 weeks",
+        testimonial: "The AI assessment confirmed my Blue Card eligibility and the expert consultation helped me negotiate the right salary. Excellent service!",
+        rating: 5
       },
       {
-        id: 'h1b-specialty',
-        name: 'H-1B Specialty Occupation',
-        category: 'Temporary Work',
-        type: 'work',
-        description: 'For professionals in specialty occupations requiring theoretical and practical application of specialized knowledge.',
-        processingTime: '3-6 months',
-        successRate: 72,
-        minPoints: null,
-        price: '$1,710',
-        eligibility: [
-          'Bachelor\'s degree or equivalent',
-          'Job offer from US employer',
-          'Specialty occupation position',
-          'Employer-employee relationship',
-          'Prevailing wage requirements'
-        ],
-        benefits: [
-          'Work in the United States',
-          'Dual intent visa',
-          'Bring spouse and children',
-          'Path to permanent residence',
-          'Renewable up to 6 years'
-        ],
-        steps: [
-          'Employer files Labor Condition Application',
-          'Employer submits H-1B petition',
-          'Wait for lottery selection (if applicable)',
-          'Petition processing and approval',
-          'Apply for visa at consulate',
-          'Enter US and begin work'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-purple-600',
-        bgGlow: 'shadow-blue-500/25'
+        name: "David Kim",
+        nationality: "South Korean",
+        visaType: "Job Seeker Visa",
+        processingTime: "8 weeks",
+        testimonial: "Document review service was thorough and professional. They helped me prepare a strong application that got approved quickly.",
+        rating: 5
       },
       {
-        id: 'f1-student',
-        name: 'F-1 Student Visa',
-        category: 'Academic Study',
-        type: 'study',
-        description: 'For full-time students enrolled in academic programs at US colleges and universities.',
-        processingTime: '2-8 weeks',
-        successRate: 78,
-        minPoints: null,
-        price: '$350',
-        eligibility: [
-          'Acceptance at SEVP-approved school',
-          'Full-time enrollment',
-          'Financial support proof',
-          'Ties to home country',
-          'English proficiency'
-        ],
-        benefits: [
-          'Study at top US universities',
-          'On-campus work authorization',
-          'Optional Practical Training (OPT)',
-          'STEM extension available',
-          'Path to work visas'
-        ],
-        steps: [
-          'Apply and get accepted to US school',
-          'Receive Form I-20',
-          'Pay SEVIS fee',
-          'Complete DS-160 application',
-          'Schedule visa interview',
-          'Attend interview and receive visa'
-        ],
-        icon: GraduationCap,
-        color: 'from-green-500 to-blue-600',
-        bgGlow: 'shadow-green-500/25'
+        name: "Lisa Mueller",
+        nationality: "American",
+        visaType: "Student Visa",
+        processingTime: "10 weeks",
+        testimonial: "Expert guidance on the blocked account and health insurance requirements was invaluable. Made the process much easier.",
+        rating: 5
       }
     ],
-    provinces: [
+    expertTips: [
       {
-        name: 'California',
-        capital: 'Sacramento',
-        population: '39.5M',
-        flag: '🌴',
-        opportunities: 'Tech, entertainment, agriculture, aerospace'
+        category: "Blue Card Success",
+        tips: [
+          "Ensure your salary meets the minimum threshold (€58,400 in 2024)",
+          "Get your university degree recognized early",
+          "Start job searching before you arrive in Germany",
+          "Learn basic German for daily life integration",
+          "Consider cities with lower cost of living initially"
+        ]
       },
       {
-        name: 'New York',
-        capital: 'Albany',
-        population: '19.8M',
-        flag: '🗽',
-        opportunities: 'Finance, media, real estate, fashion'
+        category: "Application Preparation",
+        tips: [
+          "Book embassy appointments well in advance",
+          "Prepare all documents with certified translations",
+          "Show proof of health insurance coverage",
+          "Demonstrate sufficient funds for job seeker visa",
+          "Research your target city and housing options"
+        ]
       },
       {
-        name: 'Texas',
-        capital: 'Austin',
-        population: '29.1M',
-        flag: '🤠',
-        opportunities: 'Energy, tech, aerospace, agriculture'
-      },
-      {
-        name: 'Florida',
-        capital: 'Tallahassee',
-        population: '21.5M',
-        flag: '🏖️',
-        opportunities: 'Tourism, aerospace, agriculture, international trade'
+        category: "Settlement Integration",
+        tips: [
+          "Register your address within 2 weeks of arrival",
+          "Apply for residence permit immediately",
+          "Open a German bank account",
+          "Get statutory health insurance",
+          "Start German language courses early"
+        ]
       }
     ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: '$1,200-4,000',
-        description: 'Monthly rent varies significantly by location'
-      },
-      {
-        category: 'Groceries',
-        cost: '$300-500',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: '$100-200',
-        description: 'Public transit or car expenses'
-      },
-      {
-        category: 'Healthcare',
-        cost: '$300-800',
-        description: 'Health insurance monthly premium'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Economic Opportunities',
-        description: 'World\'s largest economy with unparalleled business and career opportunities.',
-        icon: TrendingUp,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Innovation Hub',
-        description: 'Leading center for technology, research, and entrepreneurship.',
-        icon: Lightbulb,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Educational Excellence',
-        description: 'Home to world\'s top universities and research institutions.',
-        icon: GraduationCap,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Cultural Diversity',
-        description: 'Melting pot of cultures with opportunities for everyone.',
-        icon: Globe,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Geographic Diversity',
-        description: 'From beaches to mountains, deserts to forests - every landscape imaginable.',
-        icon: Mountain,
-        color: 'text-cyan-400'
-      },
-      {
-        title: 'Freedom & Rights',
-        description: 'Strong constitutional protections and individual freedoms.',
-        icon: Shield,
-        color: 'text-red-400'
-      }
-    ],
-    heroTitle: 'Pursue the American Dream',
-    heroSubtitle: 'Unlock unlimited opportunities in the world\'s most dynamic economy and diverse society.',
-    ctaTitle: 'Ready to Start Your American Journey?',
-    ctaDescription: 'Navigate the complex US immigration system with expert guidance and maximize your chances of success.',
-    phoneNumber: '+1-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-blue-900/20 via-neutral-900 to-red-800/20',
-    primaryColor: 'blue',
-    secondaryColor: 'red'
+    resources: {
+      documents: [
+        {
+          name: "Germany Immigration Guide",
+          type: "PDF",
+          size: "2.8 MB",
+          downloadUrl: "/downloads/germany-immigration-guide.pdf"
+        },
+        {
+          name: "Blue Card Application Checklist",
+          type: "PDF",
+          size: "1.1 MB",
+          downloadUrl: "/downloads/blue-card-checklist.pdf"
+        },
+        {
+          name: "Document Translation Guide",
+          type: "PDF",
+          size: "650 KB",
+          downloadUrl: "/downloads/translation-guide.pdf"
+        }
+      ],
+      videos: [
+        {
+          title: "EU Blue Card Process Explained",
+          duration: "16:20",
+          thumbnail: "/images/video-thumbnails/blue-card-process.jpg",
+          url: "/videos/blue-card-process.mp4"
+        },
+        {
+          title: "Job Search in Germany",
+          duration: "19:45",
+          thumbnail: "/images/video-thumbnails/germany-job-search.jpg",
+          url: "/videos/germany-job-search.mp4"
+        },
+        {
+          title: "German Culture and Integration",
+          duration: "24:15",
+          thumbnail: "/images/video-thumbnails/german-culture.jpg",
+          url: "/videos/german-culture-integration.mp4"
+        }
+      ],
+      checklists: [
+        {
+          name: "Pre-Departure Checklist",
+          items: [
+            "Valid passport (6+ months)",
+            "Visa approval notice",
+            "Flight bookings",
+            "Accommodation arrangements",
+            "Health insurance proof",
+            "Bank account research",
+            "Anmeldung appointment booking",
+            "German language app download",
+            "Weather-appropriate clothing",
+            "Emergency contacts list"
+          ]
+        },
+        {
+          name: "Document Preparation Checklist",
+          items: [
+            "University degree certificate",
+            "Transcripts and academic records",
+            "Work experience certificates",
+            "Job offer letter (if applicable)",
+            "Police clearance certificates",
+            "Medical examination results",
+            "Proof of funds",
+            "Passport photos (biometric)",
+            "Health insurance documentation",
+            "Translation of documents (if needed)"
+          ]
+        }
+      ]
+    }
   },
-
-  uk: {
-    name: 'United Kingdom',
-    flag: '🇬🇧',
-    flagEmoji: '👑',
-    stats: {
-      population: '67.3M',
-      gdpPerCapita: '$46,344',
-      lifeQuality: '#13 Global',
-      languages: ['English'],
-      currency: 'GBP',
-      timezone: 'UTC+0 to UTC+1',
-      capital: 'London',
-      immigrantsPerYear: '300,000+',
-      averageSalary: '£35,000',
-      unemploymentRate: '3.8%',
-      costOfLiving: '18% above global avg',
-      successRate: '75%'
+  {
+    name: "New Zealand",
+    slug: "new-zealand",
+    capital: "Wellington",
+    population: "5.1 million",
+    language: "English, Māori, New Zealand Sign Language",
+    currency: "New Zealand Dollar (NZD)",
+    timezone: "Multiple timezones (UTC+12 to UTC+13)",
+    flag: "🇳🇿",
+    description: "New Zealand offers stunning natural beauty, friendly people, and excellent work-life balance with strong immigration opportunities.",
+    immigrationInfo: {
+      title: "New Zealand Immigration Pathways",
+      description: "New Zealand provides skilled migrant, work, and family categories for immigration with a points-based system.",
+      visaTypes: [
+        {
+          type: "Skilled Migrant Category",
+          description: "Points-based residence visa for skilled workers",
+          requirements: ["Age under 55", "Skills and qualifications", "Work experience", "English proficiency", "160+ points"],
+          processingTime: "8-18 months",
+          cost: "NZD 2,710"
+        },
+        {
+          type: "Essential Skills Work Visa",
+          description: "For workers with job offers in skill shortage areas",
+          requirements: ["Job offer", "Relevant qualifications/experience", "Employer accreditation (if required)"],
+          processingTime: "2-6 months",
+          cost: "NZD 635"
+        },
+        {
+          type: "Partner of a New Zealander Visa",
+          description: "For partners of New Zealand citizens or residents",
+          requirements: ["Genuine relationship proof", "Living together requirements", "Health and character checks"],
+          processingTime: "12-18 months",
+          cost: "NZD 1,850"
+        }
+      ]
     },
-    immigrationPrograms: [
-      {
-        id: 'skilled-worker',
-        name: 'Skilled Worker Visa',
-        category: 'Points-Based System',
-        type: 'work',
-        description: 'For skilled workers with a job offer from a UK employer with a valid sponsor license.',
-        processingTime: '3-8 weeks',
-        successRate: 85,
-        minPoints: 70,
-        price: '£1,420',
-        eligibility: [
-          'Job offer from licensed UK sponsor',
-          'Job at appropriate skill level',
-          'English language requirement',
-          'Minimum salary threshold',
-          'Maintenance funds requirement'
-        ],
-        benefits: [
-          'Work in the UK for up to 5 years',
-          'Bring family members',
-          'Apply for settlement after 5 years',
-          'Access to NHS healthcare',
-          'Path to British citizenship'
-        ],
-        steps: [
-          'Secure job offer from UK sponsor',
-          'Employer issues Certificate of Sponsorship',
-          'Complete online application',
-          'Book and attend biometric appointment',
-          'Provide supporting documents',
-          'Receive decision and visa'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-red-600',
-        bgGlow: 'shadow-blue-500/25',
-        popular: true
-      },
-      {
-        id: 'global-talent',
-        name: 'Global Talent Visa',
-        category: 'Exceptional Talent',
-        type: 'work',
-        description: 'For leaders or potential leaders in academia, research, arts, culture, or digital technology.',
-        processingTime: '8-12 weeks',
-        successRate: 78,
-        minPoints: null,
-        price: '£716',
-        eligibility: [
-          'Exceptional talent or promise in field',
-          'Endorsement from recognized body',
-          'Evidence of achievements',
-          'No job offer required',
-          'Maintenance funds requirement'
-        ],
-        benefits: [
-          'No job offer required',
-          'Work for any employer',
-          'Bring family members',
-          'Fast track to settlement',
-          'Path to British citizenship'
-        ],
-        steps: [
-          'Apply for endorsement',
-          'Gather evidence of talent',
-          'Submit visa application',
-          'Attend biometric appointment',
-          'Provide supporting documents',
-          'Receive visa decision'
-        ],
-        icon: Star,
-        color: 'from-purple-500 to-pink-600',
-        bgGlow: 'shadow-purple-500/25'
-      },
-      {
-        id: 'student-visa',
-        name: 'Student Visa',
-        category: 'Education Route',
-        type: 'study',
-        description: 'For students aged 16 or over who want to study at a higher education provider in the UK.',
-        processingTime: '3-6 weeks',
-        successRate: 82,
-        minPoints: null,
-        price: '£363',
-        eligibility: [
-          'Unconditional offer from licensed sponsor',
-          'English language requirement',
-          'Financial requirement met',
-          'Genuine student requirement',
-          'Academic progression requirement'
-        ],
-        benefits: [
-          'Study at world-class institutions',
-          'Work up to 20 hours per week',
-          'Bring dependents (certain courses)',
-          'Graduate route available',
-          'Path to work visas'
-        ],
-        steps: [
-          'Receive offer from UK institution',
-          'Get Confirmation of Acceptance',
-          'Complete online application',
-          'Pay visa fee and healthcare surcharge',
-          'Attend biometric appointment',
-          'Receive visa decision'
-        ],
-        icon: GraduationCap,
-        color: 'from-green-500 to-blue-600',
-        bgGlow: 'shadow-green-500/25'
-      }
-    ],
-    provinces: [
-      {
-        name: 'England',
-        capital: 'London',
-        population: '56.3M',
-        flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-        opportunities: 'Finance, tech, creative industries, manufacturing'
-      },
-      {
-        name: 'Scotland',
-        capital: 'Edinburgh',
-        population: '5.5M',
-        flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
-        opportunities: 'Energy, whisky, tourism, life sciences'
-      },
-      {
-        name: 'Wales',
-        capital: 'Cardiff',
-        population: '3.1M',
-        flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
-        opportunities: 'Manufacturing, agriculture, tourism'
-      },
-      {
-        name: 'Northern Ireland',
-        capital: 'Belfast',
-        population: '1.9M',
-        flag: '🍀',
-        opportunities: 'Agriculture, manufacturing, services'
-      }
-    ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: '£800-2,500',
-        description: 'Monthly rent varies by region'
-      },
-      {
-        category: 'Groceries',
-        cost: '£200-350',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: '£60-150',
-        description: 'Public transport monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: '£100-200',
-        description: 'Gas, electricity, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'NHS Healthcare',
-        description: 'Free healthcare at the point of use through the National Health Service.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Rich History',
-        description: 'Immerse yourself in centuries of history, culture, and tradition.',
-        icon: Building,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Global Gateway',
-        description: 'Perfect location for accessing Europe and global markets.',
-        icon: Globe,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Education Heritage',
-        description: 'Home to some of the world\'s oldest and most prestigious universities.',
-        icon: GraduationCap,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Work-Life Balance',
-        description: 'Strong employment rights and generous holiday allowances.',
-        icon: Shield,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Cultural Diversity',
-        description: 'Multicultural society with vibrant communities from around the world.',
-        icon: Star,
-        color: 'text-cyan-400'
-      }
-    ],
-    heroTitle: 'Make Britain Your Home',
-    heroSubtitle: 'Experience rich history, world-class education, and endless opportunities in the heart of Europe.',
-    ctaTitle: 'Ready to Begin Your UK Journey?',
-    ctaDescription: 'Navigate the UK immigration system with confidence and expert support from our qualified advisors.',
-    phoneNumber: '+44-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-blue-900/20 via-neutral-900 to-red-800/20',
-    primaryColor: 'blue',
-    secondaryColor: 'red'
-  },
-
-  germany: {
-    name: 'Germany',
-    flag: '🇩🇪',
-    flagEmoji: '🍺',
-    stats: {
-      population: '83.2M',
-      gdpPerCapita: '$53,259',
-      lifeQuality: '#7 Global',
-      languages: ['German'],
-      currency: 'EUR',
-      timezone: 'UTC+1 to UTC+2',
-      capital: 'Berlin',
-      immigrantsPerYear: '400,000+',
-      averageSalary: '€50,000',
-      unemploymentRate: '3.1%',
-      costOfLiving: '10% above global avg',
-      successRate: '80%'
+    livingInfo: {
+      costOfLiving: "NZD 2,000-3,500 per month for a single person",
+      healthcare: "Public healthcare system with additional private options",
+      education: "High-quality education system with world-class universities",
+      housing: "Expensive in Auckland, more affordable in other cities",
+      transportation: "Good public transport in major cities, car common in rural areas"
     },
-    immigrationPrograms: [
-      {
-        id: 'eu-blue-card',
-        name: 'EU Blue Card',
-        category: 'Skilled Professional',
-        type: 'work',
-        description: 'For highly qualified professionals with university degrees and job offers in Germany.',
-        processingTime: '2-3 months',
-        successRate: 88,
-        minPoints: null,
-        price: '€100',
-        eligibility: [
-          'University degree or equivalent',
-          'Job offer with minimum salary',
-          'Employment contract',
-          'Health insurance coverage',
-          'Clean criminal record'
-        ],
-        benefits: [
-          'Work and live in Germany',
-          'Bring family members',
-          'Permanent residence after 21-33 months',
-          'Travel within EU',
-          'Path to German citizenship'
-        ],
-        steps: [
-          'Secure job offer in Germany',
-          'Gather required documents',
-          'Apply at German consulate',
-          'Attend visa interview',
-          'Receive Blue Card',
-          'Register in Germany'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-yellow-600',
-        bgGlow: 'shadow-blue-500/25',
-        popular: true
-      },
-      {
-        id: 'job-seeker-visa',
-        name: 'Job Seeker Visa',
-        category: 'Job Search',
-        type: 'work',
-        description: 'For qualified professionals to search for employment in Germany for up to 6 months.',
-        processingTime: '4-6 weeks',
-        successRate: 75,
-        minPoints: null,
-        price: '€75',
-        eligibility: [
-          'University degree recognized in Germany',
-          'Minimum 5 years work experience',
-          'Proof of financial resources',
-          'Health insurance coverage',
-          'Basic German language skills preferred'
-        ],
-        benefits: [
-          'Search for jobs in Germany',
-          '6-month stay period',
-          'Convert to work visa',
-          'No job offer required initially',
-          'Explore German job market'
-        ],
-        steps: [
-          'Credential recognition process',
-          'Gather financial proof',
-          'Apply at German consulate',
-          'Attend visa interview',
-          'Receive job seeker visa',
-          'Travel to Germany and job search'
-        ],
-        icon: MapPin,
-        color: 'from-green-500 to-blue-600',
-        bgGlow: 'shadow-green-500/25'
-      },
-      {
-        id: 'student-visa',
-        name: 'Student Visa',
-        category: 'Higher Education',
-        type: 'study',
-        description: 'For international students pursuing higher education at German universities.',
-        processingTime: '6-12 weeks',
-        successRate: 85,
-        minPoints: null,
-        price: '€75',
-        eligibility: [
-          'Admission to German university',
-          'Proof of financial resources',
-          'Health insurance coverage',
-          'German language proficiency',
-          'Academic qualifications'
-        ],
-        benefits: [
-          'Study at top German universities',
-          'Work 120 full days per year',
-          'Low or no tuition fees',
-          'Post-study work opportunities',
-          'Path to permanent residence'
-        ],
-        steps: [
-          'Apply to German university',
-          'Receive admission letter',
-          'Prove financial resources',
-          'Apply for student visa',
-          'Attend visa interview',
-          'Travel to Germany for studies'
-        ],
-        icon: GraduationCap,
-        color: 'from-purple-500 to-red-600',
-        bgGlow: 'shadow-purple-500/25'
-      }
-    ],
-    provinces: [
-      {
-        name: 'Bavaria',
-        capital: 'Munich',
-        population: '13.1M',
-        flag: '🏔️',
-        opportunities: 'Automotive, technology, aerospace, tourism'
-      },
-      {
-        name: 'North Rhine-Westphalia',
-        capital: 'Düsseldorf',
-        population: '17.9M',
-        flag: '🏭',
-        opportunities: 'Industry, energy, logistics, media'
-      },
-      {
-        name: 'Baden-Württemberg',
-        capital: 'Stuttgart',
-        population: '11.1M',
-        flag: '🚗',
-        opportunities: 'Automotive, engineering, IT, research'
-      },
-      {
-        name: 'Berlin',
-        capital: 'Berlin',
-        population: '3.7M',
-        flag: '🏛️',
-        opportunities: 'Startups, government, culture, tech'
-      }
-    ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: '€600-1,500',
-        description: 'Monthly rent varies by city'
-      },
-      {
-        category: 'Groceries',
-        cost: '€200-300',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: '€70-100',
-        description: 'Public transport monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: '€150-250',
-        description: 'Heating, electricity, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Social Security',
-        description: 'Comprehensive social security system including healthcare and unemployment benefits.',
-        icon: Shield,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Work-Life Balance',
-        description: 'Strong labor laws ensuring fair working conditions and generous vacation time.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Innovation Hub',
-        description: 'Leading center for engineering, automotive, and renewable energy industries.',
-        icon: Lightbulb,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Central Location',
-        description: 'Perfect location in the heart of Europe for travel and business.',
-        icon: MapPin,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Quality Education',
-        description: 'World-class universities with low or no tuition fees.',
-        icon: GraduationCap,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Environmental Leader',
-        description: 'Pioneer in renewable energy and environmental sustainability.',
-        icon: TreePine,
-        color: 'text-cyan-400'
-      }
-    ],
-    heroTitle: 'Discover Opportunities in Germany',
-    heroSubtitle: 'Experience Europe\'s economic powerhouse with excellent work-life balance, innovation, and quality of life.',
-    ctaTitle: 'Ready to Start Your German Adventure?',
-    ctaDescription: 'Navigate German immigration requirements with expert guidance and start your European journey today.',
-    phoneNumber: '+49-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-red-900/20 via-neutral-900 to-yellow-800/20',
-    primaryColor: 'red',
-    secondaryColor: 'yellow'
-  },
-
-  newzealand: {
-    name: 'New Zealand',
-    flag: '🇳🇿',
-    flagEmoji: '🥝',
-    stats: {
-      population: '5.1M',
-      gdpPerCapita: '$48,781',
-      lifeQuality: '#2 Global',
-      languages: ['English', 'Māori'],
-      currency: 'NZD',
-      timezone: 'UTC+12 to UTC+13',
-      capital: 'Wellington',
-      immigrantsPerYear: '50,000+',
-      averageSalary: '$65,000',
-      unemploymentRate: '3.4%',
-      costOfLiving: '12% above global avg',
-      successRate: '78%'
+    cultureInfo: {
+      climate: "Temperate maritime climate, mild temperatures year-round",
+      cuisine: "Fresh seafood, lamb, and fusion cuisine with Māori influences",
+      traditions: ["Waitangi Day", "ANZAC Day", "Matariki", "Christmas BBQs"],
+      festivals: ["New Zealand Festival", "Wellington Jazz Festival", "Auckland Arts Festival", "Queenstown Winter Festival"]
     },
-    immigrationPrograms: [
-      {
-        id: 'skilled-migrant',
-        name: 'Skilled Migrant Category',
-        category: 'Points System',
-        type: 'work',
-        description: 'For skilled workers who want to live and work in New Zealand permanently.',
-        processingTime: '6-12 months',
-        successRate: 82,
-        minPoints: 160,
-        price: 'NZD $4,290',
-        eligibility: [
-          'Age 55 or under',
-          'English language proficiency',
-          'Good health and character',
-          'Skilled employment or job offer',
-          'Qualifications recognized in NZ'
+    premiumFeatures: {
+      aiAssessment: {
+        available: true,
+        features: [
+          "Points-based eligibility assessment",
+          "Skilled occupation list matching",
+          "Document checklist generation",
+          "Timeline estimation",
+          "Success probability analysis"
+        ]
+      },
+      expertConsultation: {
+        available: true,
+        consultationTypes: [
+          "Skilled migrant consultation",
+          "Essential skills visa guidance",
+          "Document review consultation",
+          "Interview preparation",
+          "Settlement planning session"
         ],
+        pricing: {
+          initial: "NZD 130",
+          followUp: "NZD 65"
+        }
+      },
+      documentReview: {
+        available: true,
+        services: [
+          "Complete application review",
+          "Document verification",
+          "Translation services",
+          "Form filling assistance",
+          "Quality assurance check"
+        ],
+        turnaroundTime: "48-72 hours"
+      },
+      priorityProcessing: {
+        available: true,
         benefits: [
-          'Live and work anywhere in NZ',
-          'Include partner and children',
-          'Access to public healthcare',
-          'Path to NZ citizenship',
-          'Travel freely to Australia'
-        ],
-        steps: [
-          'Submit Expression of Interest',
-          'Receive Invitation to Apply',
-          'Lodge residence application',
-          'Medical and police checks',
-          'Interview if required',
-          'Receive residence visa'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-green-600',
-        bgGlow: 'shadow-blue-500/25',
-        popular: true
+          "Priority queue access",
+          "Dedicated case manager",
+          "Faster response times",
+          "Expedited document processing",
+          "Premium support channel"
+        ]
       },
-      {
-        id: 'work-to-residence',
-        name: 'Work to Residence',
-        category: 'Employment Pathway',
-        type: 'work',
-        description: 'For skilled workers with job offers in areas of skill shortage or growth.',
-        processingTime: '4-8 months',
-        successRate: 85,
-        minPoints: null,
-        price: 'NZD $3,310',
-        eligibility: [
-          'Job offer in eligible occupation',
-          'Relevant qualifications and experience',
-          'English language requirement',
-          'Good health and character',
-          'Meet specific category requirements'
-        ],
-        benefits: [
-          'Work visa leading to residence',
-          'Bring family members',
-          'Path to permanent residence',
-          'Access to public services',
-          'Work for specific employer initially'
-        ],
-        steps: [
-          'Secure eligible job offer',
-          'Apply for work visa',
-          'Work in NZ for required period',
-          'Apply for residence',
-          'Meet residence requirements',
-          'Receive permanent residence'
-        ],
-        icon: Building,
-        color: 'from-green-500 to-blue-600',
-        bgGlow: 'shadow-green-500/25'
-      },
-      {
-        id: 'student-visa',
-        name: 'Student Visa',
-        category: 'Education Pathway',
-        type: 'study',
-        description: 'Study at New Zealand\'s world-class institutions with work rights and post-study opportunities.',
-        processingTime: '4-6 weeks',
-        successRate: 88,
-        minPoints: null,
-        price: 'NZD $375',
-        eligibility: [
-          'Offer of place at approved institution',
-          'Evidence of funds for study and living',
-          'English language proficiency',
-          'Good health and character',
-          'Genuine intention to study'
-        ],
-        benefits: [
-          'Study at quality institutions',
-          'Work up to 20 hours per week',
-          'Post-study work visa eligible',
-          'Bring partner and children',
-          'Path to residence'
-        ],
-        steps: [
-          'Apply to NZ education provider',
-          'Receive offer of place',
-          'Apply for student visa',
-          'Provide required documents',
-          'Attend interview if required',
-          'Receive visa and travel to NZ'
-        ],
-        icon: GraduationCap,
-        color: 'from-purple-500 to-pink-600',
-        bgGlow: 'shadow-purple-500/25'
+      exclusiveContent: {
+        available: true,
+        contentTypes: [
+          "Skilled migrant guides",
+          "Essential skills resources",
+          "Sample application forms",
+          "Interview preparation",
+          "Settlement checklists"
+        ]
       }
-    ],
-    provinces: [
-      {
-        name: 'Auckland',
-        capital: 'Auckland',
-        population: '1.7M',
-        flag: '🌆',
-        opportunities: 'Finance, tech, tourism, education'
-      },
-      {
-        name: 'Canterbury',
-        capital: 'Christchurch',
-        population: '650K',
-        flag: '🏔️',
-        opportunities: 'Agriculture, manufacturing, tourism'
-      },
-      {
-        name: 'Wellington',
-        capital: 'Wellington',
-        population: '540K',
-        flag: '🏛️',
-        opportunities: 'Government, film, tech, creative industries'
-      },
-      {
-        name: 'Otago',
-        capital: 'Dunedin',
-        population: '240K',
-        flag: '🍷',
-        opportunities: 'Education, tourism, wine, agriculture'
-      }
-    ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: 'NZD $1,200-2,000',
-        description: 'Monthly rent in major cities'
-      },
-      {
-        category: 'Groceries',
-        cost: 'NZD $400-600',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: 'NZD $150-200',
-        description: 'Public transport monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: 'NZD $200-300',
-        description: 'Electricity, gas, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Natural Paradise',
-        description: 'Stunning landscapes from mountains to beaches, perfect for outdoor enthusiasts.',
-        icon: Mountain,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Work-Life Balance',
-        description: 'Relaxed lifestyle with emphasis on family time and outdoor activities.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Safety & Security',
-        description: 'One of the world\'s safest countries with low crime rates.',
-        icon: Shield,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Clean Environment',
-        description: 'Pristine environment with commitment to sustainability.',
-        icon: TreePine,
-        color: 'text-cyan-400'
-      },
-      {
-        title: 'Quality Healthcare',
-        description: 'Excellent public healthcare system for residents.',
-        icon: Heart,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Adventure Capital',
-        description: 'World-renowned for adventure sports and outdoor activities.',
-        icon: Mountain,
-        color: 'text-yellow-400'
-      }
-    ],
-    heroTitle: 'Live the Kiwi Dream',
-    heroSubtitle: 'Experience unparalleled natural beauty, work-life balance, and adventure in the world\'s most liveable country.',
-    ctaTitle: 'Ready to Call New Zealand Home?',
-    ctaDescription: 'Start your New Zealand immigration journey with expert guidance and personalized support.',
-    phoneNumber: '+64-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-green-900/20 via-neutral-900 to-blue-800/20',
-    primaryColor: 'green',
-    secondaryColor: 'blue'
-  },
-
-  uae: {
-    name: 'United Arab Emirates',
-    flag: '🇦🇪',
-    flagEmoji: '🏜️',
-    stats: {
-      population: '9.9M',
-      gdpPerCapita: '$43,103',
-      lifeQuality: '#31 Global',
-      languages: ['Arabic', 'English'],
-      currency: 'AED',
-      timezone: 'UTC+4',
-      capital: 'Abu Dhabi',
-      immigrantsPerYear: '200,000+',
-      averageSalary: '$55,000',
-      unemploymentRate: '2.4%',
-      costOfLiving: '5% above global avg',
-      successRate: '88%'
     },
-    immigrationPrograms: [
+    successStories: [
       {
-        id: 'golden-visa',
-        name: 'Golden Visa',
-        category: 'Long-term Residence',
-        type: 'investment',
-        description: 'Long-term residence visa for investors, entrepreneurs, and exceptional talents.',
-        processingTime: '2-4 weeks',
-        successRate: 92,
-        minPoints: null,
-        price: 'AED 2,000',
-        eligibility: [
-          'Investment of AED 2M+ in property/business',
-          'Exceptional talent in specific fields',
-          'Entrepreneurs with innovative projects',
-          'Outstanding students and graduates',
-          'Specialized doctors and scientists'
-        ],
-        benefits: [
-          '5-10 year renewable visa',
-          'No sponsor required',
-          'Include family members',
-          'Multiple entry visa',
-          'Work and study permissions'
-        ],
-        steps: [
-          'Meet eligibility criteria',
-          'Prepare required documents',
-          'Submit application online',
-          'Pay visa fees',
-          'Receive approval',
-          'Complete Emirates ID process'
-        ],
-        icon: Star,
-        color: 'from-yellow-500 to-orange-600',
-        bgGlow: 'shadow-yellow-500/25',
-        popular: true
+        name: "John Matthews",
+        nationality: "American",
+        visaType: "Skilled Migrant Category",
+        processingTime: "12 months",
+        testimonial: "The AI assessment helped me understand the points system and improve my score. Expert consultation was key to my successful application.",
+        rating: 5
       },
       {
-        id: 'employment-visa',
-        name: 'Employment Visa',
-        category: 'Work Permit',
-        type: 'work',
-        description: 'For professionals with job offers from UAE employers.',
-        processingTime: '2-3 weeks',
-        successRate: 85,
-        minPoints: null,
-        price: 'AED 3,000',
-        eligibility: [
-          'Job offer from UAE employer',
-          'Educational qualifications',
-          'Professional experience',
-          'Medical fitness certificate',
-          'No objection certificate'
-        ],
-        benefits: [
-          'Work in the UAE',
-          'Sponsor family members',
-          'Access to healthcare',
-          'Tax-free income',
-          'Career advancement opportunities'
-        ],
-        steps: [
-          'Secure job offer',
-          'Employer applies for work permit',
-          'Complete medical examination',
-          'Submit visa application',
-          'Receive entry permit',
-          'Complete residence visa process'
-        ],
-        icon: Briefcase,
-        color: 'from-blue-500 to-purple-600',
-        bgGlow: 'shadow-blue-500/25'
+        name: "Priya Sharma",
+        nationality: "Indian",
+        visaType: "Essential Skills Work Visa",
+        processingTime: "4 months",
+        testimonial: "Document review service was excellent. They helped me prepare a complete application that got approved without any issues.",
+        rating: 5
       },
       {
-        id: 'investor-visa',
-        name: 'Investor Visa',
-        category: 'Business Investment',
-        type: 'business',
-        description: 'For investors looking to establish or invest in UAE businesses.',
-        processingTime: '3-4 weeks',
-        successRate: 88,
-        minPoints: null,
-        price: 'AED 5,000',
-        eligibility: [
-          'Investment in UAE business',
-          'Business plan approval',
-          'Minimum capital requirements',
-          'Local partner (if required)',
-          'Trade license approval'
-        ],
-        benefits: [
-          'Establish business in UAE',
-          'Renewable residence visa',
-          'Sponsor employees and family',
-          'Access to UAE markets',
-          'Strategic location advantages'
-        ],
-        steps: [
-          'Develop business plan',
-          'Secure initial approvals',
-          'Register company',
-          'Apply for investor visa',
-          'Complete documentation',
-          'Receive residence visa'
-        ],
-        icon: Building,
-        color: 'from-green-500 to-teal-600',
-        bgGlow: 'shadow-green-500/25'
+        name: "Michael Brown",
+        nationality: "British",
+        visaType: "Partner Visa",
+        processingTime: "16 months",
+        testimonial: "Expert guidance through the partner visa process was invaluable. Professional service with great attention to detail.",
+        rating: 5
       }
     ],
-    provinces: [
+    expertTips: [
       {
-        name: 'Dubai',
-        capital: 'Dubai',
-        population: '3.4M',
-        flag: '🏙️',
-        opportunities: 'Finance, tourism, trade, real estate'
+        category: "Skilled Migrant Success",
+        tips: [
+          "Aim for 180+ points for competitive chances",
+          "Get your qualifications assessed early",
+          "Secure a skilled job offer for bonus points",
+          "Consider Auckland vs. other regions for points",
+          "Prepare for the English language requirements"
+        ]
       },
       {
-        name: 'Abu Dhabi',
-        capital: 'Abu Dhabi',
-        population: '1.5M',
-        flag: '🏛️',
-        opportunities: 'Oil & gas, government, culture, finance'
+        category: "Application Preparation",
+        tips: [
+          "Start document collection 6 months in advance",
+          "Get police certificates from all relevant countries",
+          "Ensure medical exams are done by panel physicians",
+          "Keep detailed records of work experience",
+          "Research skill shortage lists for job opportunities"
+        ]
       },
       {
-        name: 'Sharjah',
-        capital: 'Sharjah',
-        population: '1.4M',
-        flag: '🎨',
-        opportunities: 'Manufacturing, culture, education'
-      },
-      {
-        name: 'Ajman',
-        capital: 'Ajman',
-        population: '540K',
-        flag: '🏖️',
-        opportunities: 'Manufacturing, real estate, tourism'
+        category: "Settlement Success",
+        tips: [
+          "Research housing costs in your target city",
+          "Connect with local communities before arrival",
+          "Understand the cost of living differences",
+          "Learn about Kiwi culture and work environment",
+          "Set up banking and IRD number immediately"
+        ]
       }
     ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: 'AED 3,000-8,000',
-        description: 'Monthly rent varies by emirate'
-      },
-      {
-        category: 'Groceries',
-        cost: 'AED 800-1,200',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: 'AED 300-500',
-        description: 'Car lease or public transport'
-      },
-      {
-        category: 'Utilities',
-        cost: 'AED 200-400',
-        description: 'Electricity, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Tax-Free Income',
-        description: 'No personal income tax on salaries and wages.',
-        icon: DollarSign,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Strategic Location',
-        description: 'Gateway between East and West with excellent connectivity.',
-        icon: Globe,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Modern Infrastructure',
-        description: 'World-class infrastructure and smart city initiatives.',
-        icon: Building,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Cultural Diversity',
-        description: 'Multicultural society with people from 200+ nationalities.',
-        icon: Star,
-        color: 'text-yellow-400'
-      },
-      {
-        title: 'Business Hub',
-        description: 'Major business and financial center in the Middle East.',
-        icon: TrendingUp,
-        color: 'text-cyan-400'
-      },
-      {
-        title: 'Luxury Lifestyle',
-        description: 'High standard of living with world-class amenities.',
-        icon: Award,
-        color: 'text-red-400'
-      }
-    ],
-    heroTitle: 'Discover Opportunities in the UAE',
-    heroSubtitle: 'Experience tax-free living, world-class infrastructure, and unlimited opportunities in the heart of the Middle East.',
-    ctaTitle: 'Ready to Start Your UAE Journey?',
-    ctaDescription: 'Navigate UAE visa requirements with expert guidance and unlock your potential in this dynamic nation.',
-    phoneNumber: '+971-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-red-900/20 via-neutral-900 to-yellow-800/20',
-    primaryColor: 'red',
-    secondaryColor: 'yellow'
-  },
-
-  singapore: {
-    name: 'Singapore',
-    flag: '🇸🇬',
-    flagEmoji: '🦁',
-    stats: {
-      population: '5.9M',
-      gdpPerCapita: '$72,794',
-      lifeQuality: '#25 Global',
-      languages: ['English', 'Mandarin', 'Malay', 'Tamil'],
-      currency: 'SGD',
-      timezone: 'UTC+8',
-      capital: 'Singapore',
-      immigrantsPerYear: '30,000+',
-      averageSalary: '$70,000',
-      unemploymentRate: '2.1%',
-      costOfLiving: '30% above global avg',
-      successRate: '75%'
-    },
-    immigrationPrograms: [
-      {
-        id: 'employment-pass',
-        name: 'Employment Pass',
-        category: 'Professional Work',
-        type: 'work',
-        description: 'For foreign professionals, managers, and executives working in Singapore.',
-        processingTime: '3-8 weeks',
-        successRate: 82,
-        minPoints: null,
-        price: 'SGD $225',
-        eligibility: [
-          'Job offer from Singapore employer',
-          'University degree or equivalent',
-          'Minimum salary SGD $5,000',
-          'Relevant work experience',
-          'Good educational credentials'
-        ],
-        benefits: [
-          'Work in Singapore',
-          'Bring dependents',
-          'Apply for permanent residence',
-          'Multiple entry visa',
-          'Access to quality healthcare'
-        ],
-        steps: [
-          'Secure job offer',
-          'Employer applies online',
-          'Submit required documents',
-          'Wait for processing',
-          'Receive approval',
-          'Complete formalities in Singapore'
-        ],
-        icon: Briefcase,
-        color: 'from-red-500 to-pink-600',
-        bgGlow: 'shadow-red-500/25',
-        popular: true
-      },
-      {
-        id: 'tech-pass',
-        name: 'Tech.Pass',
-        category: 'Technology Talent',
-        type: 'work',
-        description: 'For established tech entrepreneurs and leaders to work in Singapore\'s tech ecosystem.',
-        processingTime: '4-6 weeks',
-        successRate: 65,
-        minPoints: null,
-        price: 'SGD $225',
-        eligibility: [
-          'Senior tech role experience',
-          'Minimum salary SGD $25,000',
-          'Track record in tech companies',
-          'Leadership or entrepreneurial experience',
-          'Contribution to tech ecosystem'
-        ],
-        benefits: [
-          'Work for multiple employers',
-          'Start own business',
-          'Bring family members',
-          'Access to tech ecosystem',
-          'Path to permanent residence'
-        ],
-        steps: [
-          'Meet eligibility criteria',
-          'Prepare application documents',
-          'Submit online application',
-          'Attend interview if required',
-          'Receive approval',
-          'Activate pass in Singapore'
-        ],
-        icon: Zap,
-        color: 'from-blue-500 to-purple-600',
-        bgGlow: 'shadow-blue-500/25'
-      },
-      {
-        id: 'student-pass',
-        name: 'Student Pass',
-        category: 'Education',
-        type: 'study',
-        description: 'For international students pursuing full-time studies at Singapore institutions.',
-        processingTime: '2-4 weeks',
-        successRate: 88,
-        minPoints: null,
-        price: 'SGD $90',
-        eligibility: [
-          'Acceptance at approved institution',
-          'Sufficient funds for studies',
-          'Good academic record',
-          'English proficiency',
-          'Medical examination'
-        ],
-        benefits: [
-          'Study at top institutions',
-          'Work part-time (with approval)',
-          'Access to quality education',
-          'Multicultural environment',
-          'Post-study work opportunities'
-        ],
-        steps: [
-          'Apply to Singapore institution',
-          'Receive acceptance letter',
-          'Submit student pass application',
-          'Complete medical examination',
-          'Receive approval',
-          'Complete arrival procedures'
-        ],
-        icon: GraduationCap,
-        color: 'from-green-500 to-teal-600',
-        bgGlow: 'shadow-green-500/25'
-      }
-    ],
-    provinces: [
-      {
-        name: 'Central Region',
-        capital: 'Singapore',
-        population: '1.0M',
-        flag: '🏙️',
-        opportunities: 'Finance, government, tourism'
-      },
-      {
-        name: 'East Region',
-        capital: 'Tampines',
-        population: '1.4M',
-        flag: '🏘️',
-        opportunities: 'Residential, aviation, logistics'
-      },
-      {
-        name: 'North Region',
-        capital: 'Woodlands',
-        population: '1.1M',
-        flag: '🌳',
-        opportunities: 'Manufacturing, technology'
-      },
-      {
-        name: 'West Region',
-        capital: 'Jurong East',
-        population: '1.0M',
-        flag: '🏭',
-        opportunities: 'Manufacturing, petrochemicals'
-      },
-      {
-        name: 'South Region',
-        capital: 'Harbourfront',
-        population: '1.4M',
-        flag: '🚢',
-        opportunities: 'Shipping, tourism, business'
-      }
-    ],
-    livingCosts: [
-      {
-        category: 'Housing (1BR)',
-        cost: 'SGD $2,500-4,500',
-        description: 'Monthly rent in central areas'
-      },
-      {
-        category: 'Groceries',
-        cost: 'SGD $400-600',
-        description: 'Monthly food expenses for one person'
-      },
-      {
-        category: 'Transportation',
-        cost: 'SGD $120-150',
-        description: 'Public transport monthly pass'
-      },
-      {
-        category: 'Utilities',
-        cost: 'SGD $150-250',
-        description: 'Electricity, water, internet'
-      }
-    ],
-    benefits: [
-      {
-        title: 'Strategic Location',
-        description: 'Gateway to Asia with excellent connectivity and business opportunities.',
-        icon: Globe,
-        color: 'text-blue-400'
-      },
-      {
-        title: 'Economic Hub',
-        description: 'Major financial and business center in Southeast Asia.',
-        icon: TrendingUp,
-        color: 'text-green-400'
-      },
-      {
-        title: 'Multicultural Society',
-        description: 'Harmonious blend of cultures with four official languages.',
-        icon: Star,
-        color: 'text-purple-400'
-      },
-      {
-        title: 'Safety & Security',
-        description: 'One of the safest countries in the world with low crime rates.',
-        icon: Shield,
-        color: 'text-cyan-400'
-      },
-      {
-        title: 'Quality Healthcare',
-        description: 'World-class healthcare system with excellent medical facilities.',
-        icon: Heart,
-        color: 'text-red-400'
-      },
-      {
-        title: 'Education Excellence',
-        description: 'Top-ranked education system and world-class universities.',
-        icon: GraduationCap,
-        color: 'text-yellow-400'
-      }
-    ],
-    heroTitle: 'Your Gateway to Asia',
-    heroSubtitle: 'Experience world-class living, business opportunities, and cultural diversity in Asia\'s most dynamic city-state.',
-    ctaTitle: 'Ready to Make Singapore Home?',
-    ctaDescription: 'Navigate Singapore\'s immigration system with expert guidance and start your Asian adventure today.',
-    phoneNumber: '+65-800-VANHSYA',
-    backgroundGradient: 'bg-gradient-to-br from-red-900/20 via-neutral-900 to-white/10',
-    primaryColor: 'red',
-    secondaryColor: 'white'
+    resources: {
+      documents: [
+        {
+          name: "New Zealand Immigration Guide",
+          type: "PDF",
+          size: "2.6 MB",
+          downloadUrl: "/downloads/nz-immigration-guide.pdf"
+        },
+        {
+          name: "Points Calculator Worksheet",
+          type: "Excel",
+          size: "380 KB",
+          downloadUrl: "/downloads/nz-points-calculator.xlsx"
+        },
+        {
+          name: "Essential Skills Visa Guide",
+          type: "PDF",
+          size: "1.4 MB",
+          downloadUrl: "/downloads/essential-skills-guide.pdf"
+        }
+      ],
+      videos: [
+        {
+          title: "Skilled Migrant Category Process",
+          duration: "17:30",
+          thumbnail: "/images/video-thumbnails/nz-skilled-migrant.jpg",
+          url: "/videos/nz-skilled-migrant-process.mp4"
+        },
+        {
+          title: "Essential Skills Visa Application",
+          duration: "21:15",
+          thumbnail: "/images/video-thumbnails/nz-essential-skills.jpg",
+          url: "/videos/nz-essential-skills-visa.mp4"
+        },
+        {
+          title: "Settlement in New Zealand",
+          duration: "19:45",
+          thumbnail: "/images/video-thumbnails/nz-settlement.jpg",
+          url: "/videos/nz-settlement-guide.mp4"
+        }
+      ],
+      checklists: [
+        {
+          name: "Pre-Departure Checklist",
+          items: [
+            "Valid passport (6+ months)",
+            "Visa approval notice",
+            "Flight bookings",
+            "Accommodation arrangements",
+            "Bank account setup",
+            "IRD number application",
+            "Healthcare registration",
+            "Driver's license conversion research",
+            "Job search preparation",
+            "Emergency contacts"
+          ]
+        },
+        {
+          name: "Document Collection Checklist",
+          items: [
+            "Birth certificate",
+            "Educational certificates",
+            "Work experience references",
+            "English test results",
+            "Police certificates",
+            "Medical examination results",
+            "Proof of funds",
+            "Passport photos",
+            "Marriage certificate (if applicable)",
+            "Children's documents (if applicable)"
+          ]
+        }
+      ]
+    }
   }
+];
+
+export const getPremiumCountryBySlug = (slug: string): PremiumCountryData | undefined => {
+  return premiumCountriesData.find(country => country.slug === slug);
+};
+
+export const getAllPremiumCountries = (): PremiumCountryData[] => {
+  return premiumCountriesData;
 };

@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     }
 
   } catch (error) {
-    logger.error('Payment API error', {
+    logger.error('Payment API error', 'payments', {
       service: 'payments',
       error: error instanceof Error ? error : new Error(String(error))
     });
@@ -57,7 +57,7 @@ async function createPaymentIntent(data: {
   try {
     const result = await stripeService.createPaymentIntent(data);
     
-    logger.info('Payment intent created via API', {
+    logger.info('Payment intent created via API', 'payments', {
       service: 'payments',
       metadata: {
         paymentIntentId: result.paymentIntentId,
@@ -72,7 +72,7 @@ async function createPaymentIntent(data: {
     });
 
   } catch (error) {
-    logger.error('Failed to create payment intent via API', {
+    logger.error('Failed to create payment intent via API', 'payments', {
       service: 'payments',
       error: error instanceof Error ? error : new Error(String(error))
     });
@@ -106,7 +106,7 @@ async function createCustomer(data: {
   try {
     const result = await stripeService.createCustomer(data);
     
-    logger.info('Customer created via API', {
+    logger.info('Customer created via API', 'payments', {
       service: 'payments',
       metadata: {
         customerId: result.customerId,
@@ -121,7 +121,7 @@ async function createCustomer(data: {
     });
 
   } catch (error) {
-    logger.error('Failed to create customer via API', {
+    logger.error('Failed to create customer via API', 'payments', {
       service: 'payments',
       error: error instanceof Error ? error : new Error(String(error))
     });
@@ -148,7 +148,7 @@ async function createSubscription(data: {
   try {
     const result = await stripeService.createSubscription(data);
     
-    logger.info('Subscription created via API', {
+    logger.info('Subscription created via API', 'payments', {
       service: 'payments',
       metadata: {
         subscriptionId: result.subscriptionId,
@@ -163,7 +163,7 @@ async function createSubscription(data: {
     });
 
   } catch (error) {
-    logger.error('Failed to create subscription via API', {
+    logger.error('Failed to create subscription via API', 'payments', {
       service: 'payments',
       error: error instanceof Error ? error : new Error(String(error))
     });
@@ -191,7 +191,7 @@ async function getPublishableKey() {
     });
 
   } catch (error) {
-    logger.error('Failed to get publishable key via API', {
+    logger.error('Failed to get publishable key via API', 'payments', {
       service: 'payments',
       error: error instanceof Error ? error : new Error(String(error))
     });

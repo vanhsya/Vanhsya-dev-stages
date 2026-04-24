@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, AnimatePresence, useMotionValue, useSp
 import VanhsyaLogo from './VanhsyaLogo';
 import { Sparkles, Zap, Globe, Shield, Crown, Star, Rocket, Award, CheckCircle2, TrendingUp } from 'lucide-react';
 import { generateFloatingElements } from '@/utils/deterministicRandom';
+import { ClientOnly } from './ClientOnly';
 
 const Hero = () => {
   const { scrollY } = useScroll();
@@ -209,36 +210,38 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Enhanced 3D Floating Particles */}
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute rounded-full"
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            transformStyle: 'preserve-3d'
-          }}
-          animate={{
-            y: [-20, 20, -20],
-            x: [-10, 10, -10],
-            z: [-50, 50, -50],
-            opacity: [0, 1, 0],
-            scale: [0, 1.5, 0],
-            rotateX: [0, 360, 720],
-            rotateY: [0, 180, 360]
-          }}
-          transition={{
-            duration: 8 + particle.id * 0.1,
-            repeat: Infinity,
-            delay: particle.delay,
-            ease: "easeInOut"
-          }}
-        >
-          <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 blur-sm" />
-          <div className="absolute inset-0 w-1 h-1 m-auto bg-white rounded-full animate-pulse" />
-        </motion.div>
-      ))}
+      {/* Enhanced 3D Floating Particles - Wrapped in ClientOnly to prevent hydration mismatch */}
+      <ClientOnly>
+        {particles.map((particle) => (
+          <motion.div
+            key={particle.id}
+            className="absolute rounded-full"
+            style={{
+              left: `${particle.x}%`,
+              top: `${particle.y}%`,
+              transformStyle: 'preserve-3d'
+            }}
+            animate={{
+              y: [-20, 20, -20],
+              x: [-10, 10, -10],
+              z: [-50, 50, -50],
+              opacity: [0, 1, 0],
+              scale: [0, 1.5, 0],
+              rotateX: [0, 360, 720],
+              rotateY: [0, 180, 360]
+            }}
+            transition={{
+              duration: 8 + particle.id * 0.1,
+              repeat: Infinity,
+              delay: particle.delay,
+              ease: "easeInOut"
+            }}
+          >
+            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 blur-sm" />
+            <div className="absolute inset-0 w-1 h-1 m-auto bg-white rounded-full animate-pulse" />
+          </motion.div>
+        ))}
+      </ClientOnly>
 
       {/* Enhanced 3D Cosmic Orbs */}
       <motion.div 

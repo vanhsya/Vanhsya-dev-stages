@@ -1,0 +1,51 @@
+[Unit]
+Description=Vanhsya Immigration Services Website
+Documentation=https://vanhsya.com/docs
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=vanhsya-website
+Group=vanhsya-website
+WorkingDirectory=/usr/share/vanhsya-website
+
+# Environment variables
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=-/etc/vanhsya-website/environment
+
+# Service execution
+ExecStart=/usr/bin/node /usr/share/vanhsya-website/node_modules/.bin/next start
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Process management
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/vanhsya-website
+ReadWritePaths=/tmp
+ReadWritePaths=/var/tmp
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=32768
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vanhsya-website
+
+# Health check
+ExecStartPre=/usr/bin/test -f /usr/share/vanhsya-website/package.json
+ExecStartPre=/usr/bin/test -d /usr/share/vanhsya-website/.next
+
+[Install]
+WantedBy=multi-user.target

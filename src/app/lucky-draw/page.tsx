@@ -6,6 +6,7 @@ import {
   Trophy, Crown, CheckCircle, Award
 } from 'lucide-react';
 import Footer from '@/components/Footer';
+import { logger } from '@/lib/services/logger';
 
 const LuckyDrawPage = () => {
   const [timeLeft, setTimeLeft] = useState({
@@ -48,8 +49,13 @@ const LuckyDrawPage = () => {
   };
 
   const formatPrice = (aedPrice: number) => {
-    const rate = currencies[selectedCurrency as keyof typeof currencies].rate;
-    const symbol = currencies[selectedCurrency as keyof typeof currencies].symbol;
+    const currency = currencies[selectedCurrency as keyof typeof currencies];
+    if (!currency) {
+      logger.warn('Invalid currency selected', 'lucky-draw', { metadata: { code: selectedCurrency } });
+      return `${aedPrice.toLocaleString()} AED`;
+    }
+    const rate = currency.rate;
+    const symbol = currency.symbol;
     const convertedPrice = aedPrice * rate;
     return `${symbol}${convertedPrice.toLocaleString()}`;
   };

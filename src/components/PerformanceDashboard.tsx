@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FiActivity,
@@ -34,6 +34,10 @@ interface SystemStatus {
 export function PerformanceDashboard() {
   const [isOpen, setIsOpen] = useState(false);
   const [realTimeData, setRealTimeData] = useState<MetricData[]>([]);
+  const [healthStatus, setHealthStatus] = useState<{
+    status: 'healthy' | 'degraded' | 'unhealthy';
+    checks: Array<{ name: string; status: 'healthy' | 'degraded' | 'unhealthy'; message?: string; }>
+  } | null>(null);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -97,38 +101,40 @@ export function PerformanceDashboard() {
     return () => clearInterval(interval);
   }, []);
 
-  const systemStatus: SystemStatus[] = [
-    {
-      service: "AI Services",
-      status: "operational",
-      uptime: "99.98%",
-      responseTime: "45ms"
-    },
-    {
-      service: "Document Processing",
-      status: "operational",
-      uptime: "99.95%",
-      responseTime: "120ms"
-    },
-    {
-      service: "Client Portal",
-      status: "operational",
-      uptime: "99.99%",
-      responseTime: "85ms"
-    },
-    {
-      service: "Job Board",
-      status: "operational",
-      uptime: "99.97%",
-      responseTime: "65ms"
-    },
-    {
-      service: "Payment Gateway",
-      status: "operational",
-      uptime: "99.96%",
-      responseTime: "200ms"
+  // Fetch system health from Next.js API
+  const fetchHealth = useCallback(async () => {
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      if (!res.ok) {
+        setHealthStatus({ status: 'unhealthy', checks: [{ name: 'api/health', status: 'unhealthy', message: `HTTP ${res.status}` }] });
+        return;
+      }
+      const json = await res.json();
+      if (json && json.success !== false) {
+        setHealthStatus({
+          status: (json.status || json.data?.status) as 'healthy' | 'degraded' | 'unhealthy',
+          checks: (json.checks || json.data?.checks || []).map((c: any) => ({ name: c.name, status: c.status, message: c.message }))
+        });
+      } else {
+        setHealthStatus({ status: 'degraded', checks: [{ name: 'api/health', status: 'degraded', message: 'Unexpected response' }] });
+      }
+    } catch (e) {
+      setHealthStatus({ status: 'unhealthy', checks: [{ name: 'api/health', status: 'unhealthy', message: 'Network error' }] });
     }
-  ];
+  }, []);
+
+  useEffect(() => {
+    fetchHealth();
+    const id = setInterval(fetchHealth, 15000);
+    return () => clearInterval(id);
+  }, [fetchHealth]);
+
+  const systemStatus: SystemStatus[] = (healthStatus?.checks || []).map((c) => ({
+    service: c.name,
+    status: c.status === 'healthy' ? 'operational' : c.status === 'degraded' ? 'degraded' : 'outage',
+    uptime: healthStatus?.status === 'healthy' ? '99.9%' : healthStatus?.status === 'degraded' ? '99.0%' : 'N/A',
+    responseTime: healthStatus?.status === 'healthy' ? '≤100ms' : healthStatus?.status === 'degraded' ? '≤250ms' : '—'
+  })) || [];
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -242,9 +248,17 @@ export function PerformanceDashboard() {
 
                 {/* System Status */}
                 <div>
-                  <h3 className="text-lg font-semibold text-white mb-4">System Status</h3>
+                  <h3 className="text-lg font-semibold text-white mb-2">System Status</h3>
+                  {healthStatus && (
+                    <div className={`mb-4 text-sm ${healthStatus.status === 'healthy' ? 'text-green-400' : healthStatus.status === 'degraded' ? 'text-yellow-400' : 'text-red-400'}`}>
+                      Overall: {healthStatus.status}
+                    </div>
+                  )}
                   <GlassCard className="p-6">
                     <div className="space-y-4">
+                      {systemStatus.length === 0 && (
+                        <div className="p-4 bg-white/5 rounded-lg text-gray-300">No health data yet</div>
+                      )}
                       {systemStatus.map((system, index) => (
                         <motion.div
                           key={system.service}

@@ -66,8 +66,21 @@ export default function ScratchCard({ voucherId, onRevealed }: Props) {
 
     const handler = (e: MouseEvent | TouchEvent) => {
       const rect = canvas.getBoundingClientRect();
-      const x = 'touches' in e ? e.touches[0].clientX - rect.left : (e as MouseEvent).clientX - rect.left;
-      const y = 'touches' in e ? e.touches[0].clientY - rect.top : (e as MouseEvent).clientY - rect.top;
+      let x: number, y: number;
+      
+      if ('touches' in e && e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX - rect.left;
+        y = e.touches[0].clientY - rect.top;
+      } else if ('changedTouches' in e && e.changedTouches && e.changedTouches.length > 0) {
+        x = e.changedTouches[0].clientX - rect.left;
+        y = e.changedTouches[0].clientY - rect.top;
+      } else if ('clientX' in e) {
+        x = e.clientX - rect.left;
+        y = e.clientY - rect.top;
+      } else {
+        return; // No valid touch/mouse data
+      }
+      
       scratch(x, y);
     };
 

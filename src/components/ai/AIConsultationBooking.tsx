@@ -119,7 +119,7 @@ const AIConsultationBooking: React.FC = () => {
         throw new Error('Failed to book consultation');
       }
     } catch (error) {
-      logger.error('Failed to book AI consultation', { error: error instanceof Error ? error : new Error(String(error)) });
+      logger.error('Failed to book AI consultation', 'ai-consultation', { error: error instanceof Error ? error : new Error(String(error)) });
       alert('There was an error processing your booking. Please try again or contact support.');
     } finally {
       setIsProcessing(false);

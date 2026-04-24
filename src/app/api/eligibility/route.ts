@@ -69,7 +69,7 @@ class EligibilityApiHandler extends BaseApiHandler {
     const assessment = this.calculateEligibility(body);
 
     // Log the assessment
-    logger.info('Eligibility assessment completed', {
+    logger.info('Eligibility assessment completed', 'eligibility-api', {
       service: 'eligibility-api',
       sessionId: this.requestId,
       metadata: {

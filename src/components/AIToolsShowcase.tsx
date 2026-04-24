@@ -1,542 +1,267 @@
-'use client';
-
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { 
-  Brain, FileCheck, Calculator, MessageSquare, CheckSquare, Shield,
-  Sparkles, Zap, Crown, ArrowRight, Play, X, Monitor, Smartphone, Tablet
+  Brain, 
+  Calculator, 
+  Shield, 
+  FileText, 
+  CheckSquare, 
+  Bot,
+  TrendingUp,
+  Zap
 } from 'lucide-react';
 
+const aiTools = [
+  {
+    title: "Eligibility Calculator",
+    description: "AI-powered assessment to determine your immigration eligibility across multiple countries.",
+    icon: Calculator,
+    color: "from-blue-500 to-cyan-500",
+    href: "/ai-tools/eligibility-calculator",
+    features: ["Multi-country analysis", "Real-time scoring", "Point optimization"],
+    category: "Assessment"
+  },
+  {
+    title: "Scam Detector",
+    description: "Advanced AI that identifies potential immigration fraud and unauthorized consultants.",
+    icon: Shield,
+    color: "from-red-500 to-orange-500",
+    href: "/ai-tools/scam-detector",
+    features: ["Fraud detection", "Risk assessment", "Consultant verification"],
+    category: "Safety"
+  },
+  {
+    title: "Document Wizard",
+    description: "Smart document preparation with AI-powered templates and validation.",
+    icon: FileText,
+    color: "from-green-500 to-emerald-500",
+    href: "/ai-tools/document-wizard",
+    features: ["Smart templates", "Auto-validation", "Format checking"],
+    category: "Documentation"
+  },
+  {
+    title: "Checklist Assistant",
+    description: "AI-generated personalized checklists for your specific immigration pathway.",
+    icon: CheckSquare,
+    color: "from-purple-500 to-indigo-500",
+    href: "/ai-tools/checklist-assistant",
+    features: ["Personalized lists", "Progress tracking", "Deadline reminders"],
+    category: "Organization"
+  },
+  {
+    title: "AI Chatbot",
+    description: "24/7 intelligent assistant for instant immigration questions and guidance.",
+    icon: Bot,
+    color: "from-pink-500 to-rose-500",
+    href: "/ai-tools/chatbot",
+    features: ["24/7 availability", "Instant responses", "Multi-language support"],
+    category: "Support"
+  },
+  {
+    title: "Trends Analyzer",
+    description: "AI analysis of immigration trends and success rates for informed decisions.",
+    icon: TrendingUp,
+    color: "from-yellow-500 to-amber-500",
+    href: "/ai-tools/trends-analyzer",
+    features: ["Trend analysis", "Success predictions", "Market insights"],
+    category: "Analytics"
+  },
+  {
+    title: "Smart Matcher",
+    description: "AI-powered matching system connecting you with the best immigration programs.",
+    icon: Brain,
+    color: "from-indigo-500 to-purple-500",
+    href: "/ai-tools/smart-matcher",
+    features: ["Program matching", "Eligibility scoring", "Pathway optimization"],
+    category: "Matching"
+  },
+  {
+    title: "Rapid Processor",
+    description: "Accelerated application processing with AI-powered document review and submission.",
+    icon: Zap,
+    color: "from-cyan-500 to-blue-500",
+    href: "/ai-tools/rapid-processor",
+    features: ["Fast processing", "Error detection", "Auto-submission"],
+    category: "Processing"
+  }
+];
+
+const categories = ["All", "Assessment", "Safety", "Documentation", "Organization", "Support", "Analytics", "Matching", "Processing"];
+
 const AIToolsShowcase = () => {
-  const [selectedTool, setSelectedTool] = useState<number | null>(null);
-  const [previewMode, setPreviewMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [selectedCategory, setSelectedCategory] = React.useState("All");
 
-  const tools = [
-    {
-      icon: Brain,
-      title: 'VANHSYA AI Assistant',
-      description: 'Leading the new migration era with personalized AI strategies and breakthrough pattern recognition technology.',
-      features: ['New Era Processing', 'Real-time Analysis', '99.8% Accuracy'],
-      href: '/ai-tools/migration-assistant',
-      badge: 'NEW ERA',
-      gradient: 'from-blue-600 to-cyan-500',
-      particles: 12,
-      preview: {
-        desktop: '/images/previews/ai-assistant-desktop.jpg',
-        tablet: '/images/previews/ai-assistant-tablet.jpg',
-        mobile: '/images/previews/ai-assistant-mobile.jpg',
-        demo: 'https://demo.vanhsya.com/ai-assistant'
-      }
-    },
-    {
-      icon: FileCheck,
-      title: 'Document Revolution',
-      description: 'VANHSYA transforms document processing with next-generation AI and blockchain security systems.',
-      features: ['Era-defining Generation', 'Blockchain Verified', 'Instant Processing'],
-      href: '/ai-tools/document-wizard',
-      badge: 'REVOLUTIONARY',
-      gradient: 'from-purple-600 to-pink-500',
-      particles: 10,
-      preview: {
-        desktop: '/images/previews/document-wizard-desktop.jpg',
-        tablet: '/images/previews/document-wizard-tablet.jpg',
-        mobile: '/images/previews/document-wizard-mobile.jpg',
-        demo: 'https://demo.vanhsya.com/document-wizard'
-      }
-    },
-    {
-      icon: Calculator,
-      title: 'Eligibility Calculator',
-      description: 'Advanced quantum algorithms calculating eligibility across 195+ countries with real-time updates.',
-      features: ['195+ Countries', 'Real-time Updates', 'Precision Analysis'],
-      href: '/ai-tools/eligibility-calculator',
-      badge: 'PREMIUM',
-      gradient: 'from-green-600 to-emerald-500',
-      particles: 8,
-      preview: {
-        desktop: '/images/previews/eligibility-calc-desktop.jpg',
-        tablet: '/images/previews/eligibility-calc-tablet.jpg',
-        mobile: '/images/previews/eligibility-calc-mobile.jpg',
-        demo: 'https://demo.vanhsya.com/eligibility-calculator'
-      }
-    },
-    {
-      icon: MessageSquare,
-      title: 'AI Chatbot',
-      description: 'Never-sleeping quantum AI providing instant support with human-like understanding and responses.',
-      features: ['24/7 Available', 'Human-like AI', 'Instant Responses'],
-      href: '/ai-tools/chatbot',
-      badge: 'LIVE',
-      gradient: 'from-yellow-600 to-orange-500',
-      particles: 15,
-      preview: {
-        desktop: '/images/previews/chatbot-desktop.jpg',
-        tablet: '/images/previews/chatbot-tablet.jpg',
-        mobile: '/images/previews/chatbot-mobile.jpg',
-        demo: 'https://demo.vanhsya.com/chatbot'
-      }
-    },
-    {
-      icon: CheckSquare,
-      title: 'Checklist Assistant',
-      description: 'Intelligent checklist generation with smart reminders and progress tracking for perfect applications.',
-      features: ['Smart Reminders', 'Progress Tracking', 'Perfect Applications'],
-      href: '/ai-tools/checklist-assistant',
-      badge: 'SMART',
-      gradient: 'from-indigo-600 to-blue-500',
-      particles: 6
-    },
-    {
-      icon: Shield,
-      title: 'Scam Shield Verifier',
-      description: 'Military-grade protection against migration scams with blockchain verification and threat detection.',
-      features: ['Military-grade Security', 'Threat Detection', 'Blockchain Verified'],
-      href: '/ai-tools/scam-shield',
-      badge: 'SECURE',
-      gradient: 'from-red-600 to-pink-500',
-      particles: 9
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 80,
-      scale: 0.9,
-      rotateY: -15
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      rotateY: 0,
-      transition: {
-        duration: 0.7,
-        type: "spring" as const,
-        stiffness: 120,
-        damping: 15
-      }
-    }
-  };
-
-  const getBadgeColor = (badge: string) => {
-    switch (badge) {
-      case 'QUANTUM': return 'bg-gradient-to-r from-blue-500 to-cyan-400 text-white';
-      case 'AI POWERED': return 'bg-gradient-to-r from-purple-500 to-pink-400 text-white';
-      case 'PREMIUM': return 'bg-gradient-to-r from-green-500 to-emerald-400 text-white';
-      case 'LIVE': return 'bg-gradient-to-r from-yellow-500 to-orange-400 text-white animate-pulse';
-      case 'SMART': return 'bg-gradient-to-r from-indigo-500 to-blue-400 text-white';
-      case 'SECURE': return 'bg-gradient-to-r from-red-500 to-pink-400 text-white';
-      default: return 'bg-gray-500 text-white';
-    }
-  };
+  const filteredTools = selectedCategory === "All" 
+    ? aiTools 
+    : aiTools.filter(tool => tool.category === selectedCategory);
 
   return (
-    <section className="relative py-32 bg-gradient-to-br from-slate-950 via-purple-950 to-indigo-950 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0">
-        <motion.div 
-          className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-r from-blue-500/15 to-purple-500/15 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.4, 1],
-            opacity: [0.3, 0.8, 0.3],
-            x: [0, 100, 0],
-            y: [0, 50, 0]
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        <motion.div 
-          className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-r from-purple-500/15 to-pink-500/15 rounded-full blur-3xl"
-          animate={{
-            scale: [1.4, 1, 1.4],
-            opacity: [0.8, 0.3, 0.8],
-            x: [0, -100, 0],
-            y: [0, -50, 0]
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-      </div>
-
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        className="relative z-10 max-w-7xl mx-auto px-6"
-      >
+    <section className="py-20 bg-gradient-to-b from-neutral-950 to-neutral-900">
+      <div className="container mx-auto px-4">
         {/* Header */}
-        <motion.div 
-          variants={itemVariants}
-          className="text-center mb-20"
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
         >
-          <motion.div 
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-full border border-purple-500/30 backdrop-blur-sm mb-6"
-            animate={{
-              boxShadow: [
-                '0 0 20px rgba(147, 51, 234, 0.3)',
-                '0 0 40px rgba(147, 51, 234, 0.6)',
-                '0 0 20px rgba(147, 51, 234, 0.3)'
-              ]
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >
-            <Brain className="w-5 h-5 text-purple-400" />
-            <span className="text-white font-semibold">VANHSYA AI Revolution</span>
-            <Zap className="w-5 h-5 text-purple-400" />
-          </motion.div>
-
-          <motion.h2 
-            className="text-5xl md:text-7xl font-black bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent leading-tight mb-6"
-            style={{ backgroundSize: '200% 100%' }}
-            animate={{
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-          >
-            NEW ERA
-            <br />
-            <motion.span
-              animate={{ rotateX: [0, 360] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              className="inline-block"
-            >
-              AI TOOLS
-            </motion.span>
-          </motion.h2>
-
-          <motion.p 
-            className="text-xl text-purple-100 max-w-4xl mx-auto leading-relaxed"
-            variants={itemVariants}
-          >
-            Ready for Immigration? Experience the Future.
-          </motion.p>
+          <div className="inline-flex items-center bg-gradient-to-r from-blue-600/20 to-purple-600/20 text-blue-300 px-4 py-2 rounded-full border border-blue-500/30 mb-6">
+            <Brain className="w-4 h-4 mr-2" />
+            <span className="text-sm font-medium">AI-Powered Tools</span>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Revolutionize Your Immigration Journey
+          </h2>
+          <p className="text-xl text-neutral-300 max-w-3xl mx-auto">
+            Harness the power of artificial intelligence to navigate complex immigration processes with confidence and precision.
+          </p>
         </motion.div>
 
-        {/* Tools Grid */}
-        <motion.div 
-          variants={containerVariants}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        {/* Category Filter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          viewport={{ once: true }}
+          className="flex flex-wrap justify-center gap-2 mb-12"
         >
-          {tools.map((tool, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group relative"
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                selectedCategory === category
+                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+                  : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white'
+              }`}
             >
-              <motion.div
-                className="relative p-8 bg-gradient-to-br from-slate-900/60 to-slate-800/60 rounded-3xl border border-slate-700/50 backdrop-blur-sm overflow-hidden h-full"
-                whileHover={{ 
-                  y: -10,
-                  scale: 1.02,
-                  rotateY: 5,
-                  transition: { duration: 0.4 }
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {/* Preview Button */}
-                <motion.button
-                  onClick={() => setSelectedTool(index)}
-                  className="absolute top-4 left-4 flex items-center gap-2 px-3 py-2 bg-black/50 hover:bg-black/70 rounded-lg backdrop-blur-sm border border-slate-600/50 transition-all duration-300 opacity-0 group-hover:opacity-100"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Play className="w-4 h-4 text-blue-400" />
-                  <span className="text-sm text-white font-medium">Preview</span>
-                </motion.button>
-                {/* Floating Particles */}
-                <div className="absolute inset-0">
-                  {[...Array(tool.particles)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className={`absolute w-1 h-1 bg-gradient-to-r ${tool.gradient} rounded-full`}
-                      style={{
-                        left: `${Math.random() * 100}%`,
-                        top: `${Math.random() * 100}%`,
-                      }}
-                      animate={{
-                        y: [-15, 15, -15],
-                        opacity: [0, 1, 0],
-                        scale: [0, 1.5, 0]
-                      }}
-                      transition={{
-                        duration: 5,
-                        repeat: Infinity,
-                        delay: i * 0.3,
-                        ease: "easeInOut"
-                      }}
-                    />
-                  ))}
-                </div>
-
-                {/* Gradient Overlay */}
-                <motion.div
-                  className={`absolute inset-0 bg-gradient-to-br ${tool.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-700`}
-                />
-
-                {/* Badge */}
-                <motion.div
-                  className={`absolute top-6 right-6 px-3 py-1 ${getBadgeColor(tool.badge)} rounded-full text-xs font-bold`}
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 4, repeat: Infinity }}
-                >
-                  {tool.badge}
-                </motion.div>
-
-                {/* Icon */}
-                <motion.div
-                  className={`w-20 h-20 bg-gradient-to-br ${tool.gradient} rounded-3xl flex items-center justify-center mb-6 relative`}
-                  whileHover={{ 
-                    scale: 1.1, 
-                    rotate: [0, 10, -10, 0],
-                    boxShadow: `0 25px 50px rgba(59, 130, 246, 0.4)`
-                  }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <tool.icon className="w-10 h-10 text-white" />
-                  
-                  {/* Rotating Rings */}
-                  <motion.div
-                    className="absolute inset-0 border-2 border-white/20 rounded-3xl"
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  />
-                  <motion.div
-                    className="absolute inset-2 border border-white/10 rounded-2xl"
-                    animate={{ rotate: [360, 0] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                  />
-                </motion.div>
-
-                {/* Content */}
-                <div className="relative z-10">
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-300 transition-colors">
-                    {tool.title}
-                  </h3>
-                  
-                  <p className="text-slate-300 mb-6 leading-relaxed group-hover:text-slate-200 transition-colors">
-                    {tool.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="space-y-2 mb-6">
-                    {tool.features.map((feature, featureIndex) => (
-                      <motion.div
-                        key={featureIndex}
-                        className="flex items-center gap-2 text-sm text-slate-400"
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ delay: featureIndex * 0.1 }}
-                      >
-                        <Sparkles className="w-3 h-3 text-purple-400" />
-                        {feature}
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* CTA Button */}
-                  <motion.a
-                    href={tool.href}
-                    className={`group/btn inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${tool.gradient} rounded-xl text-white font-bold text-sm relative overflow-hidden`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0"
-                      initial={{ x: '-100%' }}
-                      whileHover={{ x: '100%' }}
-                      transition={{ duration: 0.6 }}
-                    />
-                    <span className="relative flex items-center gap-2">
-                      Explore Tool
-                    </span>
-                  </motion.a>
-                </div>
-
-                {/* Hover Border Effect */}
-                <motion.div
-                  className={`absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-purple-500/30 transition-colors duration-500`}
-                />
-              </motion.div>
-            </motion.div>
+              {category}
+            </button>
           ))}
         </motion.div>
 
-        {/* Bottom Section */}
-        <motion.div 
-          variants={itemVariants}
-          className="text-center mt-20"
-        >
-          <motion.div 
-            className="inline-flex items-center gap-4 px-8 py-6 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-3xl border border-purple-500/30 backdrop-blur-sm"
-            whileHover={{ 
-              scale: 1.05,
-              backgroundColor: 'rgba(147, 51, 234, 0.3)',
-              boxShadow: '0 25px 50px rgba(147, 51, 234, 0.4)'
-            }}
-          >
-            <Crown className="w-8 h-8 text-yellow-400" />
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-white mb-1">VANHSYA: Pioneering the New Migration Era</h3>
-              <p className="text-purple-200">Leading humanity into the future of global migration and opportunity</p>
-            </div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-
-      {/* Interactive Preview Modal */}
-      <AnimatePresence>
-        {selectedTool !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-            onClick={() => setSelectedTool(null)}
-          >
+        {/* Tools Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredTools.map((tool, index) => (
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              className="bg-slate-900 rounded-2xl border border-slate-700 max-w-6xl w-full max-h-[90vh] overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
+              key={tool.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="group"
             >
-              {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-slate-700">
-                <div className="flex items-center gap-4">
-                  <div className={`p-3 bg-gradient-to-r ${tools[selectedTool].gradient} rounded-xl`}>
-                    {React.createElement(tools[selectedTool].icon, { className: "w-6 h-6 text-white" })}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{tools[selectedTool].title}</h3>
-                    <p className="text-slate-400 text-sm">Interactive Preview</p>
+              <div className="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-6 border border-neutral-700/50 hover:border-neutral-600 transition-all duration-300 hover:transform hover:scale-105 h-full">
+                {/* Category Badge */}
+                <div className="flex justify-between items-start mb-4">
+                  <span className="text-xs text-neutral-400 bg-neutral-700 px-2 py-1 rounded-full">
+                    {tool.category}
+                  </span>
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-r ${tool.color} flex items-center justify-center`}>
+                    <tool.icon className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                
-                {/* Device Toggle */}
-                <div className="flex items-center gap-2">
-                  <div className="flex bg-slate-800 rounded-lg p-1">
-                    {(['desktop', 'tablet', 'mobile'] as const).map((device) => (
-                      <button
-                        key={device}
-                        onClick={() => setPreviewMode(device)}
-                        className={`px-3 py-2 rounded-md text-sm font-medium transition-all ${
-                          previewMode === device
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
-                        title={`Switch to ${device} view`}
-                      >
-                        {device === 'desktop' && <Monitor className="w-4 h-4" />}
-                        {device === 'tablet' && <Tablet className="w-4 h-4" />}
-                        {device === 'mobile' && <Smartphone className="w-4 h-4" />}
-                      </button>
-                    ))}
-                  </div>
-                  
-                  <button
-                    onClick={() => setSelectedTool(null)}
-                    className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
-                    title="Close preview"
-                  >
-                    <X className="w-5 h-5 text-slate-400" />
-                  </button>
-                </div>
-              </div>
 
-              {/* Preview Content */}
-              <div className="p-6">
-                <div className={`mx-auto bg-slate-800 rounded-xl overflow-hidden shadow-2xl ${
-                  previewMode === 'desktop' ? 'max-w-full aspect-video' :
-                  previewMode === 'tablet' ? 'max-w-md aspect-[4/3]' :
-                  'max-w-xs aspect-[9/16]'
-                }`}>
-                  <div className="bg-slate-700 px-4 py-2 flex items-center gap-2">
-                    <div className="flex gap-1">
-                      <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                {/* Title */}
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  {tool.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-neutral-300 mb-4 text-sm leading-relaxed">
+                  {tool.description}
+                </p>
+
+                {/* Features */}
+                <div className="space-y-1 mb-4">
+                  {tool.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center space-x-2">
+                      <div className="w-1 h-1 bg-blue-400 rounded-full" />
+                      <span className="text-neutral-300 text-xs">{feature}</span>
                     </div>
-                    <div className="flex-1 bg-slate-600 rounded px-3 py-1 text-xs text-slate-300">
-                      {tools[selectedTool]?.preview?.demo || 'https://demo.vanhsya.com'}
-                    </div>
-                  </div>
-                  
-                  {/* Demo iframe would go here */}
-                  <div className="h-full bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center">
-                    <div className="text-center">
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                        className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full mx-auto mb-4"
-                      />
-                      <p className="text-slate-400">Loading interactive preview...</p>
-                      <p className="text-xs text-slate-500 mt-2">
-                        Demo: {tools[selectedTool].title}
-                      </p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
-                
-                {/* Tool Info */}
-                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-lg font-semibold text-white mb-3">Features</h4>
-                    <ul className="space-y-2">
-                      {tools[selectedTool].features.map((feature, index) => (
-                        <li key={index} className="flex items-center gap-2 text-slate-300">
-                          <CheckSquare className="w-4 h-4 text-green-400" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <h4 className="text-lg font-semibold text-white mb-3">Try It Now</h4>
-                    <p className="text-slate-400 mb-4">{tools[selectedTool].description}</p>
-                    <motion.a
-                      href={tools[selectedTool].href}
-                      className={`inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r ${tools[selectedTool].gradient} text-white font-semibold rounded-xl hover:shadow-lg transition-all`}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      Open Tool
-                      <ArrowRight className="w-4 h-4" />
-                    </motion.a>
-                  </div>
+
+                {/* CTA Button */}
+                <div className="mt-auto">
+                  <a
+                    href={tool.href}
+                    className="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors duration-200 text-sm font-medium"
+                  >
+                    Try Now
+                    <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
                 </div>
               </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          ))}
+        </div>
+
+        {/* Stats Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          viewport={{ once: true }}
+          className="mt-16 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-2xl p-8 border border-blue-500/30 backdrop-blur-sm"
+        >
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+              <div className="text-3xl font-bold text-white mb-2">50K+</div>
+              <div className="text-neutral-300 text-sm">Assessments Completed</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-white mb-2">98%</div>
+              <div className="text-neutral-300 text-sm">Accuracy Rate</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-white mb-2">24/7</div>
+              <div className="text-neutral-300 text-sm">AI Support</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-white mb-2">50+</div>
+              <div className="text-neutral-300 text-sm">Countries Covered</div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* CTA Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          viewport={{ once: true }}
+          className="text-center mt-12"
+        >
+          <h3 className="text-2xl font-bold text-white mb-4">
+            Experience the Future of Immigration
+          </h3>
+          <p className="text-neutral-300 mb-6 max-w-2xl mx-auto">
+            Join thousands of satisfied clients who have successfully navigated their immigration journey with our AI-powered tools.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="/ai-tools/eligibility-calculator"
+              className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105"
+            >
+              Start Free Assessment
+              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="/consultation"
+              className="inline-flex items-center px-8 py-3 border-2 border-neutral-600 text-neutral-300 font-semibold rounded-full hover:border-white hover:text-white transition-all duration-300"
+            >
+              Book Consultation
+            </a>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };

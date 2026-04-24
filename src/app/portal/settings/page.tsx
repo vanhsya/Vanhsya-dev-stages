@@ -13,6 +13,7 @@ import {
   Save
 } from 'lucide-react';
 import { useState } from 'react';
+import { logger } from '@/lib/services/logger';
 
 export default function PortalSettings() {
   const [activeTab, setActiveTab] = useState('profile');
@@ -57,7 +58,7 @@ export default function PortalSettings() {
 
   const handleSave = () => {
     // Save settings logic here
-    console.log('Saving settings:', settings);
+    logger.info('Saving settings', 'portal-settings');
     alert('Settings saved successfully!');
   };
 

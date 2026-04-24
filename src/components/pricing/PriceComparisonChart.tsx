@@ -1,45 +1,49 @@
-"use client";
+'use client';
+
 import React from 'react';
 
-type ComparisonRow = {
+interface Row {
   feature: string;
-  free?: boolean;
-  standard?: boolean;
-  vip?: boolean;
-  enterprise?: boolean;
-};
+  free: boolean;
+  standard: boolean;
+  vip: boolean;
+  enterprise: boolean;
+}
 
-export function PriceComparisonChart({ rows }: { rows: ComparisonRow[] }) {
+interface PriceComparisonChartProps {
+  rows: Row[];
+}
+
+export const PriceComparisonChart: React.FC<PriceComparisonChartProps> = ({ rows }) => {
+  const tick = (v: boolean) => (
+    <span className={v ? 'text-green-600' : 'text-gray-300'}>{v ? '✓' : '—'}</span>
+  );
+
   return (
-    <div className="overflow-x-auto rounded-xl border bg-white dark:bg-gray-900">
+    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
       <table className="min-w-full text-sm">
         <thead>
-          <tr className="bg-gray-50 dark:bg-gray-800">
-            <th className="px-4 py-3 text-left">Feature</th>
-            <th className="px-4 py-3 text-center">Free</th>
-            <th className="px-4 py-3 text-center">Standard</th>
-            <th className="px-4 py-3 text-center">VIP</th>
-            <th className="px-4 py-3 text-center">Enterprise</th>
+          <tr className="bg-gray-50 text-gray-700">
+            <th className="p-3 text-left">Feature</th>
+            <th className="p-3">Free</th>
+            <th className="p-3">Standard</th>
+            <th className="p-3">VIP</th>
+            <th className="p-3">Enterprise</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className="border-t">
-              <td className="px-4 py-3">{r.feature}</td>
-              {[r.free, r.standard, r.vip, r.enterprise].map((v, j) => (
-                <td key={j} className="px-4 py-3 text-center">
-                  {v ? (
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-700">✓</span>
-                  ) : (
-                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-700">✕</span>
-                  )}
-                </td>
-              ))}
+            <tr key={i} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
+              <td className="p-3 text-gray-900">{r.feature}</td>
+              <td className="p-3 text-center">{tick(r.free)}</td>
+              <td className="p-3 text-center">{tick(r.standard)}</td>
+              <td className="p-3 text-center">{tick(r.vip)}</td>
+              <td className="p-3 text-center">{tick(r.enterprise)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   );
-}
+};
 

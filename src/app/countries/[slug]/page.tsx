@@ -5,14 +5,14 @@ import { motion } from 'framer-motion';
 import BackNavigation from '@/components/BackNavigation';
 import Footer from '@/components/Footer';
 import CountryPageTemplate from '@/components/CountryPageTemplate';
-import { countryData } from '@/data/countryData';
+import { countryData as countries } from '@/data/countryData';
 import { CurrencyProvider } from '@/components/CurrencySelector';
 
 export default function CountryPage() {
   const params = useParams();
   const slug = params?.slug as string;
   
-  const country = countryData[slug as keyof typeof countryData];
+  const country = countries[slug as keyof typeof countries];
   
   if (!country) {
     return (

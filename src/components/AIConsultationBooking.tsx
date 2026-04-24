@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { VanhsyaTheme } from '@/styles/theme';
+import { logger } from '@/lib/services/logger';
 import { 
   Calendar, 
   Clock, 
@@ -165,7 +166,7 @@ const AIConsultationBooking: React.FC = () => {
       };
 
       // In a real application, this would be an API call
-      console.log('Booking submission:', submissionData);
+      logger.info('Booking submission', 'consultation', { metadata: { bookingId: submissionData.bookingId } });
       
       // Simulate API call
       const response = await fetch('/api/consultation/book', {
@@ -181,7 +182,7 @@ const AIConsultationBooking: React.FC = () => {
 
       if (response.ok) {
         const result = await response.json();
-        console.log('Booking confirmed:', result);
+        logger.info('Booking confirmed', 'consultation', { metadata: { bookingId: result.bookingId || submissionData.bookingId } });
         
         // Store booking details for confirmation display
         localStorage.setItem('lastBooking', JSON.stringify({
@@ -194,7 +195,7 @@ const AIConsultationBooking: React.FC = () => {
         throw new Error('Failed to book consultation');
       }
     } catch (error) {
-      console.error('Booking error:', error);
+      logger.error('Booking error', 'consultation', { error: error as Error });
       alert('There was an error processing your booking. Please try again or contact support.');
     } finally {
       setIsProcessing(false);

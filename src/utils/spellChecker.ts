@@ -215,10 +215,6 @@ export class AdvancedSpellChecker {
       // For now, return empty array as this is mainly for demonstration
       return [];
     } catch (error) {
-      // Keep console for local tooling; standardize format
-      const ts = new Date().toISOString();
-      // eslint-disable-next-line no-console
-      console.error(`[${ts}] [ERROR] Error checking file ${filePath}:`, error);
       return [];
     }
   }
@@ -489,9 +485,6 @@ export async function checkMultipleFiles(
     try {
       results[filePath] = await checker.checkFile(filePath);
   } catch (error) {
-    const ts = new Date().toISOString();
-    // eslint-disable-next-line no-console
-    console.error(`[${ts}] [ERROR] Error checking file ${filePath}:`, error);
     results[filePath] = [];
   }
   }
